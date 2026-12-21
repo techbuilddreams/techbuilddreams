@@ -44,3 +44,17 @@ Rules for every new page (from the specialists + Google spam policy):
 - Navbar/footer on /es are still English (the navbar shows "Call", not "Llamar"). Fix when the /es section grows (needs locale in the layout chrome).
 - Blog post meta descriptions over 160 chars.
 - IndexNow resubmits all URLs daily (works; spec prefers changed URLs only).
+
+## Regional service-area pages (owner idea 2026-12-21, CTO recommendation)
+One page per REGION, never per city (Google doorway policy). Each needs facts only the owner can give: real clients there, how often he is there in person, which business types. Without those facts the page is not built.
+
+| Order | Region | Covers | URL | Why |
+|---|---|---|---|---|
+| 1 | Capital Region | Albany, Troy, Schenectady, Colonie, Latham, Clifton Park, Guilderland, Cohoes, Rensselaer | `/capital-region` (keep — already indexed) | Strongest GSC signal; strengthen, don't move |
+| 2 | Boston / Massachusetts | Boston + metro | `/boston` | Owner is there often → a TRUE "in person" claim, rare for remote shops |
+| 3 | Bronx & Westchester | Bronx, Yonkers, White Plains, New Rochelle | `/bronx-westchester` (+ Spanish-heavy) | Large Latino market; pairs with the /es plan |
+| 4 | Miami / South Florida | Miami | `/miami` | LAST and only with real clients/visits. GSC: Miami queries pos 68–74, 0 clicks ever. Honest angle = origin story |
+
+Rules: "in person when a project needs it" only where true; never "based in" (copyRules); `Service` schema with `areaServed` = that region; GBP service areas must match `business.serviceAreas` and these regions; add a `/service-areas` hub linking all regions only once 2+ region pages exist. Add each new page's winning queries to `app/rankingGuard.test.tsx` once GSC shows them.
+
+**Owner inputs needed before building each region:** clients there (nameable?), visit frequency, target business types.
