@@ -20,3 +20,13 @@ describe('Footer geography', () => {
     expect(html).not.toContain('New Rochelle');
   });
 });
+
+describe('Footer build identity', () => {
+  // Release rule: a visitor (or we) must be able to read which version is live.
+  it('shows the running version as vX.Y.Z', async () => {
+    const { buildInfo } = await import('../../lib/buildInfo');
+    const html = renderToStaticMarkup(<Footer />);
+    expect(html).toMatch(/data-build-version="true"[^>]*>v\d+\.\d+\.\d+/);
+    expect(html).toContain(buildInfo(process.env).label);
+  });
+});

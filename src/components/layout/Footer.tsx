@@ -9,6 +9,7 @@ import {
   COMPANY_PHONE_DISPLAY,
   SOCIAL_LINKS,
 } from '../../constants';
+import { buildInfo } from '../../lib/buildInfo';
 
 const serviceLinks = [
   { href: '/services', label: 'All Services' },
@@ -152,6 +153,9 @@ export const Footer: React.FC = () => (
         <p>
           &copy; {new Date().getFullYear()} Tech Build Dreams LLC. Building technology that builds
           dreams.
+        </p>
+        <p data-build-version="true" className="mt-2 text-xs text-gray-500">
+          {buildInfo(process.env).label}
         </p>
       </div>
     </Container>
