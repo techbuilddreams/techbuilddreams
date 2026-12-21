@@ -202,6 +202,17 @@ export interface ServicePageSchemaInput {
   audience?: string;
   priceMin?: number;
   priceMax?: number;
+  /** A regional page serves its region only; omitted = the whole country. */
+  areaServed?: { state: string; cities: string[] };
+}
+
+function areaServedOf(area: ServicePageSchemaInput['areaServed']) {
+  if (!area) return [{ '@type': 'Country', name: 'United States' }];
+  return area.cities.map((name) => ({
+    '@type': 'City',
+    name,
+    containedInPlace: { '@type': 'State', name: area.state },
+  }));
 }
 
 export function serviceSchema(input: ServicePageSchemaInput) {
@@ -215,7 +226,7 @@ export function serviceSchema(input: ServicePageSchemaInput) {
     category: input.category,
     description: input.description,
     provider: { '@id': ORG_ID },
-    areaServed: [{ '@type': 'Country', name: 'United States' }],
+    areaServed: areaServedOf(input.areaServed),
   };
 
   if (input.audience) {

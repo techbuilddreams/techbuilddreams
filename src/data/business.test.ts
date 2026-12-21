@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { hoursLabel } from './business';
+import { business, hoursLabel, regionCities } from './business';
 
 /** Shender answers the (800) himself (owner, 2026-12-21), so the site says when. */
 describe('hoursLabel', () => {
@@ -19,5 +19,27 @@ describe('hoursLabel', () => {
 
   it('defaults to the business hours', () => {
     expect(hoursLabel()).toMatch(/^Mon–Fri 9am–6pm/);
+  });
+});
+
+/**
+ * Regional pages read their cities from `business.serviceAreas`, so the page,
+ * the JSON-LD and the Google Business Profile list can never drift apart.
+ * Owner facts 2026-12-21: Lawrence, Haverhill, Methuen, Lowell join Boston.
+ */
+describe('regionCities', () => {
+  it('lists the Capital Region towns, Guilderland included', () => {
+    expect(regionCities('capital-region')).toEqual([
+      'Albany', 'Schenectady', 'Troy', 'Colonie', 'Latham', 'Clifton Park', 'Guilderland', 'Cohoes', 'Rensselaer',
+    ]);
+  });
+
+  it('lists Boston & Merrimack Valley, Lawrence first (where the founder grew up)', () => {
+    expect(regionCities('boston-merrimack-valley')).toEqual(['Lawrence', 'Methuen', 'Haverhill', 'Lowell', 'Boston']);
+  });
+
+  it('keeps every Massachusetts city inside a region (none orphaned in the footer only)', () => {
+    const ma = business.serviceAreas.filter((a) => a.state === 'Massachusetts');
+    expect(ma.every((a) => a.region === 'boston-merrimack-valley')).toBe(true);
   });
 });

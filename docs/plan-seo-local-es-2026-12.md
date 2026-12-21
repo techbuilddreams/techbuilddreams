@@ -57,10 +57,16 @@ One page per REGION, never per city (Google doorway policy). Each needs facts on
 
 Rules: "in person when a project needs it" only where true; never "based in" (copyRules); `Service` schema with `areaServed` = that region; GBP service areas must match `business.serviceAreas` and these regions; add a `/service-areas` hub linking all regions only once 2+ region pages exist. Add each new page's winning queries to `app/rankingGuard.test.tsx` once GSC shows them.
 
+### Status (2026-12-21, branch `feat/regiones-capital-boston`)
+- `/capital-region` reinforced: title "Capital Region Web Design from $500", 89-business audit section (single source `src/data/capitalRegionAudit.ts`, test keeps it equal to the blog post), `Service` schema with `areaServed` = region cities.
+- `/boston-merrimack-valley` built: one bilingual page (Spanish section `lang="es"`, no hreflang), Fable copy from owner facts only, `Service` + FAQ schema.
+- Cities now carry `region` in `business.serviceAreas`; pages read them via `regionCities()`. Lawrence, Methuen, Haverhill, Lowell added → **owner: add those 4 to the GBP service areas** so site and GBP match.
+- Next: release (v2.8.0) on owner OK → IndexNow → GSC check 4 weeks later; then Bronx & Westchester.
+
 **Owner inputs needed before building each region:** clients there (nameable?), visit frequency, target business types.
 
 ### Owner facts (2026-12-21) — the unique content for each region
 - **Massachusetts → rename region "Boston & Merrimack Valley"** (Lawrence, Haverhill, Methuen, Lowell, Boston), URL `/boston-merrimack-valley` or `/massachusetts`. Shender grew up in **Lawrence, MA**, studied at **Northern Essex Community College** (already in Person schema `alumniOf`), has family in Lawrence and Boston, and is there **in person twice a month**. Lawrence is majority Latino → this page goes Spanish-heavy (pairs with /es). Order: move to #2, right after /capital-region. Copy: personal story is fine ("crecí en Lawrence, vengo dos veces al mes"); never "based in Lawrence". Past MA clients exist but are not current — do not name them.
-- **Bronx & Westchester:** current client **Triple Rosetta System** (Bronx). Not on the site yet. ASK owner before naming it: OK to name? what was built? live URL? Then add to `src/data/siteData.ts` portfolio and cite it on the region page.
+- **Bronx & Westchester:** current client is **Triple I Roadside Services** (owner, 2026-12-21 — "Triple Rosetta" was a voice-typo). Already in the portfolio (`siteData.ts`, slug `triple-i-roadside`, nameable), we built the **website**, live at https://tripleiroadsideservices.com (verified 200, title "Towing & Roadside Assistance Bronx, NY"). Cite it on the Bronx page. **Fix first:** the portfolio entry says stack "React, Static site generation, Vercel" but the live site is WordPress + Elementor — correct the entry (ask owner what we actually did) before citing it.
 - **Miami:** no new facts → stays last / optional.
 - **To-do with these pages:** add Lawrence, Haverhill, Methuen, Lowell to `business.serviceAreas` AND the GBP service areas (owner) so site, schema and Google Business Profile match.

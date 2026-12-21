@@ -26,7 +26,12 @@ export interface ServiceArea {
   stateAbbr: string;
   /** Human-readable qualifier, e.g. "remote". */
   note: string;
+  /** The regional landing page that covers this city, if any. */
+  region?: RegionSlug;
 }
+
+/** One landing page per REGION, never per city (Google doorway policy). Slug = URL path. */
+export type RegionSlug = 'capital-region' | 'boston-merrimack-valley';
 
 export const business = {
   legalName: 'Tech Build Dreams LLC',
@@ -81,20 +86,24 @@ export const business = {
    */
   serviceAreas: [
     { city: 'Miami', state: 'Florida', stateAbbr: 'FL', note: 'remote' },
-    { city: 'Albany', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Schenectady', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Troy', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Colonie', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Latham', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Clifton Park', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Guilderland', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Cohoes', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Rensselaer', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Albany', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Schenectady', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Troy', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Colonie', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Latham', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Clifton Park', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Guilderland', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Cohoes', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
+    { city: 'Rensselaer', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
     { city: 'Bronx', state: 'New York', stateAbbr: 'NY', note: 'remote' },
     { city: 'White Plains', state: 'New York', stateAbbr: 'NY', note: 'remote' },
     { city: 'Yonkers', state: 'New York', stateAbbr: 'NY', note: 'remote' },
     { city: 'New Rochelle', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Boston', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote' },
+    { city: 'Lawrence', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
+    { city: 'Methuen', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
+    { city: 'Haverhill', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
+    { city: 'Lowell', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
+    { city: 'Boston', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
     { city: 'West New York', state: 'New Jersey', stateAbbr: 'NJ', note: 'remote' },
   ] as ServiceArea[],
 
@@ -165,6 +174,11 @@ export const organizationSameAs: string[] = [
   GOOGLE_BUSINESS_PROFILE,
   ...business.socials.map((s) => s.url),
 ];
+
+/** Cities a regional page covers, in `serviceAreas` order. */
+export function regionCities(region: RegionSlug): string[] {
+  return business.serviceAreas.filter((a) => a.region === region).map((a) => a.city ?? a.state);
+}
 
 /** Every state we serve, in first-appearance order — for schema.org `areaServed`. */
 export function serviceAreaStates(): string[] {

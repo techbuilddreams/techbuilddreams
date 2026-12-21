@@ -16,6 +16,7 @@ import { metadata as voice } from './services/ai-voice-agents/page';
 import { metadata as cto } from './services/fractional-cto/page';
 import { metadata as rescue } from './ai-app-rescue/page';
 import { metadata as capital } from './capital-region/page';
+import { metadata as boston } from './boston-merrimack-valley/page';
 import EsPage, { metadata as es } from './es/page';
 import { generateMetadata as blogPostMetadata } from './blog/[slug]/page';
 import { posts } from '@/data/blog';
@@ -39,7 +40,7 @@ function rendered(m: Metadata): string {
 }
 
 const pages: Record<string, Metadata> = {
-  about, contact, portfolio, blog, services, web, mobile, voice, cto, rescue, capital, es,
+  about, contact, portfolio, blog, services, web, mobile, voice, cto, rescue, capital, boston, es,
 };
 
 describe('search titles', () => {

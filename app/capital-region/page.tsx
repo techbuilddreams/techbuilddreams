@@ -7,12 +7,15 @@ import { FounderCard } from '@/components/ui/FounderCard';
 import { PricingSection } from '@/components/sections/PricingSection';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
 import { proof } from '@/data/proof';
-import { breadcrumbSchema } from '@/lib/schema';
+import { capitalRegionAudit as audit } from '@/data/capitalRegionAudit';
+import { regionCities } from '@/data/business';
+import { pricing } from '@/data/pricing';
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
-const TITLE = 'Capital Region NY Websites & AI';
+const TITLE = 'Capital Region Web Design from $500';
 const DESCRIPTION =
-  'Websites from $500, AI receptionists and app fixes for small businesses in Troy, Albany and Schenectady. Remote, in person when needed. English or Spanish.';
+  'Web design from $500 for small businesses in Albany, Troy and Schenectady, plus AI receptionists and app fixes. In person when needed. English or Spanish.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +29,19 @@ const crumbs = breadcrumbSchema([
   { name: 'Capital Region, NY', url: '/capital-region' },
 ]);
 
-const CITIES = ['Troy', 'Albany', 'Schenectady', 'Colonie', 'Latham', 'Clifton Park', 'Cohoes', 'Rensselaer'];
+const CITIES = regionCities('capital-region');
+
+const service = serviceSchema({
+  id: 'https://techbuilddreams.com/capital-region#web-design',
+  name: 'Web design for Capital Region small businesses',
+  url: '/capital-region',
+  description: DESCRIPTION,
+  serviceType: 'Web design',
+  category: 'Web design and development',
+  audience: 'Small businesses',
+  priceMin: pricing.websiteFromUsd,
+  areaServed: { state: 'New York', cities: CITIES },
+});
 
 const PROBLEMS = [
   {
@@ -51,6 +66,7 @@ export default function CapitalRegionPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
 
       <section className="pt-12 pb-16 md:pt-24 md:pb-24 bg-white">
         <Container>
@@ -97,7 +113,34 @@ export default function CapitalRegionPage() {
         </Container>
       </section>
 
-      <section className="py-20 bg-gray-50" aria-labelledby="problems">
+      <section className="py-20 bg-gray-50" aria-labelledby="audit">
+        <Container>
+          <h2 id="audit" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 tracking-tight">
+            We opened {audit.checked} Capital Region business websites by hand
+          </h2>
+          <p className="text-lg text-gray-600 mb-10 max-w-3xl">
+            In {audit.month} we checked {audit.checked} local businesses in Albany, Schenectady, Troy, Colonie,
+            Clifton Park and nearby: auto shops, HVAC, plumbers, landscapers, restaurants, salons. Only{' '}
+            {audit.healthy} were in good shape.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {audit.findings.map((f) => (
+              <div key={f.label} className="rounded-2xl border border-gray-200 bg-white p-6">
+                <p className="text-4xl font-bold text-blue-700 mb-2">{f.count}</p>
+                <p className="font-semibold text-gray-900 mb-1">{f.label}</p>
+                <p className="text-sm text-gray-600 leading-relaxed">{f.detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-gray-600">
+            <Link href={`/blog/${audit.postSlug}`} className="text-blue-700 font-semibold hover:text-blue-800">
+              Read the full audit and the five-minute check for your own site →
+            </Link>
+          </p>
+        </Container>
+      </section>
+
+      <section className="py-20 bg-white" aria-labelledby="problems">
         <Container>
           <h2 id="problems" className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 tracking-tight">
             What local owners call us about
