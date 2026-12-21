@@ -24,7 +24,7 @@ export interface ServiceArea {
   state: string;
   /** e.g. "NY" — for compact prose (footer, hero). schema.org wants `state`. */
   stateAbbr: string;
-  /** Human-readable qualifier, e.g. "HQ — on-site & remote". */
+  /** Human-readable qualifier, e.g. "remote". */
   note: string;
 }
 
@@ -44,21 +44,15 @@ export const business = {
   languageNames: 'English, Spanish',
 
   description:
-    'Software and AI partner for small and medium-sized businesses, based in New York\u2019s Capital Region (Troy, NY). We build websites that show up on Google, custom tools that replace spreadsheets, iPhone and Android apps, and 24/7 AI receptionists and automations for booking and follow-ups. A senior engineer builds with AI tools; every change is tested and reviewed before it ships. Bilingual English and Spanish. Remote service across the United States including Florida, New York, New Jersey, and Massachusetts.',
+    'Software and AI partner for small and medium-sized businesses, working remotely across the United States. We build websites that show up on Google, custom tools that replace spreadsheets, iPhone and Android apps, and 24/7 AI receptionists and automations for booking and follow-ups. A senior engineer builds with AI tools; every change is tested and reviewed before it ships. Bilingual English and Spanish. Remote-first: most work is done by phone and video, and the founder visits in person when a project needs it.',
 
-  address: {
-    streetAddress: '2125 Biscayne Blvd, Ste 204',
-    addressLocality: 'Miami',
-    addressRegion: 'FL',
-    postalCode: '33137',
-    addressCountry: 'US',
-  },
+  /**
+   * Remote-first (owner, 2026-12-21): the Google Business Profile is a
+   * service-area business with no address, so we publish none — no street,
+   * no city, no geo pin. Only the country, so the entity is still placed.
+   */
+  address: { addressCountry: 'US' },
 
-  /** Spelled-out forms for prose. schema.org wants the codes above. */
-  addressRegionName: 'Florida',
-  addressCountryName: 'United States',
-
-  geo: { latitude: 25.7617, longitude: -80.1918 },
 
   /**
    * Matches the GBP's actual hours (confirmed 2026-08-26: the owner keeps
@@ -82,21 +76,20 @@ export const business = {
    * the hamlet/neighborhood granularity GBP's picker allows (e.g. Glenmont
    * folds into Albany here).
    *
-   * TODO(shender): the Capital Region cluster below was expanded to on-site
-   * on 2026-09-14 when you relocated. MIRROR THIS IN THE GOOGLE BUSINESS
-   * PROFILE — schema alone does not move the local pack. GBP is what ranks.
+   * All remote (owner, 2026-12-21): Shender travels to a client when a
+   * project needs it, but no area is promised on-site visits.
    */
   serviceAreas: [
-    { city: 'Miami', state: 'Florida', stateAbbr: 'FL', note: 'HQ — on-site & remote' },
-    { city: 'Albany', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Schenectady', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Troy', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Colonie', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Latham', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Clifton Park', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Guilderland', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Cohoes', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
-    { city: 'Rensselaer', state: 'New York', stateAbbr: 'NY', note: 'on-site & remote' },
+    { city: 'Miami', state: 'Florida', stateAbbr: 'FL', note: 'remote' },
+    { city: 'Albany', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Schenectady', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Troy', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Colonie', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Latham', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Clifton Park', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Guilderland', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Cohoes', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Rensselaer', state: 'New York', stateAbbr: 'NY', note: 'remote' },
     { city: 'Bronx', state: 'New York', stateAbbr: 'NY', note: 'remote' },
     { city: 'White Plains', state: 'New York', stateAbbr: 'NY', note: 'remote' },
     { city: 'Yonkers', state: 'New York', stateAbbr: 'NY', note: 'remote' },
@@ -189,13 +182,22 @@ export function serviceAreasByState(): Array<{ state: string; stateAbbr: string;
   return groups;
 }
 
-/** "2125 Biscayne Blvd, Ste 204, Miami, Florida 33137, United States" */
-export function formattedAddress(): string {
-  const a = business.address;
-  return [
-    a.streetAddress,
-    a.addressLocality,
-    `${business.addressRegionName} ${a.postalCode}`,
-    business.addressCountryName,
-  ].join(', ');
+type HoursGroup = { readonly days: readonly string[]; readonly opens: string; readonly closes: string };
+
+function clock(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  const suffix = h >= 12 ? 'pm' : 'am';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return m ? `${h12}:${String(m).padStart(2, '0')}${suffix}` : `${h12}${suffix}`;
+}
+
+const abbr = (day: string) => day.slice(0, 3);
+
+/** "Mon–Fri 9am–6pm · Sat 9am–4pm · Sun 12pm–4pm (ET)" — shown next to the phone. */
+export function hoursLabel(groups: readonly HoursGroup[] = business.openingHours): string {
+  const parts = groups.map((g) => {
+    const days = g.days.length > 1 ? `${abbr(g.days[0])}–${abbr(g.days[g.days.length - 1])}` : abbr(g.days[0]);
+    return `${days} ${clock(g.opens)}–${clock(g.closes)}`;
+  });
+  return `${parts.join(' · ')} (ET)`;
 }

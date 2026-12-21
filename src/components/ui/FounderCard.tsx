@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { FounderPhoto } from './FounderPhoto';
 
 export const FounderCard: React.FC = () => (
@@ -11,8 +11,8 @@ export const FounderCard: React.FC = () => (
       production apps. AI is how I build faster. I check every change, and you talk to me.
     </p>
     <p className="flex items-start text-sm text-gray-600 mb-6">
-      <MapPin className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" aria-hidden="true" />
-      Based in Troy, NY · serving the Capital Region and clients across the US
+      <Globe className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" aria-hidden="true" />
+      Remote across the US · in person when a project needs it
     </p>
     <Link href="/about" className="text-blue-700 font-semibold hover:text-blue-800">
       Meet the founder →

@@ -3,12 +3,12 @@ import { ServicePage } from '@/components/templates/ServicePage';
 import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Mobile App Development in Miami & Albany',
+  title: 'Mobile App Development for Small Business',
   description:
-    'Need an app for your business? iPhone and Android apps for small businesses in Miami and Albany, NY, including App Store and Google Play launch.',
+    'Need an app for your business? iPhone and Android apps for small businesses, including App Store and Google Play launch.',
   alternates: { canonical: '/services/mobile-apps' },
   ...shareMetadata({
-    title: 'Mobile App Development in Miami & Albany | Tech Build Dreams',
+    title: 'Mobile App Development for Small Business | Tech Build Dreams',
     description:
       'iPhone and Android apps for small businesses, from first build to App Store and Google Play launch.',
     url: '/services/mobile-apps',

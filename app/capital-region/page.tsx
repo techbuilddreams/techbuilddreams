@@ -12,7 +12,7 @@ import { shareMetadata } from '@/lib/seo';
 
 const TITLE = 'Capital Region NY Websites & AI';
 const DESCRIPTION =
-  'Websites from $500, AI receptionists and app fixes for small businesses in Troy, Albany and Schenectady. On-site visits, English or Spanish.';
+  'Websites from $500, AI receptionists and app fixes for small businesses in Troy, Albany and Schenectady. Remote, in person when needed. English or Spanish.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -127,7 +127,7 @@ export default function CapitalRegionPage() {
             Where we meet you
           </h2>
           <p className="text-lg text-gray-700 mb-6">
-            On-site across the Capital Region, and by phone or video anywhere in the US.
+            By phone, video and screen share — and in person when a project needs it.
           </p>
           <p className="text-gray-600">{CITIES.join(' · ')}</p>
         </Container>

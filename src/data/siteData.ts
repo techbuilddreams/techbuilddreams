@@ -281,7 +281,7 @@ export const faqs: FAQ[] = [
   {
     question: 'Where is Tech Build Dreams located and what areas do you serve?',
     answer:
-      'We\'re based in Troy, NY, and work on-site across New York\'s Capital Region (Albany, Schenectady, Troy, Colonie, Latham, Clifton Park, Guilderland, Cohoes and Rensselaer), and remotely with small businesses across the United States — including the Bronx, Westchester, Boston, New Jersey, and Florida, where Tech Build Dreams started.',
+      'We have no storefront office: we are remote-first and serve small businesses anywhere in the United States. We work — by phone, video and screen share — and Shender goes in person when a project needs it. Clients include small businesses in New York\'s Capital Region (Albany, Schenectady, Troy), the Bronx, Westchester, Boston, New Jersey, and Florida, where Tech Build Dreams started.',
   },
   {
     question: 'What technologies does Tech Build Dreams use?',

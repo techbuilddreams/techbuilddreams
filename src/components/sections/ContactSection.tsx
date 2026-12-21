@@ -3,6 +3,7 @@ import { Mail, Phone, Calendar, MapPin, Languages } from 'lucide-react';
 import { Container } from '../layout/Container';
 import { BookCallLink } from '../ui/BookCallLink';
 import { SECTION_IDS, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
+import { hoursLabel } from '../../data/business';
 import { ContactForm } from './ContactForm';
 
 
@@ -27,11 +28,16 @@ export const ContactSection: React.FC = () => {
             </BookCallLink>
 
             <address className="not-italic space-y-5 text-gray-700">
-              <p className="flex items-center">
-                <Phone className="w-5 h-5 mr-3 text-blue-700" strokeWidth={1.5} aria-hidden="true" />
-                <a href={`tel:${COMPANY_PHONE}`} className="font-medium text-gray-900 hover:text-blue-700">
-                  {COMPANY_PHONE_DISPLAY}
-                </a>
+              <p className="flex items-start">
+                <Phone className="w-5 h-5 mr-3 mt-0.5 text-blue-700" strokeWidth={1.5} aria-hidden="true" />
+                <span>
+                  <a href={`tel:${COMPANY_PHONE}`} className="font-medium text-gray-900 hover:text-blue-700">
+                    {COMPANY_PHONE_DISPLAY}
+                  </a>
+                  <span className="block text-sm text-gray-600">
+                    Shender answers · {hoursLabel()}
+                  </span>
+                </span>
               </p>
               <p className="flex items-center">
                 <Mail className="w-5 h-5 mr-3 text-blue-700" strokeWidth={1.5} aria-hidden="true" />

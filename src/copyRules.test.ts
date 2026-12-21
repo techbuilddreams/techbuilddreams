@@ -5,14 +5,15 @@ import { join, relative } from 'node:path';
 /**
  * Site-wide copy rules, enforced on source so a page added later can't
  * reintroduce them. Owner decisions 2026-12-21:
- *  - Miami is the origin story, not the HQ (home base: Capital Region, NY).
- *    The street address itself is parked until the owner confirms the Troy
- *    address, so src/data/business.ts `address`/`geo` are not scanned.
+ *  - Remote-first, no home city (owner, 2026-12-21): the GBP is a service-area
+ *    business with no address; Shender works remotely and travels to a client
+ *    when a project needs it. So no "based in <city>", no street address, no
+ *    "on-site" promise for a region. Miami is only the origin story.
  *  - AI is the "how", Shender is the "who": never "a team of AI agents".
  *  - Contract clause 3.2: never a "fixed" price, quote, or retainer.
  */
 const ROOT = join(__dirname, '..');
-const SCAN_DIRS = ['app', 'src'];
+const SCAN_DIRS = ['app', 'src', 'content'];
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -30,7 +31,8 @@ const sources = SCAN_DIRS.flatMap((d) => files(join(ROOT, d))).map((p) => ({
 function hits(pattern: RegExp) {
   return sources.flatMap(({ path, lines }) =>
     lines.flatMap((line, i) =>
-      pattern.test(line) && !/^\s*(\/\/|\*|\/\*)/.test(line) ? [`${path}:${i + 1}: ${line.trim().slice(0, 100)}`] : [],
+      // Code comments are exempt; in .mdx a leading `*` is italic copy, not a comment.
+      pattern.test(line) && !(path.endsWith('.mdx') ? false : /^\s*(\/\/|\*|\/\*)/.test(line)) ? [`${path}:${i + 1}: ${line.trim().slice(0, 100)}`] : [],
     ),
   );
 }
@@ -42,6 +44,14 @@ describe('copy rules (all pages)', () => {
 
   it('never frames Miami as the headquarters', () => {
     expect(hits(/headquarter|miami[- ]based|miami hq/i)).toEqual([]);
+  });
+
+  it('never claims a home city or street address (remote-first)', () => {
+    expect(hits(/based in (troy|miami|albany)|con base en|biscayne|on-site|geo\.placename/i)).toEqual([]);
+  });
+
+  it('never puts a city in a page title or keyword (remote-first)', () => {
+    expect(hits(/(title|tagline)\s*[:=].*\b(miami|albany)\b|'[^']*\b(development|CTO|apps?) (in )?miami\b|miami (software|&|and albany)|miami, albany|· miami/i)).toEqual([]);
   });
 
   it('never says a team of AI agents builds the work', () => {

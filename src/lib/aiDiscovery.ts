@@ -1,4 +1,4 @@
-import { business, formattedAddress } from '../data/business';
+import { business } from '../data/business';
 import { services, customers } from '../data/siteData';
 import { SITE_URL, absUrl } from './seo';
 
@@ -25,7 +25,7 @@ function serviceAreaLines(): string[] {
 /** Landing pages worth citing directly, beyond the service list. */
 const KEY_PAGES = [
   { name: 'AI App Rescue', path: '/ai-app-rescue', about: 'Help finishing, fixing and launching apps built with AI tools (Lovable, Bolt, Replit, Cursor).' },
-  { name: 'Capital Region, NY', path: '/capital-region', about: 'On-site service in Troy, Albany and Schenectady.' },
+  { name: 'Capital Region, NY', path: '/capital-region', about: 'Small businesses in Albany, Troy and Schenectady — served remotely, in person when a project needs it.' },
   { name: 'En español', path: '/es', about: 'Spanish-language page: websites, AI receptionist and apps for small businesses.' },
 ] as const;
 
@@ -37,7 +37,7 @@ export function buildLlmsTxt(): string {
   lines.push(`> ${business.description}`);
   lines.push('');
   lines.push(
-    `Founded in ${business.foundingDate} by ${business.founder.name} — ${business.founder.bio}. Registered address: ${formattedAddress()}.`,
+    `Founded in ${business.foundingDate} by ${business.founder.name} — ${business.founder.bio}. Remote-first: works by phone and video across the United States, in person when a project needs it.`,
   );
   lines.push('');
   lines.push(`- Email: ${business.email}`);
@@ -106,7 +106,7 @@ export function buildAiTxt(): string {
   lines.push(`URL: ${SITE_URL}`);
   lines.push(`Email: ${business.email}`);
   lines.push(`Phone: ${business.telephone}`);
-  lines.push(`Location: ${formattedAddress()}`);
+  lines.push('Service model: remote across the United States (no office address)');
   lines.push(`Founded: ${business.foundingDate}`);
   lines.push(`Languages: ${business.languageNames}`);
   lines.push('');

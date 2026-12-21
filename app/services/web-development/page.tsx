@@ -4,12 +4,12 @@ import { ServicePage } from '@/components/templates/ServicePage';
 import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Custom Software Development in Miami & Albany',
+  title: 'Custom Software Development for Small Business',
   description:
-    'Outdated website or drowning in spreadsheets? Custom software, websites and web apps for small businesses in Miami and Albany, NY. You own the code.',
+    'Outdated website or drowning in spreadsheets? Custom software, websites and web apps for small businesses across the US. You own the code.',
   alternates: { canonical: '/services/web-development' },
   ...shareMetadata({
-    title: 'Custom Software Development in Miami & Albany | Tech Build Dreams',
+    title: 'Custom Software Development for Small Business | Tech Build Dreams',
     description:
       'Websites that show up on Google, customer portals, and custom tools that replace spreadsheets. You own the code.',
     url: '/services/web-development',
@@ -22,7 +22,7 @@ export default function WebDevelopmentPage() {
       slug="web-development"
       title="Custom Web Development"
       h1="Websites and Custom Tools for Businesses Outgrowing Spreadsheets"
-      tagline="Custom Web Development · Miami"
+      tagline="Custom Web Development · Remote, US-wide"
       intro="Your website is outdated and doesn't show up on Google. Your team re-types the same order into three spreadsheets. We build business websites, customer portals, online booking, and internal tools that fit how your business actually runs — not stretched to fit a template. A senior engineer with 10+ years of experience builds with AI tools, and every change is tested and reviewed before it ships. Under the hood: React, Spring Boot, PostgreSQL, and AWS — proven tools any good developer can maintain."
       audience="Small and medium-sized businesses — restaurants, contractors, clinics, shops, and service companies — replacing an outdated website, brittle spreadsheets, a no-code setup that hit its limits, or a half-finished app from a developer who disappeared or an AI tool that broke."
       features={[

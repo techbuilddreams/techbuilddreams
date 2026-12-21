@@ -8,12 +8,12 @@ import { breadcrumbSchema, servicesListSchema } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Software & AI Services for Small Business',
   description:
-    'Websites, apps, AI receptionists and a tech partner for small and medium-sized businesses in Miami, Albany and across the US. English or Spanish.',
+    'Websites, apps, AI receptionists and a tech partner for small and medium-sized businesses across the US. English or Spanish.',
   alternates: { canonical: '/services' },
   ...shareMetadata({
     title: 'Software & AI Services for Small Business | Tech Build Dreams',
     description:
-      'Websites, apps, AI receptionists, automations, and a senior tech partner for small businesses — Miami, Albany NY, and US-wide.',
+      'Websites, apps, AI receptionists, automations, and a senior tech partner for small businesses, remote across the US.',
     url: '/services',
   }),
 };
@@ -76,8 +76,8 @@ export default function ServicesPage() {
               Tech Build Dreams builds websites, custom tools, mobile apps, and AI receptionists
               and automations, and stays on as your senior tech partner
             </strong>{' '}
-            for small and medium-sized businesses. On-site in Miami and New York&rsquo;s Capital
-            Region, remote across the United States, in English or Spanish.
+            for small and medium-sized businesses. Remote across the United States, in person when a
+            project needs it, in English or Spanish.
           </p>
         </Container>
       </section>

@@ -31,10 +31,6 @@ export const organizationSchema = {
     '@type': 'PostalAddress',
     ...business.address,
   },
-  geo: {
-    '@type': 'GeoCoordinates',
-    ...business.geo,
-  },
   areaServed: [
     ...business.serviceAreas.map((a) => ({
       '@type': 'City',
@@ -168,7 +164,7 @@ export const websiteSchema = {
   url: SITE_URL,
   name: 'Tech Build Dreams LLC',
   description:
-    'Miami software development, mobile apps, AI receptionists and automations for small and medium-sized businesses.',
+    'Remote software development, websites, mobile apps, AI receptionists and automations for small and medium-sized businesses.',
   publisher: { '@id': ORG_ID },
   inLanguage: 'en',
 };

@@ -13,9 +13,8 @@ export const AboutSection: React.FC = () => (
           Tech Build Dreams LLC was founded in 2023 by{' '}
           <strong>Shender Ramos</strong>, a Latino software engineer with 10+ years of
           experience and two associate degrees, in Computer Science and in Information Technology. We are a
-          bilingual (English &amp; Spanish), Latino-owned business based in Troy, NY, with on-site
-          service across New York&rsquo;s Capital Region and remote work with small businesses
-          across the United States.
+          bilingual (English &amp; Spanish), Latino-owned business working remotely with small
+          businesses across the United States, in person when a project needs it.
         </p>
 
         <blockquote className="border-l-4 border-blue-600 pl-6 italic text-gray-700 mb-4 text-left">

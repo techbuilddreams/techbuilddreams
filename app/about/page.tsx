@@ -90,10 +90,11 @@ export default function AboutPage() {
 
             <h2 className="text-3xl font-bold text-gray-900 pt-4">Where we work</h2>
             <p>
-              Tech Build Dreams started in Miami. Today we&rsquo;re based in Troy, NY, and work
-              on-site across New York&rsquo;s Capital Region — Albany, Schenectady, Troy, Colonie,
-              Latham, Clifton Park, Guilderland, Cohoes and Rensselaer — and remotely with small
-              businesses across the United States.
+              Tech Build Dreams started in Miami. Today we work remotely with small businesses
+              across the United States — by phone, video and screen share — and Shender goes
+              in person when a project needs it. That includes New York&rsquo;s Capital Region:
+              Albany, Schenectady, Troy, Colonie, Latham, Clifton Park, Guilderland, Cohoes and
+              Rensselaer.
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 pt-4">Bilingual by design</h2>

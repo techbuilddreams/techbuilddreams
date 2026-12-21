@@ -17,7 +17,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ showCompareLin
     <Container>
       <SectionHeader
         title="How We Help Small Businesses"
-        subtitle="Websites that show up on Google, apps for your customers, an AI receptionist that answers every call, and a senior tech partner to call when something breaks — on-site in New York's Capital Region, remote across the US."
+        subtitle="Websites that show up on Google, apps for your customers, an AI receptionist that answers every call, and a senior tech partner to call when something breaks — remote across the US, in person when a project needs it."
       />
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">

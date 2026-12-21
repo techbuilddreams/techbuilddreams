@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Calendar, Phone, Star, MapPin } from 'lucide-react';
+import { Calendar, Phone, Star, Globe } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { ICONS } from '@/components/ui/icons';
@@ -17,8 +17,8 @@ import { FounderPhoto } from '@/components/ui/FounderPhoto';
 
 /**
  * Spanish landing. Copy: docs/copy-v1-es.md (Fable copywriter), written for
- * Latino owners in the US, not translated. Treatment is "tú" — pending owner
- * decision (brand doc says "usted" with clients; see doc section 9, ES-a).
+ * Latino owners in the US, not translated. Treatment is "tú" (owner decision
+ * 2026-12-21): tú on the marketing site, usted 1:1 (proposals, invoices, emails).
  */
 
 const TITLE = 'Sitios web y recepcionista con IA';
@@ -146,8 +146,8 @@ export default function SpanishPage() {
                 que trabajo más rápido. Yo reviso cada cambio, y hablas conmigo.
               </p>
               <p className="flex items-start text-sm text-gray-600">
-                <MapPin className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" aria-hidden="true" />
-                Con base en Troy, NY · Región Capital de Nueva York y clientes en todo EE. UU.
+                <Globe className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" aria-hidden="true" />
+                Trabajo remoto en todo EE. UU. · en persona cuando el proyecto lo necesita
               </p>
             </aside>
           </div>
