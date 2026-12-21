@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/Container';
 import { breadcrumbSchema, profilePageSchema } from '@/lib/schema';
 import { ValueGrid } from '@/components/ui/ValueGrid';
 import { shareMetadata } from '@/lib/seo';
+import { FounderPhoto } from '@/components/ui/FounderPhoto';
 
 export const metadata: Metadata = {
   title: 'About Shender Ramos, Founder',
@@ -44,6 +45,7 @@ export default function AboutPage() {
 
       <section className="pt-20 pb-12 bg-gradient-to-b from-blue-50 to-white">
         <Container maxWidth="4xl" className="text-center">
+          <FounderPhoto size="profile" preload />
           <p className="text-blue-600 font-semibold uppercase tracking-wider text-sm mb-4">
             About Tech Build Dreams
           </p>

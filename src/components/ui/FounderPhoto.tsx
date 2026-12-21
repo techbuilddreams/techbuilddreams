@@ -18,26 +18,32 @@ interface Props {
   locale?: 'en' | 'es';
   /** Set where the photo is above the fold, so it loads first instead of lazily. */
   preload?: boolean;
-  className?: string;
+  /** 'card' = thumbnail in the founder card; 'profile' = the larger one on /about. */
+  size?: 'card' | 'profile';
 }
+
+const SIZE = {
+  card: { sizes: '112px', className: 'w-28 h-28 rounded-2xl object-cover mb-6' },
+  profile: { sizes: '160px', className: 'block w-40 h-40 rounded-3xl object-cover mx-auto mb-6 shadow-sm' },
+} as const;
 
 /** The founder's real photo, shared by every page that shows it so they can't drift. */
 export const FounderPhoto: React.FC<Props> = ({
   locale = 'en',
   preload = false,
-  className = 'w-28 h-28 rounded-2xl object-cover mb-6',
+  size = 'card',
 }) => (
   <Image
     src={business.founder.photo}
     alt={ALT[locale]}
     width={480}
     height={480}
-    sizes="112px"
+    sizes={SIZE[size].sizes}
     preload={preload}
     fetchPriority={preload ? 'high' : undefined}
     loading={preload ? 'eager' : 'lazy'}
     placeholder="blur"
     blurDataURL={BLUR}
-    className={className}
+    className={SIZE[size].className}
   />
 );
