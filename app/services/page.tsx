@@ -82,7 +82,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <ServicesSection />
+      <ServicesSection showCompareLink={false} />
 
       <section className="py-20 bg-blue-600">
         <Container maxWidth="4xl" className="text-center">

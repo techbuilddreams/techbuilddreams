@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | Tech Build Dreams',
   },
   description:
-    'Miami software development for small businesses: websites, apps, AI receptionists and automations. Written quotes, English or Spanish. Miami & Albany, NY.',
+    'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Capital Region, NY & US-wide. English or Spanish.',
   keywords: [
     'AI receptionist for small business',
     'never miss a call small business',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: 'Tech Build Dreams LLC',
     title: 'Miami Software Development for Small Business | Tech Build Dreams',
     description:
-      'Miami software development for small businesses: websites, apps, AI receptionists and automations. Written quotes, English or Spanish. Miami & Albany, NY.',
+      'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Capital Region, NY & US-wide. English or Spanish.',
     locale: 'en_US',
     images: [
       {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Miami Software Development for Small Business | Tech Build Dreams',
     description:
-      'Never miss a call, get found on Google, and get out of spreadsheets. Websites, apps, AI receptionists and automations for small businesses. English or Spanish.',
+      'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Capital Region, NY & US-wide. English or Spanish.',
     images: ['/og-image.png'],
   },
   manifest: '/manifest.json',

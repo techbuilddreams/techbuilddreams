@@ -33,13 +33,19 @@ export const Footer: React.FC = () => (
       <div className="grid md:grid-cols-4 gap-8">
         <div className="md:col-span-2">
           <div className="mb-4">
-            <Link href="/" aria-label="Tech Build Dreams home" className="inline-block">
+            {/* No reversed lockup exists; the navy wordmark needs a white plate on dark. */}
+            <Link
+              href="/"
+              aria-label="Tech Build Dreams home"
+              data-logo-plate="true"
+              className="inline-block bg-white rounded-xl px-4 py-3"
+            >
               <Image
                 src="/logo.png"
                 alt="Tech Build Dreams LLC"
                 width={446}
                 height={112}
-                className="h-20 md:h-28 w-auto"
+                className="h-12 md:h-16 w-auto"
               />
             </Link>
           </div>

@@ -101,7 +101,7 @@ export const customers: Customer[] = [
       'Mobile app for gig economy drivers — automatic mileage tracking, AI-powered earnings scanning, bank deposit reconciliation, and Amazon Flex 40-hour cap monitoring across Uber, Lyft, DoorDash, and Instacart',
     category: 'Mobile App',
     challenge:
-      'Gig drivers stitching together income from Uber, Lyft, DoorDash, Instacart, and Amazon Flex had no single place to see real earnings vs. mileage vs. bank deposits — and Amazon Flex&rsquo;s 40-hour rolling cap was costing drivers blocks they did not know they were close to losing.',
+      'Gig drivers stitching together income from Uber, Lyft, DoorDash, Instacart, and Amazon Flex had no single place to see real earnings vs. mileage vs. bank deposits — and Amazon Flex’s 40-hour rolling cap was costing drivers blocks they did not know they were close to losing.',
     solution:
       'Built a cross-platform mobile app with automatic mileage tracking, OCR/AI-driven earnings scanning from screenshots, bank deposit reconciliation, and a rolling 40-hour cap monitor for Amazon Flex drivers. Designed for daily use in the car.',
     stack: ['Flutter', 'Firebase', 'AI/OCR APIs', 'iOS & Android'],
@@ -117,7 +117,7 @@ export const customers: Customer[] = [
       'Cloud-based point-of-sale, inventory, and DGII-compliant tax billing platform for small and medium retailers in the Dominican Republic',
     category: 'SaaS Platform',
     challenge:
-      'Dominican retailers — tiendas, boutiques, cell phone shops, restaurants, colmados, pharmacies — were stuck between manual record-keeping and POS software built for other markets. None of it issued NCF tax receipts, filed DGII&rsquo;s Formato 607, or handled the cash-and-fiado (store credit) sales culture common to Dominican small business.',
+      'Dominican retailers — tiendas, boutiques, cell phone shops, restaurants, colmados, pharmacies — were stuck between manual record-keeping and POS software built for other markets. None of it issued NCF tax receipts, filed DGII’s Formato 607, or handled the cash-and-fiado (store credit) sales culture common to Dominican small business.',
     solution:
       'Built TiendaCloud as a mobile-first, offline-capable PWA: point-of-sale, multi-branch inventory with audited transfers, WhatsApp-delivered invoices and quotes, IMEI tracking for phone retailers, a restaurant mode with table and tip management, per-customer credit limits, and automatic NCF receipts with monthly Formato 607 filings for the DGII.',
     stack: ['Next.js', 'Supabase', 'PostgreSQL', 'PWA'],
@@ -154,7 +154,7 @@ export const customers: Customer[] = [
       'Designed and built a Spanish, English, and French platform with an age-verification gate, a product catalog and cart, and a step-by-step private-label configurator (vitola, wrapper, ring finish, luxury packaging) that generates a professional PDF summary and sends the quote request straight to WhatsApp. Includes order tracking and USD exchange-rate pricing for international buyers.',
     stack: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS'],
     outcome:
-      'Live platform that turns international private-label inquiries into structured, ready-to-quote requests, presenting the factory&rsquo;s craftsmanship to brands and distributors across three languages.',
+      'Live platform that turns international private-label inquiries into structured, ready-to-quote requests, presenting the factory’s craftsmanship to brands and distributors across three languages.',
     hasDetailPage: true,
   },
   {
@@ -197,9 +197,9 @@ export const customers: Customer[] = [
       'Open-source scanner and in-browser reporting tool that inventories Oracle Java installations for organizations responding to Java SE license reviews',
     category: 'Developer Tool',
     challenge:
-      'Organizations facing an Oracle Java license review had no fast way to inventory every Java install, container image, and CI pipeline across their infrastructure — and Oracle&rsquo;s per-employee subscription pricing makes an incomplete inventory expensive to get wrong, especially ahead of Oracle&rsquo;s 2026 licensing changes.',
+      'Organizations facing an Oracle Java license review had no fast way to inventory every Java install, container image, and CI pipeline across their infrastructure — and Oracle’s per-employee subscription pricing makes an incomplete inventory expensive to get wrong, especially ahead of Oracle’s 2026 licensing changes.',
     solution:
-      'Built RuntimeClear as an open-source, read-only scanner for Linux, macOS, and Windows, paired with an in-browser report that classifies every Java install against Oracle&rsquo;s published license terms and hands back a migration runbook to free OpenJDK builds.',
+      'Built RuntimeClear as an open-source, read-only scanner for Linux, macOS, and Windows, paired with an in-browser report that classifies every Java install against Oracle’s published license terms and hands back a migration runbook to free OpenJDK builds.',
     stack: ['Open-source scanner', 'Static site', 'OpenJDK migration tooling'],
     outcome:
       'Free scanner and summary available to any organization, plus paid full reports and an MSP tier for teams that need a documented compliance artifact, backed by a refund guarantee.',

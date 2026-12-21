@@ -50,7 +50,7 @@ export const posts: BlogPost[] = [
     slug: 'react-or-flutter-which-to-build-first',
     title: 'React or Flutter: Which Should You Build First?',
     description:
-      'A senior engineer&rsquo;s decision framework for picking between React web and Flutter mobile when you only have budget to build one — based on user behavior, distribution, and economics.',
+      'A senior engineer’s decision framework for picking between React web and Flutter mobile when you only have budget to build one — based on user behavior, distribution, and economics.',
     datePublished: '2026-04-22',
     readingTime: '7 min read',
     category: 'Engineering',

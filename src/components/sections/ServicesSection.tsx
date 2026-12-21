@@ -6,7 +6,12 @@ import { SectionHeader } from '../layout/SectionHeader';
 import { SECTION_IDS } from '../../constants';
 import { services } from '../../data/siteData';
 
-export const ServicesSection: React.FC = () => (
+interface ServicesSectionProps {
+  /** Off on /services itself, where the link would point to the current page. */
+  showCompareLink?: boolean;
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ showCompareLink = true }) => (
   <section id={SECTION_IDS.HOW_WE_HELP} className="py-20 bg-gray-50">
     <Container>
       <SectionHeader
@@ -49,15 +54,17 @@ export const ServicesSection: React.FC = () => (
         ))}
       </div>
 
-      <div className="text-center mt-12">
-        <Link
-          href="/services"
-          className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors"
-        >
-          Compare all services
-          <ArrowRight className="w-4 h-4 ml-1" />
-        </Link>
-      </div>
+      {showCompareLink && (
+        <div className="text-center mt-12">
+          <Link
+            href="/services"
+            className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors"
+          >
+            Compare all services
+            <ArrowRight className="w-4 h-4 ml-1" />
+          </Link>
+        </div>
+      )}
     </Container>
   </section>
 );
