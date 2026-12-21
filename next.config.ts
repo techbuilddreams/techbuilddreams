@@ -1,5 +1,10 @@
 import type { NextConfig } from 'next';
 import createMDX from '@next/mdx';
+import { bookingConfigWarning } from './src/lib/contact';
+
+// A wrong booking URL in Vercel must show up in the build log, not fail silently.
+const bookingWarning = bookingConfigWarning(process.env.NEXT_PUBLIC_BOOKING_URL);
+if (bookingWarning) console.warn(`\n⚠️  ${bookingWarning}\n`);
 
 const withMDX = createMDX({
   extension: /\.mdx?$/,

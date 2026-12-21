@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   bookingHref,
+  bookingConfigWarning,
+  submitContact,
   isExternalHref,
   validateContactForm,
   buildContactPayload,
@@ -80,5 +82,101 @@ describe('buildContactPayload', () => {
   it('omits the phone key when blank', () => {
     const p = buildContactPayload({ name: 'Ana', email: 'a@b.co', phone: '  ', message: 'Hi' }, 'KEY');
     expect(p).not.toHaveProperty('phone');
+  });
+});
+
+describe('bookingHref — only real booking pages (Rompedor findings 6/S5, 7)', () => {
+  it.each([
+    'https://evil-google.com/x',
+    'https://calendar.google.com/',
+    'https://calendar.google.com/calendar/u/0/r',
+    'https://calendar.google.com/url?q=https://evil.com',
+    'https://calendar.app.google:8443/AbC123',
+    'https://evil.com@calendar.app.google/AbC123',
+    'https://calendar.app.google/',
+  ])('rejects %s', (raw) => {
+    expect(bookingHref(raw)).toBe(CONTACT_FALLBACK_HREF);
+  });
+
+  it('returns the normalised URL, not the raw string', () => {
+    expect(bookingHref(' https://CALENDAR.APP.GOOGLE/AbC123 ')).toBe('https://calendar.app.google/AbC123');
+  });
+});
+
+describe('bookingConfigWarning — a typo in Vercel must not fail silently', () => {
+  it('is quiet when unset or valid', () => {
+    expect(bookingConfigWarning(undefined)).toBeNull();
+    expect(bookingConfigWarning('https://calendar.app.google/AbC123')).toBeNull();
+  });
+
+  it('explains a rejected value', () => {
+    expect(bookingConfigWarning('https://calendly.com/me')).toMatch(/NEXT_PUBLIC_BOOKING_URL/);
+  });
+});
+
+describe('validateContactForm — phone edge cases (Rompedor S4, 8)', () => {
+  const ok = { name: 'Ana', email: 'ana@example.com', phone: '', message: 'Hi' };
+  it.each(['abc5185550100', '518-555-01OO', '123456', '1234567890123456'])('rejects %s', (phone) => {
+    expect(validateContactForm({ ...ok, phone })).toMatch(/phone/i);
+  });
+  it.each(['5550100', '+1 (518) 555-0100 ext 12', '518-555-0100 x7'])('accepts %s', (phone) => {
+    expect(validateContactForm({ ...ok, phone })).toBeNull();
+  });
+});
+
+describe('buildContactPayload — subject is one line', () => {
+  it('strips newlines from the name in the subject', () => {
+    const p = buildContactPayload({ name: 'Ana\nBcc: x@y.z', email: 'a@b.co', phone: '', message: 'Hi' }, 'K');
+    expect(p.subject).not.toMatch(/[\r\n]/);
+  });
+});
+
+describe('submitContact — the form flow without React (Rompedor S3)', () => {
+  const form = { name: 'Ana', email: 'ana@example.com', phone: '518-555-0100', message: 'Site is down' };
+  const okFetch = () => {
+    const calls: Array<{ url: string; body: unknown }> = [];
+    const fetchImpl = async (url: string, init: { body: string }) => {
+      calls.push({ url, body: JSON.parse(init.body) });
+      return { json: async () => ({ success: true }) };
+    };
+    return { calls, fetchImpl };
+  };
+
+  it('does not send an invalid form', async () => {
+    const { calls, fetchImpl } = okFetch();
+    const r = await submitContact({ form: { ...form, message: ' ' }, accessKey: 'K', fetchImpl });
+    expect(r.status).toBe('error');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('does not send without an access key, and says where to email', async () => {
+    const { calls, fetchImpl } = okFetch();
+    const r = await submitContact({ form, accessKey: undefined, fetchImpl });
+    expect(r.status).toBe('error');
+    expect(r.message).toContain('info@techbuilddreams.com');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('sends every field and asks to reset the form on success', async () => {
+    const { calls, fetchImpl } = okFetch();
+    const r = await submitContact({ form, accessKey: 'K', fetchImpl });
+    expect(r).toMatchObject({ status: 'success', resetForm: true });
+    expect(calls[0].body).toMatchObject({ name: 'Ana', email: 'ana@example.com', phone: '518-555-0100', message: 'Site is down' });
+  });
+
+  it('reports an error when the provider says no, throws, or returns non-JSON', async () => {
+    const no = async () => ({ json: async () => ({ success: false }) });
+    const boom = async () => { throw new Error('offline'); };
+    const html = async () => ({ json: async () => { throw new SyntaxError('Unexpected token <'); } });
+    for (const fetchImpl of [no, boom, html]) {
+      const r = await submitContact({ form, accessKey: 'K', fetchImpl });
+      expect(r).toMatchObject({ status: 'error', resetForm: false });
+    }
+  });
+
+  it('speaks Spanish when asked', async () => {
+    const { fetchImpl } = okFetch();
+    const r = await submitContact({ form: { ...form, name: '' }, accessKey: 'K', fetchImpl, locale: 'es' });
+    expect(r.message).toMatch(/nombre/i);
   });
 });

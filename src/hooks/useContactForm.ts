@@ -1,16 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ContactFormData, SubmitStatus } from '../types';
-import { validateContactForm, buildContactPayload } from '../lib/contact';
+import { submitContact, type FormLocale } from '../lib/contact';
 
 const EMPTY: ContactFormData = { name: '', email: '', phone: '', message: '' };
 
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
-
-export function useContactForm() {
+/** React state around the pure submitContact flow (src/lib/contact.ts). */
+export function useContactForm(locale: FormLocale = 'en') {
   const [formData, setFormData] = useState<ContactFormData>(EMPTY);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
   const [statusMessage, setStatusMessage] = useState('');
+  const inFlight = useRef(false);
 
   const updateField = (field: keyof ContactFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -24,65 +24,26 @@ export function useContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    const invalid = validateContactForm(formData);
-    if (invalid) {
-      setSubmitStatus('error');
-      setStatusMessage(invalid);
-      return;
-    }
-
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-    if (!accessKey) {
-      setSubmitStatus('error');
-      setStatusMessage(
-        'Contact form is not configured. Please email us directly at info@techbuilddreams.com'
-      );
-      return;
-    }
-
+    if (inFlight.current) return; // double-tap guard
+    inFlight.current = true;
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setStatusMessage('');
-
     try {
-      const response = await fetch(WEB3FORMS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(buildContactPayload(formData, accessKey)),
+      const r = await submitContact({
+        form: formData,
+        accessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+        fetchImpl: (url, init) => fetch(url, init),
+        locale,
       });
-
-      const result = await response.json();
-
-      if (result.success) {
-        setSubmitStatus('success');
-        setStatusMessage(
-          "Thank you! We've received your message and will respond within 24 hours."
-        );
-        setFormData(EMPTY);
-      } else {
-        setSubmitStatus('error');
-        setStatusMessage(
-          'Something went wrong. Please email us directly at info@techbuilddreams.com'
-        );
-      }
-    } catch {
-      setSubmitStatus('error');
-      setStatusMessage(
-        'Something went wrong. Please email us directly at info@techbuilddreams.com'
-      );
+      setSubmitStatus(r.status);
+      setStatusMessage(r.message);
+      if (r.resetForm) setFormData(EMPTY);
     } finally {
+      inFlight.current = false;
       setIsSubmitting(false);
     }
   };
 
-  return {
-    formData,
-    isSubmitting,
-    submitStatus,
-    statusMessage,
-    updateField,
-    resetForm,
-    handleSubmit,
-  };
+  return { formData, isSubmitting, submitStatus, statusMessage, updateField, resetForm, handleSubmit };
 }
