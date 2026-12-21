@@ -80,11 +80,11 @@ Rules: "in person when a project needs it" only where true; never "based in" (co
 - **Miami:** no new facts → stays last / optional.
 - **To-do with these pages:** add Lawrence, Haverhill, Methuen, Lowell to `business.serviceAreas` AND the GBP service areas (owner) so site, schema and Google Business Profile match.
 
-### Status (2026-12-21, `/service-areas` hub built — branch `feat/service-areas-hub`, merged to develop, NOT released)
+### Status (2026-12-21, `/service-areas` hub — **shipped v2.10.0**, tag on `d064eee0`, smoke OK in prod)
 - `/service-areas` hub: one card per region (cities + one proof line), remote-only areas (Miami, West New York) as a line with NO in-person promise, Spanish line `lang="es"` → /es. ItemList + Breadcrumb schema.
 - Single source: `regions` in `src/data/business.ts` drives the hub, sitemap and llms.txt. New region = add the `RegionSlug`, tag the cities, add a `regions` entry, build `app/<slug>/page.tsx` (a test fails if the page file is missing).
 - Region pages: breadcrumb now Home › Service areas › Region, plus a "See every area we serve" link. Footer links the hub.
 - llms.txt now lists Boston and Bronx (it never did) and says "the Bronx".
 - Rompedor (Opus) found no P0; its items 2–9 are fixed with tests (vacuous tests tightened, WCAG lang, list grammar, card-link a11y).
 - **Next release candidate, open:** Boston and Bronx pages share ~1/3 of their text (5-gram Jaccard 0.33: the "four problems" block, founder bio, Tabla Jaladora line, Spanish FAQ). Capital vs either ≈ 0.07. Doorway risk now that the hub lists them side by side. Recommendation: give each region its own services block (local examples) or cut the shared block to a link to /services, plus a test capping pairwise overlap (≤ 0.15). Its own release.
-- Release v2.10.0 (main + tag + deploy + smoke) waits for the owner's OK.
+- Smoke OK in prod: 200, title, ItemList + Breadcrumb schema, region links, sitemap, llms.txt ("the Bronx"), hub link on region pages and footer, footer v2.10.0.
