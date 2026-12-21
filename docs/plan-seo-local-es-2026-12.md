@@ -57,11 +57,12 @@ One page per REGION, never per city (Google doorway policy). Each needs facts on
 
 Rules: "in person when a project needs it" only where true; never "based in" (copyRules); `Service` schema with `areaServed` = that region; GBP service areas must match `business.serviceAreas` and these regions; add a `/service-areas` hub linking all regions only once 2+ region pages exist. Add each new page's winning queries to `app/rankingGuard.test.tsx` once GSC shows them.
 
-### Status (2026-12-21, branch `feat/regiones-capital-boston`)
+### Status (2026-12-21, v2.8.0)
 - `/capital-region` reinforced: title "Capital Region Web Design from $500", 89-business audit section (single source `src/data/capitalRegionAudit.ts`, test keeps it equal to the blog post), `Service` schema with `areaServed` = region cities.
 - `/boston-merrimack-valley` built: one bilingual page (Spanish section `lang="es"`, no hreflang), Fable copy from owner facts only, `Service` + FAQ schema.
 - Cities now carry `region` in `business.serviceAreas`; pages read them via `regionCities()`. Lawrence, Methuen, Haverhill, Lowell added → **owner: add those 4 to the GBP service areas** so site and GBP match.
-- Next: release (v2.8.0) on owner OK → IndexNow → GSC check 4 weeks later; then Bronx & Westchester.
+- **Shipped v2.8.0 (2026-12-21)**, tag on `1a54b842`, smoke OK in prod (titles, lang=es, Service schema, audit, sitemap, llms.txt, footer v2.8.0). IndexNow picks the new URL up in its daily cron.
+- Next: GSC check ~2027-01-18 for both pages (add winning queries to rankingGuard); then Bronx & Westchester (fix Triple I stack entry first).
 
 **Owner inputs needed before building each region:** clients there (nameable?), visit frequency, target business types.
 
