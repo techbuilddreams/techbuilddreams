@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
+import { PortfolioShot } from '@/components/ui/PortfolioShot';
 import { customers } from '@/data/siteData';
 import { breadcrumbSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
@@ -52,6 +53,7 @@ export default function PortfolioPage() {
                 key={customer.slug}
                 className="bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"
               >
+                <PortfolioShot customer={customer} className="mb-6" />
                 <div className="flex items-center justify-between mb-4">
                   <span className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
                     {customer.category}

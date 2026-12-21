@@ -4,6 +4,7 @@ import { ExternalLink, MessageSquare } from 'lucide-react';
 import { Container } from '../layout/Container';
 import { SectionHeader } from '../layout/SectionHeader';
 import { ScrollToContactButton } from '../ui/ScrollToContactButton';
+import { PortfolioShot } from '../ui/PortfolioShot';
 import { SECTION_IDS } from '../../constants';
 import { customers } from '../../data/siteData';
 
@@ -21,6 +22,7 @@ export const CustomersSection: React.FC = () => (
             key={index}
             className="group bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all duration-300"
           >
+            <PortfolioShot customer={customer} className="mb-6" />
             <div className="flex items-center justify-between mb-4">
               <span className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
                 {customer.category}
