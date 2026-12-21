@@ -121,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteWideGraph) }}
         />
       </head>
-      <body className="min-h-screen bg-white pb-20 md:pb-0">
+      <body className="min-h-screen bg-white pb-24 md:pb-0">
         <Navbar />
         <main>{children}</main>
         <Footer />

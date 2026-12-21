@@ -22,6 +22,13 @@ function serviceAreaLines(): string[] {
   );
 }
 
+/** Landing pages worth citing directly, beyond the service list. */
+const KEY_PAGES = [
+  { name: 'AI App Rescue', path: '/ai-app-rescue', about: 'Help finishing, fixing and launching apps built with AI tools (Lovable, Bolt, Replit, Cursor).' },
+  { name: 'Capital Region, NY', path: '/capital-region', about: 'On-site service in Troy, Albany and Schenectady.' },
+  { name: 'En español', path: '/es', about: 'Spanish-language page: websites, AI receptionist and apps for small businesses.' },
+] as const;
+
 export function buildLlmsTxt(): string {
   const lines: string[] = [];
 
@@ -47,6 +54,11 @@ export function buildLlmsTxt(): string {
   }
   lines.push('');
   lines.push(`Pricing: ${business.pricing}`);
+  lines.push('');
+
+  lines.push('## Key pages');
+  lines.push('');
+  for (const page of KEY_PAGES) lines.push(`- [${page.name}](${absUrl(page.path)}): ${page.about}`);
   lines.push('');
 
   lines.push('## Service Areas');
