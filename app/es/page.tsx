@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Calendar, Phone, Star, Globe } from 'lucide-react';
+import { Calendar, Phone, Star, Globe, MessageCircle } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { ICONS } from '@/components/ui/icons';
@@ -8,7 +8,7 @@ import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
 import { proof, playStoreSummary } from '@/data/proof';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { BOOKING_HREF } from '@/lib/booking';
-import { localizedBookingHref } from '@/lib/contact';
+import { localizedBookingHref, whatsappHref } from '@/lib/contact';
 import { pricing } from '@/data/pricing';
 import { faqPageSchema, breadcrumbSchema } from '@/lib/schema';
 import type { IconKey } from '@/types';
@@ -96,7 +96,7 @@ const BOOKING_ES = localizedBookingHref(BOOKING_HREF, 'es');
 
 function Ctas() {
   return (
-    <div className="flex flex-col sm:flex-row gap-3">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:[&>*]:whitespace-nowrap">
       <BookCallLink href={BOOKING_ES} className="bg-blue-700 text-white px-7 py-4 rounded-full font-semibold hover:bg-blue-800 transition-colors flex items-center justify-center">
         <Calendar className="w-5 h-5 mr-2" aria-hidden="true" />
         Agenda una llamada gratis de 15 min
@@ -107,6 +107,15 @@ function Ctas() {
       >
         <Phone className="w-5 h-5 mr-2" aria-hidden="true" />
         Llama al {COMPANY_PHONE_DISPLAY}
+      </a>
+      <a
+        href={whatsappHref('es')}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="bg-[#1f7a4d] text-white px-7 py-4 rounded-full font-semibold hover:bg-[#17613d] transition-colors flex items-center justify-center"
+      >
+        <MessageCircle className="w-5 h-5 mr-2" aria-hidden="true" />
+        Escríbenos por WhatsApp
       </a>
     </div>
   );

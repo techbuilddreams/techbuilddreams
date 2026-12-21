@@ -15,6 +15,15 @@ describe('MobileActionBar', () => {
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);
     expect(html).toContain(`href="${BOOKING_HREF}"`);
     expect(html).toContain('Call');
-    expect(html).toContain('Book a free 15-min call');
+    expect(html).toContain('Book a call');
+  });
+});
+
+describe('MobileActionBar — WhatsApp', () => {
+  it('offers WhatsApp next to Call and Book (fastest channel for Spanish speakers)', async () => {
+    const { whatsappHref } = await import('../../lib/contact');
+    const html = renderToStaticMarkup(<MobileActionBar />);
+    expect(html).toContain(`href="${whatsappHref('en').replace(/&/g, '&amp;')}"`);
+    expect(html).toContain('WhatsApp');
   });
 });

@@ -1,0 +1,46 @@
+# Plan: Google en español + local (Albany) — 2026-12-21
+
+Owner rule (2026-12-21): **never remove something that ranks without replacing it with something better.** Enforced by `app/rankingGuard.test.tsx` — each GSC query on page 1 pins the words its page title must keep. Dropping one = edit that list on purpose, with GSC numbers.
+
+Research: Especialista en SEO en español + Especialista en SEO local (sonnet, web search, 2026-12-21). Evidence vs inference is marked in their reports; volumes are NOT measured (no keyword tool) — validate in GSC after each page ships.
+
+## Shipped this round (v2.7.0)
+- WhatsApp on the same (800) number (owner: yes): mobile bar on every page (WhatsApp · Call · Book), /es hero, contact section. Pre-filled opener in EN/ES. SMS deliberately NOT added (owner: unknown if the number takes SMS).
+- Ranking guard test.
+- CTA-band contrast (branch fix/cta-contrast).
+
+## Next, in order (each one = its own release, TDD, measured in GSC 4 weeks later)
+
+| # | Page | Why first | Title (≤60) |
+|---|------|-----------|-------------|
+| 1 | `/albany-ny/mobile-app-development` | Already #1.8–4.4 for Albany app queries, 0 clicks; competition = directories + one out-of-town templated agency | Albany NY Mobile App Developer |
+| 2 | `/es/recepcionista-virtual` | Spanish SERP = SaaS vendors, nobody for US owners; our core pain (missed calls) | Recepcionista virtual en español e inglés 24/7 |
+| 3 | `/es/paginas-web-negocios-latinos` | "cuánto cuesta una página web" answered by LatAm prices in pesos; a US answer in dollars is open | Páginas web para negocios latinos en EE. UU. |
+| 4 | `/es/rescate-de-apps` | Spanish SERP is only Fiverr gigs; English brand names (Lovable, Bolt, Replit, Cursor) stay in the title | Arreglamos tu app hecha con Lovable, Bolt o Cursor |
+| 5 | `/albany-ny/ai-receptionist` | No local AI-receptionist builder ranks; competitors are call centers | AI Receptionist for Albany Businesses |
+| 6 | `/capital-region` → web-design hub | Uses the 89-business audit (data only we have). Troy/Schenectady stay as sections here, NOT own pages, until GSC shows Troy/Schenectady impressions | Capital Region Web Design from $500 |
+
+Rules for every new page (from the specialists + Google spam policy):
+- **No doorway pages.** A city page must carry something only we have (audit data, portfolio, demo, local use cases). Never a city-name swap.
+- Spanish written natively (Fable copywriter), tú, US Spanish ("teléfono", "página web", "app"); qualify every Spanish title for the US ("en EE. UU.", "negocios latinos", city). Avoid "gratis/garantizado/el mejor/100% automático".
+- Each /es page gets an English pair + hreflang, or no hreflang at all.
+- Copy rules: Albany as a market only ("atendemos negocios en la región de Albany"), never "based in"; no care-plan price; never "fixed".
+- `Service` schema per page with `provider` → org `@id` and `areaServed` = that page's place only.
+
+## Spanish blog/FAQ (after pages 2–4)
+1. ¿Cuánto cuesta una página web para mi negocio en Estados Unidos? ("desde $500", cotización por escrito)
+2. ¿Qué pasa con mis clientes cuando no contesto el teléfono?
+3. Mi app hecha con Lovable se rompió: qué hacer antes de contratar a alguien
+4. ¿Necesito una página web si ya tengo Instagram y WhatsApp?
+5. ¿Puedo dejar el Excel? Cómo saber si tu negocio necesita automatizar
+
+## Owner-only (biggest local levers, I can't do them)
+1. Google reviews that name the service + city ("me hizo la app… en Albany") — 3 today, aim 10.
+2. Clutch profile + 2 verified reviews (Clutch owns the Albany web/app results).
+3. Capital Region Chamber, Rensselaer County Chamber (Troy), Yelp. Verify URLs before joining.
+4. Confirm the (800) number is registered on WhatsApp Business — test the green button from a phone.
+
+## Known gaps, deliberately not done yet
+- Navbar/footer on /es are still English (the navbar shows "Call", not "Llamar"). Fix when the /es section grows (needs locale in the layout chrome).
+- Blog post meta descriptions over 160 chars.
+- IndexNow resubmits all URLs daily (works; spec prefers changed URLs only).

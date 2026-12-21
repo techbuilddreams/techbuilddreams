@@ -9,7 +9,7 @@ describe('MobileActionBar on /es', () => {
   it('renders Spanish labels', () => {
     const html = renderToStaticMarkup(<MobileActionBar />);
     expect(html).toContain('Llamar');
-    expect(html).toContain('Agenda una llamada gratis');
+    expect(html).toContain('Agendar llamada');
     expect(html).not.toContain('>Call<');
     expect(html).not.toContain('href="/contact"');
   });
