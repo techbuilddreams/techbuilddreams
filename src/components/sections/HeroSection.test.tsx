@@ -28,6 +28,10 @@ describe('HeroSection', () => {
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);
   });
 
+  it('keeps a space around the price separator', () => {
+    expect(html.replace(/<!-- -->/g, '')).toContain('Websites from $500 · No hourly billing');
+  });
+
   it('shows real Google proof linked to the Business Profile', () => {
     expect(html).toContain(`href="${GOOGLE_BUSINESS_PROFILE}"`);
     expect(html).toMatch(/5\.0.*Google.*3 reviews/s);

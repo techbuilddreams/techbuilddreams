@@ -5,13 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, Phone } from 'lucide-react';
 import { Container } from './Container';
-import { SECTION_IDS, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
+import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
 
 const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/ai-app-rescue', label: 'AI App Rescue' },
   { href: '/portfolio', label: 'Our Work' },
-  { href: `/#${SECTION_IDS.OUR_PROCESS}`, label: 'Our Process' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/es', label: 'Español' },
@@ -23,7 +22,7 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
       <Container>
-        <div className="flex justify-between items-center h-16 md:h-24">
+        <div className="flex justify-between items-center h-16 lg:h-20">
           <div className="flex items-center">
             <Link href="/" aria-label="Tech Build Dreams home">
               <Image
@@ -32,12 +31,12 @@ export const Navbar: React.FC = () => {
                 width={446}
                 height={112}
                 priority
-                className="h-10 md:h-16 w-auto"
+                className="h-10 lg:h-12 w-auto"
               />
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center gap-6 whitespace-nowrap">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -49,7 +48,7 @@ export const Navbar: React.FC = () => {
             ))}
             <a
               href={`tel:${COMPANY_PHONE}`}
-              className="flex items-center gap-1.5 text-gray-900 font-semibold hover:text-blue-700"
+              className="hidden xl:flex items-center gap-1.5 text-gray-900 font-semibold hover:text-blue-700"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               {COMPANY_PHONE_DISPLAY}
@@ -62,7 +61,7 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-4">
             <a
               href={`tel:${COMPANY_PHONE}`}
               aria-label={`Call ${COMPANY_PHONE_DISPLAY}`}
@@ -82,7 +81,7 @@ export const Navbar: React.FC = () => {
       </Container>
 
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
+        <div className="lg:hidden bg-white border-t border-gray-100">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link

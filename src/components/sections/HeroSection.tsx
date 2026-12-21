@@ -40,8 +40,8 @@ export const HeroSection: React.FC = () => (
             </a>
           </div>
           <p className="text-sm text-gray-500 mb-10">
-            {WEBSITE_FROM} · No hourly billing · No pressure. If we&rsquo;re not the right fit,
-            we&rsquo;ll tell you.
+            {WEBSITE_FROM}{' '}
+            · No hourly billing · No pressure. If we&rsquo;re not the right fit, we&rsquo;ll tell you.
           </p>
 
           <ul className="flex flex-col gap-2 text-sm text-gray-600">
