@@ -6,6 +6,7 @@ import { BookCallLink } from '../ui/BookCallLink';
 import { FounderCard } from '../ui/FounderCard';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
 import { proof } from '../../data/proof';
+import { WEBSITE_FROM } from '../../data/pricing';
 
 export const HeroSection: React.FC = () => (
   <section className="pt-12 pb-16 md:pt-24 md:pb-24 bg-white">
@@ -39,7 +40,8 @@ export const HeroSection: React.FC = () => (
             </a>
           </div>
           <p className="text-sm text-gray-500 mb-10">
-            No pressure. If we&rsquo;re not the right fit, we&rsquo;ll tell you.
+            {WEBSITE_FROM} · No hourly billing · No pressure. If we&rsquo;re not the right fit,
+            we&rsquo;ll tell you.
           </p>
 
           <ul className="flex flex-col gap-2 text-sm text-gray-600">

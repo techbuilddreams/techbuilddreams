@@ -1,4 +1,5 @@
 import { Service, Value, Customer, ProcessStep, FAQ } from '../types';
+import { WEBSITE_FROM, CARE_PLAN } from './pricing';
 
 export const services: Service[] = [
   {
@@ -288,9 +289,9 @@ export const faqs: FAQ[] = [
       "Proven, widely used tools, so you're never stuck with something only one person can maintain: React and Next.js for websites and web apps, Spring Boot for back ends, Swift and Flutter for mobile apps, PostgreSQL and Firebase for data, AWS and Vercel for hosting, and leading AI models for receptionists and automations. We pick what fits your business, not what's trendy.",
   },
   {
-    question: 'How much does it cost to build a custom application?',
+    question: 'How much does it cost?',
     answer:
-      'It depends on scope, and we size every engagement for small and medium-sized businesses — from a focused website or automation to a full custom platform, plus ongoing partnership retainers. You get a written quote after one free discovery call, and no hourly billing. If the scope changes along the way, we agree on the new price in writing before any extra work.',
+      `${WEBSITE_FROM} for a simple business site; bigger sites get a written quote. Our ${CARE_PLAN.toLowerCase()} covers updates, security, backups and small edits; new features are quoted separately. Apps, AI receptionists and fixes for apps built with AI tools get a written quote after a free 15-minute call. No hourly billing. If the scope changes, we agree on the new price in writing before any extra work.`,
   },
   {
     question: 'How do I get started with Tech Build Dreams?',

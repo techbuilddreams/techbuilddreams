@@ -4,6 +4,7 @@ import {
   GOOGLE_BUSINESS_PROFILE,
   SOCIAL_LINKS,
 } from '../constants';
+import { WEBSITE_FROM, CARE_PLAN, QUOTE_LINE } from './pricing';
 
 /**
  * Canonical business facts — the single source of truth for anything that
@@ -124,7 +125,7 @@ export const business = {
     sameAs: ['https://shenderramos.com'],
   },
 
-  pricing: 'Written quotes after a free discovery call, sized for small and medium-sized businesses; ongoing partnership retainers available',
+  pricing: `${WEBSITE_FROM}; ${CARE_PLAN} (updates, security, backups, small edits). Apps, AI receptionists and fixes for AI-built apps: ${QUOTE_LINE}`,
 
   differentiators: [
     'Bilingual English & Spanish service',

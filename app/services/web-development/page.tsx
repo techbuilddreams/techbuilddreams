@@ -1,3 +1,4 @@
+import { WEBSITE_FROM, CARE_PLAN } from '@/data/pricing';
 import type { Metadata } from 'next';
 import { ServicePage } from '@/components/templates/ServicePage';
 import { SERVICE_IDS } from '@/lib/seo';
@@ -40,7 +41,7 @@ export default function WebDevelopmentPage() {
         'Documented codebase and handoff so your in-house team can take over later',
       ]}
       engagement="Discovery call, written scope, then milestones you approve"
-      investment="Written quote after a free discovery call, sized for small and medium-sized businesses"
+      investment={`${WEBSITE_FROM}; bigger sites and custom tools get a written quote after a free 15-minute call. ${CARE_PLAN} for updates, security, backups and small edits.`}
       schema={{
         id: SERVICE_IDS.web,
         name: 'Custom Web Development',

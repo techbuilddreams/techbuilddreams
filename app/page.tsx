@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { ValuesSection } from '@/components/sections/ValuesSection';
+import { PricingSection } from '@/components/sections/PricingSection';
 import { CustomersSection } from '@/components/sections/CustomersSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { AboutSection } from '@/components/sections/AboutSection';
@@ -47,6 +48,7 @@ export default function HomePage() {
       <HeroSection />
       <ServicesSection />
       <ValuesSection />
+      <PricingSection />
       <CustomersSection />
       <ProcessSection />
       <AboutSection />
