@@ -36,6 +36,8 @@ export interface Customer {
   stack: string[];
   outcome: string;
   hasDetailPage: boolean;
+  /** We built and launched it; the client runs it now, so the live site may no longer be our work. */
+  handedOff?: boolean;
 }
 
 export interface ProcessStep {

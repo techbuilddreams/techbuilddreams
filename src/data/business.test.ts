@@ -38,6 +38,10 @@ describe('regionCities', () => {
     expect(regionCities('boston-merrimack-valley')).toEqual(['Lawrence', 'Methuen', 'Haverhill', 'Lowell', 'Boston']);
   });
 
+  it('lists Bronx & Westchester, Bronx first (where the named client is)', () => {
+    expect(regionCities('bronx-westchester')).toEqual(['Bronx', 'Yonkers', 'White Plains', 'New Rochelle']);
+  });
+
   it('keeps every Massachusetts city inside a region (none orphaned in the footer only)', () => {
     const ma = business.serviceAreas.filter((a) => a.state === 'Massachusetts');
     expect(ma.every((a) => a.region === 'boston-merrimack-valley')).toBe(true);

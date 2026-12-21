@@ -31,7 +31,7 @@ export interface ServiceArea {
 }
 
 /** One landing page per REGION, never per city (Google doorway policy). Slug = URL path. */
-export type RegionSlug = 'capital-region' | 'boston-merrimack-valley';
+export type RegionSlug = 'capital-region' | 'boston-merrimack-valley' | 'bronx-westchester';
 
 export const business = {
   legalName: 'Tech Build Dreams LLC',
@@ -95,10 +95,10 @@ export const business = {
     { city: 'Guilderland', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
     { city: 'Cohoes', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
     { city: 'Rensselaer', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'capital-region' },
-    { city: 'Bronx', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'White Plains', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'Yonkers', state: 'New York', stateAbbr: 'NY', note: 'remote' },
-    { city: 'New Rochelle', state: 'New York', stateAbbr: 'NY', note: 'remote' },
+    { city: 'Bronx', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'bronx-westchester' },
+    { city: 'Yonkers', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'bronx-westchester' },
+    { city: 'White Plains', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'bronx-westchester' },
+    { city: 'New Rochelle', state: 'New York', stateAbbr: 'NY', note: 'remote', region: 'bronx-westchester' },
     { city: 'Lawrence', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
     { city: 'Methuen', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },
     { city: 'Haverhill', state: 'Massachusetts', stateAbbr: 'MA', note: 'remote', region: 'boston-merrimack-valley' },

@@ -219,8 +219,9 @@ export const customers: Customer[] = [
       'Designed and shipped a fast, SEO-optimized business website with clear service breakdowns (towing, jump-starts, lockouts, tire changes), coverage area maps, and one-tap call-to-dispatch buttons optimized for mobile.',
     stack: ['React', 'Static site generation', 'Vercel', 'SEO schema'],
     outcome:
-      'Live site with structured-data-rich pages targeting local roadside-assistance queries, mobile-optimized for stranded-driver intent.',
+      'Launched to production with structured-data-rich pages targeting local roadside-assistance queries, mobile-optimized for stranded-driver intent. The client later took the site over and now runs it on their own platform.',
     hasDetailPage: true,
+    handedOff: true,
   },
   {
     slug: 'elysi',

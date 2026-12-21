@@ -79,9 +79,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors"
             >
-              Visit {study.name}
+              {study.handedOff ? 'Visit their current site' : `Visit ${study.name}`}
               <ExternalLink className="w-4 h-4 ml-2" />
             </a>
+            {study.handedOff && (
+              <p className="mt-4 text-sm text-gray-600">
+                We built and launched this site. {study.name} now runs this site themselves, so what is live
+                today may differ from what we delivered.
+              </p>
+            )}
           </div>
         </Container>
       </section>
