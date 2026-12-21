@@ -1,4 +1,4 @@
-import { business } from '../data/business';
+import { business, regions, regionCities, cityInProse } from '../data/business';
 import { services, customers } from '../data/siteData';
 import { SITE_URL, absUrl } from './seo';
 
@@ -25,9 +25,14 @@ function serviceAreaLines(): string[] {
 /** Landing pages worth citing directly, beyond the service list. */
 const KEY_PAGES = [
   { name: 'AI App Rescue', path: '/ai-app-rescue', about: 'Help finishing, fixing and launching apps built with AI tools (Lovable, Bolt, Replit, Cursor).' },
-  { name: 'Capital Region, NY', path: '/capital-region', about: 'Small businesses in Albany, Troy and Schenectady — served remotely, in person when a project needs it.' },
+  { name: 'Service areas', path: '/service-areas', about: 'Every region we serve, with the cities in each. Remote across the US.' },
+  ...regions.map((r) => ({
+    name: `${r.name}, ${r.stateAbbr}`,
+    path: `/${r.slug}`,
+    about: `Small businesses in ${regionCities(r.slug).map(cityInProse).join(', ')}. ${r.proof}`,
+  })),
   { name: 'En español', path: '/es', about: 'Spanish-language page: websites, AI receptionist and apps for small businesses.' },
-] as const;
+];
 
 export function buildLlmsTxt(): string {
   const lines: string[] = [];

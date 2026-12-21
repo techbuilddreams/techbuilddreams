@@ -4,8 +4,12 @@ import { buildLlmsTxt, buildAiTxt } from './aiDiscovery';
 // QA finding 5: llms.txt didn't know about the pages this release is about.
 describe('llms.txt', () => {
   const txt = buildLlmsTxt();
-  it.each(['/ai-app-rescue', '/capital-region', '/es'])('lists %s', (path) => {
+  it.each(['/ai-app-rescue', '/capital-region', '/boston-merrimack-valley', '/bronx-westchester', '/service-areas', '/es'])('lists %s', (path) => {
     expect(txt).toContain(`https://techbuilddreams.com${path})`);
+  });
+  it('says "the Bronx", the way people say it', () => {
+    expect(txt).toContain('the Bronx, Yonkers');
+    expect(txt).not.toMatch(/in Bronx\b/);
   });
   it('no longer calls Miami the headquarters', () => {
     expect(txt).not.toMatch(/headquarter|based in Miami/i);

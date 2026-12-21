@@ -38,6 +38,7 @@ const usd = `$${pricing.websiteFromUsd}`;
 
 const crumbs = breadcrumbSchema([
   { name: 'Home', url: '/' },
+  { name: 'Service areas', url: '/service-areas' },
   { name: 'Boston & Merrimack Valley, MA', url: URL },
 ]);
 
@@ -263,6 +264,11 @@ export default function BostonMerrimackValleyPage() {
             Boston about twice a month.
           </p>
           <p className="text-gray-600">{CITIES.join(' · ')}</p>
+          <p className="mt-4 text-gray-600">
+            <Link href="/service-areas" className="text-blue-700 font-semibold hover:text-blue-800">
+              See every area we serve →
+            </Link>
+          </p>
         </Container>
       </section>
     </>

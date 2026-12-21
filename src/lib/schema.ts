@@ -396,3 +396,19 @@ export function caseStudySchema(input: CaseStudySchemaInput) {
     },
   };
 }
+
+/** An ItemList of our own pages (e.g. the region pages on /service-areas). */
+export function pageItemListSchema(input: { name: string; items: Array<{ name: string; url: string }> }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: input.name,
+    numberOfItems: input.items.length,
+    itemListElement: input.items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      url: absUrl(item.url),
+    })),
+  };
+}

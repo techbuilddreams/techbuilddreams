@@ -19,6 +19,10 @@ describe('Footer geography', () => {
     expect(html).not.toContain('West New York');
     expect(html).not.toContain('New Rochelle');
   });
+
+  it('links the service-areas hub so every region page is two clicks from anywhere', () => {
+    expect(html).toContain('href="/service-areas"');
+  });
 });
 
 describe('Footer build identity', () => {

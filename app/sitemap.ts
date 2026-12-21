@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { posts, latestPostDate } from '@/data/blog';
 import { customers } from '@/data/siteData';
+import { regions } from '@/data/business';
 
 const SERVICE_SLUGS = [
   'web-development',
@@ -19,9 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/portfolio`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/es`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE_URL}/capital-region`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE_URL}/boston-merrimack-valley`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE_URL}/bronx-westchester`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/service-areas`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    ...regions.map((r) => ({
+      url: `${SITE_URL}/${r.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     { url: `${SITE_URL}/ai-app-rescue`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/bmf/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },

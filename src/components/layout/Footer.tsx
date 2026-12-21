@@ -121,7 +121,10 @@ export const Footer: React.FC = () => (
             <Link href="/capital-region" className="hover:text-white underline underline-offset-2">
               New York&rsquo;s Capital Region
             </Link>
-            .
+            .{' '}
+            <Link href="/service-areas" className="hover:text-white underline underline-offset-2">
+              All service areas
+            </Link>
           </p>
           <h3 className="font-semibold mt-6 mb-4">Company</h3>
           <ul className="space-y-2 text-gray-400">

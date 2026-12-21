@@ -40,6 +40,7 @@ const usd = `$${pricing.websiteFromUsd}`;
 
 const crumbs = breadcrumbSchema([
   { name: 'Home', url: '/' },
+  { name: 'Service areas', url: '/service-areas' },
   { name: 'Bronx & Westchester, NY', url: URL },
 ]);
 
@@ -268,6 +269,11 @@ export default function BronxWestchesterPage() {
             By phone, video and screen share, and in person when a project needs it.
           </p>
           <p className="text-gray-600">{CITIES.join(' · ')}</p>
+          <p className="mt-4 text-gray-600">
+            <Link href="/service-areas" className="text-blue-700 font-semibold hover:text-blue-800">
+              See every area we serve →
+            </Link>
+          </p>
         </Container>
       </section>
     </>

@@ -5,6 +5,7 @@ import {
   SOCIAL_LINKS,
 } from '../constants';
 import { WEBSITE_FROM, CARE_PLAN, QUOTE_LINE } from './pricing';
+import { capitalRegionAudit } from './capitalRegionAudit';
 
 /**
  * Canonical business facts — the single source of truth for anything that
@@ -174,6 +175,48 @@ export const organizationSameAs: string[] = [
   GOOGLE_BUSINESS_PROFILE,
   ...business.socials.map((s) => s.url),
 ];
+
+export interface Region {
+  slug: RegionSlug;
+  /** Display name, as the region page names itself. */
+  name: string;
+  stateAbbr: string;
+  /** One line only we can say about this region: the thing that keeps its page from being a doorway. Owner facts. */
+  proof: string;
+}
+
+/** Region pages, in the order the hub lists them. Drives /service-areas, the sitemap and llms.txt. */
+// Proof lines are in the company voice ("we"); region pages speak as Shender ("I").
+export const regions: readonly Region[] = [
+  {
+    slug: 'capital-region',
+    name: 'Capital Region',
+    stateAbbr: 'NY',
+    proof: `We hand-checked ${capitalRegionAudit.checked} local business websites in ${capitalRegionAudit.month}. Only ${capitalRegionAudit.healthy} were in good shape.`,
+  },
+  {
+    slug: 'boston-merrimack-valley',
+    name: 'Boston & Merrimack Valley',
+    stateAbbr: 'MA',
+    proof: 'Shender grew up in Lawrence and is back in Lawrence and Boston about twice a month.',
+  },
+  {
+    slug: 'bronx-westchester',
+    name: 'Bronx & Westchester',
+    stateAbbr: 'NY',
+    proof: 'We built and launched the first website for Triple I Roadside Services, a 24/7 towing company in the Bronx.',
+  },
+];
+
+/** A city as it reads mid-sentence: people say "the Bronx". */
+export function cityInProse(city: string): string {
+  return city === 'Bronx' ? 'the Bronx' : city;
+}
+
+/** Service areas with no region page: served remotely, listed on the hub alongside the regions (same list the GBP should carry). */
+export function remoteOnlyAreas(): ServiceArea[] {
+  return business.serviceAreas.filter((a) => !a.region);
+}
 
 /** Cities a regional page covers, in `serviceAreas` order. */
 export function regionCities(region: RegionSlug): string[] {
