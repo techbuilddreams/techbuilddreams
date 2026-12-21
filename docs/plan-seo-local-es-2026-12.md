@@ -64,11 +64,11 @@ Rules: "in person when a project needs it" only where true; never "based in" (co
 - **Shipped v2.8.0 (2026-12-21)**, tag on `1a54b842`, smoke OK in prod (titles, lang=es, Service schema, audit, sitemap, llms.txt, footer v2.8.0). IndexNow picks the new URL up in its daily cron.
 - Next: GSC check ~2027-01-18 for both pages (add winning queries to rankingGuard).
 
-### Status (2026-12-21, on develop, NOT released)
+### Status (2026-12-21, v2.9.0 shipped)
 - `/bronx-westchester` built: bilingual (Spanish `lang="es"`, no hreflang), Fable copy, `Service` (areaServed = Bronx, Yonkers, White Plains, New Rochelle) + FAQ schema, in sitemap. Proof = Triple I, linked to OUR case study, never to their live site.
 - Triple I resolved (owner 2026-12-21): we built it in React and launched it; the client later took it over (live site is WordPress now, likely self-managed). Stack entry kept (it is what we shipped); new `handedOff` flag → case-study page says "now runs this site themselves" and the button reads "Visit their current site".
 - No visit-frequency claim on this page (owner did not give one). If Shender is in the Bronx regularly, that is the strongest line to add.
-- Release = v2.9.0 when owner says "dale release". Then: `/service-areas` hub (3 regions exist now), GSC check ~2027-01-18.
+- **Shipped v2.9.0 (2026-12-21)**, tag on `25a1b258`, smoke OK in prod (title, lang=es, Service schema, case-study link, no live-site link, handed-off note, sitemap). Next: `/service-areas` hub (3 regions exist now), GSC check ~2027-01-18.
 - Parked: Bluestream Corporation (bluestream.ai), MA startup Shender worked for under contract — owner to ask its CEO before naming it anywhere. Naming a past employer factually ("I worked as an engineer for X") is generally fine; implying endorsement or a client relationship is not — get the OK.
 - Pre-existing: `npm run lint` is broken (`next lint` removed in this Next version); `npx eslint` needs a flat config. Not fixed (separate concern).
 
