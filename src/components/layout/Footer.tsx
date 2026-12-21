@@ -116,8 +116,11 @@ export const Footer: React.FC = () => (
         <div>
           <h3 className="font-semibold mb-4">Where we work</h3>
           <p className="text-gray-400">
-            On-site in New York&rsquo;s Capital Region (Troy, Albany, Schenectady). Remote across
-            the US.
+            On-site in{' '}
+            <Link href="/capital-region" className="hover:text-white underline underline-offset-2">
+              New York&rsquo;s Capital Region
+            </Link>{' '}
+            (Troy, Albany, Schenectady). Remote across the US.
           </p>
           <h3 className="font-semibold mt-6 mb-4">Company</h3>
           <ul className="space-y-2 text-gray-400">
