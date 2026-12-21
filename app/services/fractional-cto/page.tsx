@@ -41,7 +41,7 @@ export default function FractionalCtoPage() {
         'A direct line to a senior engineer who knows your business',
       ]}
       engagement="Monthly retainer, scoped to the senior time you need"
-      investment="Fixed monthly retainer, sized for small and medium-sized businesses"
+      investment="Monthly retainer, agreed in writing, sized for small and medium-sized businesses"
       schema={{
         id: SERVICE_IDS.fractionalCto,
         name: 'Fractional CTO & Tech Partner',

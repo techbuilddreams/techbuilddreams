@@ -8,7 +8,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Portfolio — Software Development & AI Case Studies',
   description:
-    'Selected case studies from Tech Build Dreams LLC: AI-powered SaaS, gig-economy mobile apps, bilingual marketing sites, and 24/7 service-business websites. Miami-based, US-wide.',
+    'Selected case studies from Tech Build Dreams LLC: AI-powered SaaS, gig-economy mobile apps, bilingual marketing sites, and 24/7 service-business websites. Capital Region, NY, and US-wide.',
   alternates: { canonical: '/portfolio' },
   openGraph: {
     title: 'Portfolio — Software Development & AI Case Studies',

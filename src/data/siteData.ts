@@ -266,7 +266,7 @@ export const faqs: FAQ[] = [
   {
     question: 'Do you use AI to build software?',
     answer:
-      'Yes, and we\'re open about it. Shender Ramos, a senior engineer with 10+ years of experience, designs every project and directs a team of AI coding agents to do much of the typing. He reviews every change, it gets tested before it ships, and he is the person you talk to and the one accountable for the result. AI is how the work gets done; a senior engineer decides what gets built and signs off on it. If you tried building something with AI yourself and it broke, we can pick it up from there.',
+      'Yes, and we\'re open about it. Shender Ramos, a senior engineer with 10+ years of experience, designs every project and uses AI tools to do much of the typing. He reviews every change, it gets tested before it ships, and he is the person you talk to and the one accountable for the result. AI is how the work gets done; a senior engineer decides what gets built and signs off on it. If you tried building something with AI yourself and it broke, we can pick it up from there.',
   },
   {
     question: 'How long does it take to build a custom web application?',
@@ -281,7 +281,7 @@ export const faqs: FAQ[] = [
   {
     question: 'Where is Tech Build Dreams located and what areas do you serve?',
     answer:
-      'Tech Build Dreams LLC is headquartered at 2125 Biscayne Blvd, Suite 204, Miami, Florida 33137. We work on-site in Miami and in New York\'s Capital Region (Albany, Schenectady, Troy, Colonie, Latham, Clifton Park, Guilderland, Cohoes and Rensselaer), and remotely with small businesses across the United States — including the Bronx, Westchester, Boston, and New Jersey.',
+      'We\'re based in Troy, NY, and work on-site across New York\'s Capital Region (Albany, Schenectady, Troy, Colonie, Latham, Clifton Park, Guilderland, Cohoes and Rensselaer), and remotely with small businesses across the United States — including the Bronx, Westchester, Boston, New Jersey, and Florida, where Tech Build Dreams started.',
   },
   {
     question: 'What technologies does Tech Build Dreams use?',

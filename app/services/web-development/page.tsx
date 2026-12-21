@@ -23,7 +23,7 @@ export default function WebDevelopmentPage() {
       title="Custom Web Development"
       h1="Websites and Custom Tools for Businesses Outgrowing Spreadsheets"
       tagline="Custom Web Development · Miami"
-      intro="Your website is outdated and doesn't show up on Google. Your team re-types the same order into three spreadsheets. We build business websites, customer portals, online booking, and internal tools that fit how your business actually runs — not stretched to fit a template. A senior engineer with 10+ years of experience directs a team of AI coding agents, and every change is tested and reviewed before it ships. Under the hood: React, Spring Boot, PostgreSQL, and AWS — proven tools any good developer can maintain."
+      intro="Your website is outdated and doesn't show up on Google. Your team re-types the same order into three spreadsheets. We build business websites, customer portals, online booking, and internal tools that fit how your business actually runs — not stretched to fit a template. A senior engineer with 10+ years of experience builds with AI tools, and every change is tested and reviewed before it ships. Under the hood: React, Spring Boot, PostgreSQL, and AWS — proven tools any good developer can maintain."
       audience="Small and medium-sized businesses — restaurants, contractors, clinics, shops, and service companies — replacing an outdated website, brittle spreadsheets, a no-code setup that hit its limits, or a half-finished app from a developer who disappeared or an AI tool that broke."
       features={[
         'Custom React + TypeScript web applications',
@@ -66,7 +66,7 @@ export default function WebDevelopmentPage() {
         {
           question: 'My developer disappeared (or my AI-built app broke). Can you take it over?',
           answer:
-            'Yes. We start with a code audit: what is salvageable, what needs to be rewritten, and who actually holds your domain, hosting, and code accounts. Then you get an honest path forward and a fixed quote. This includes apps started with AI builders that worked in the demo and broke with real customers.',
+            'Yes. We start with a code audit: what is salvageable, what needs to be rewritten, and who actually holds your domain, hosting, and code accounts. Then you get an honest path forward and a written quote. This includes apps started with AI builders that worked in the demo and broke with real customers.',
         },
         {
           question: 'Do you sign NDAs and IP-assignment agreements?',

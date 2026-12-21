@@ -44,7 +44,7 @@ export const business = {
   languageNames: 'English, Spanish',
 
   description:
-    'Software and AI partner for small and medium-sized businesses, based in Miami, FL and New York\u2019s Capital Region. We build websites that show up on Google, custom tools that replace spreadsheets, iPhone and Android apps, and 24/7 AI receptionists and automations for booking and follow-ups. A senior engineer directs a team of AI coding agents; every change is tested and reviewed before it ships. Bilingual English and Spanish. Remote service across the United States including Florida, New York, New Jersey, and Massachusetts.',
+    'Software and AI partner for small and medium-sized businesses, based in New York\u2019s Capital Region (Troy, NY). We build websites that show up on Google, custom tools that replace spreadsheets, iPhone and Android apps, and 24/7 AI receptionists and automations for booking and follow-ups. A senior engineer builds with AI tools; every change is tested and reviewed before it ships. Bilingual English and Spanish. Remote service across the United States including Florida, New York, New Jersey, and Massachusetts.',
 
   address: {
     streetAddress: '2125 Biscayne Blvd, Ste 204',
@@ -130,7 +130,7 @@ export const business = {
   differentiators: [
     'Bilingual English & Spanish service',
     'Latino-owned / Hispanic-owned technology company',
-    'Founder is a hands-on senior engineer (not a sales agency) who directs AI coding agents and reviews every change',
+    'Founder is a hands-on senior engineer (not a sales agency) who builds with AI tools and reviews every change',
     'On custom builds, clients own their code, domains and accounts',
     'Remote-first delivery across the United States',
     'Free 15-minute discovery call, response within 24 hours',

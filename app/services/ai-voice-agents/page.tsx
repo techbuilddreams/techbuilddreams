@@ -56,7 +56,7 @@ export default function AiVoiceAgentsPage() {
         {
           question: 'How much does an AI voice agent cost for a small business?',
           answer:
-            'Two parts: a one-time setup, and monthly usage that scales with how many minutes the agent is on the phone. Setup depends on how many call types it handles, whether it speaks English and Spanish, and what it connects to (CRM, calendar, SMS). We map your call scenarios on a free discovery call and give you a fixed setup quote plus a usage estimate built from your real call volume.',
+            'Two parts: a one-time setup, and monthly usage that scales with how many minutes the agent is on the phone. Setup depends on how many call types it handles, whether it speaks English and Spanish, and what it connects to (CRM, calendar, SMS). We map your call scenarios on a free discovery call and give you a written setup quote plus a usage estimate built from your real call volume.',
         },
         {
           question: 'Does it actually sound human?',

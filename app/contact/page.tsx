@@ -6,7 +6,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Contact Tech Build Dreams — Free 15-Minute Discovery Call',
   description:
-    'Tell us about your project. Free 15-minute discovery call, 24-hour response. Bilingual English & Spanish. Miami HQ, remote across the US.',
+    'Tell us about your project. Free 15-minute discovery call, 24-hour response. Bilingual English & Spanish. Capital Region, NY, and remote across the US.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact Tech Build Dreams — Free 15-Minute Discovery Call',

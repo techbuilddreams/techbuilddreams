@@ -6,15 +6,15 @@ import { breadcrumbSchema, profilePageSchema } from '@/lib/schema';
 import { ValueGrid } from '@/components/ui/ValueGrid';
 
 export const metadata: Metadata = {
-  title: 'About Us — Latino-Owned Miami Software Company',
+  title: 'About Shender Ramos & Tech Build Dreams',
   description:
-    'Latino-owned Miami software company. Shender Ramos, a senior engineer with 10+ years, directs AI coding agents and reviews every change. English or Spanish.',
+    'Latino-owned software partner for small businesses. Shender Ramos, a senior engineer with 10+ years, builds with AI and checks every change. English or Spanish.',
   alternates: { canonical: '/about' },
   openGraph: {
     type: 'profile',
-    title: 'About Us — Latino-Owned Miami Software Company | Tech Build Dreams',
+    title: 'About Shender Ramos & Tech Build Dreams',
     description:
-      'Shender Ramos: 10+ years of engineering, directing AI coding agents, reviewing every change. For small businesses, in English or Spanish.',
+      'Shender Ramos: 10+ years of engineering. AI is how he builds faster; he checks every change. For small businesses, in English or Spanish.',
     url: '/about',
   },
 };
@@ -50,7 +50,7 @@ export default function AboutPage() {
             A Senior Engineer, Not a Sales Agency
           </h1>
           <p className="text-xl text-gray-600 leading-relaxed">
-            Tech Build Dreams is a Latino-owned, Miami-based software and AI partner for small and
+            Tech Build Dreams is a Latino-owned software and AI partner for small and
             medium-sized businesses, founded in 2023 by Shender Ramos — a senior software engineer with 10+
             years of experience building production systems.
           </p>
@@ -76,7 +76,7 @@ export default function AboutPage() {
             <h2 className="text-3xl font-bold text-gray-900 pt-4">Who builds your project</h2>
             <p>
               The same senior engineer you talk to on the discovery call designs the architecture,
-              directs a team of AI coding agents, reviews every change, and ships the release.
+              builds with AI tools, reviews every change, and ships the release.
               AI does much of the typing; a person decides what gets built, tests it, and answers
               for it. No account managers, no offshore hand-offs, no junior dev billed at senior
               rates. That&rsquo;s the point of the business.
@@ -89,11 +89,10 @@ export default function AboutPage() {
 
             <h2 className="text-3xl font-bold text-gray-900 pt-4">Where we work</h2>
             <p>
-              Headquartered at <strong>2125 Biscayne Blvd, Ste 204, Miami, FL 33137</strong>, we
-              serve small businesses on-site in Miami and South Florida and across New York&rsquo;s
-              Capital Region — Albany, Schenectady, Troy, Colonie, Latham, Clifton Park,
-              Guilderland, Cohoes and Rensselaer — and remotely across the United States, including
-              the Bronx, Westchester, Boston, and New Jersey.
+              Tech Build Dreams started in Miami. Today we&rsquo;re based in Troy, NY, and work
+              on-site across New York&rsquo;s Capital Region — Albany, Schenectady, Troy, Colonie,
+              Latham, Clifton Park, Guilderland, Cohoes and Rensselaer — and remotely with small
+              businesses across the United States.
             </p>
 
             <h2 className="text-3xl font-bold text-gray-900 pt-4">Bilingual by design</h2>

@@ -30,7 +30,7 @@ export function buildLlmsTxt(): string {
   lines.push(`> ${business.description}`);
   lines.push('');
   lines.push(
-    `Founded in ${business.foundingDate} by ${business.founder.name} — ${business.founder.bio}. Headquartered at ${formattedAddress()}.`,
+    `Founded in ${business.foundingDate} by ${business.founder.name} — ${business.founder.bio}. Registered address: ${formattedAddress()}.`,
   );
   lines.push('');
   lines.push(`- Email: ${business.email}`);

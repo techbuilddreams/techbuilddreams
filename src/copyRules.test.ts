@@ -1,0 +1,54 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+/**
+ * Site-wide copy rules, enforced on source so a page added later can't
+ * reintroduce them. Owner decisions 2026-12-21:
+ *  - Miami is the origin story, not the HQ (home base: Capital Region, NY).
+ *    The street address itself is parked until the owner confirms the Troy
+ *    address, so src/data/business.ts `address`/`geo` are not scanned.
+ *  - AI is the "how", Shender is the "who": never "a team of AI agents".
+ *  - Contract clause 3.2: never a "fixed" price, quote, or retainer.
+ */
+const ROOT = join(__dirname, '..');
+const SCAN_DIRS = ['app', 'src'];
+
+function files(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) return files(p);
+    return /\.(tsx?|mdx)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [p] : [];
+  });
+}
+
+const sources = SCAN_DIRS.flatMap((d) => files(join(ROOT, d))).map((p) => ({
+  path: relative(ROOT, p),
+  lines: readFileSync(p, 'utf8').split('\n'),
+}));
+
+function hits(pattern: RegExp) {
+  return sources.flatMap(({ path, lines }) =>
+    lines.flatMap((line, i) =>
+      pattern.test(line) && !/^\s*(\/\/|\*|\/\*)/.test(line) ? [`${path}:${i + 1}: ${line.trim().slice(0, 100)}`] : [],
+    ),
+  );
+}
+
+describe('copy rules (all pages)', () => {
+  it('scans the real tree', () => {
+    expect(sources.length).toBeGreaterThan(40);
+  });
+
+  it('never frames Miami as the headquarters', () => {
+    expect(hits(/headquarter|miami[- ]based|miami hq/i)).toEqual([]);
+  });
+
+  it('never says a team of AI agents builds the work', () => {
+    expect(hits(/team of AI|AI coding agents/i)).toEqual([]);
+  });
+
+  it('never promises a fixed price, quote, or retainer', () => {
+    expect(hits(/\bfixed\b[^.]{0,40}\b(quote|price|retainer|setup)/i)).toEqual([]);
+  });
+});
