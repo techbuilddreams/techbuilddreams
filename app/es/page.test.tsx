@@ -4,6 +4,8 @@ import SpanishPage, { metadata } from './page';
 import { metadata as rootMetadata } from '../layout';
 import { metadata as homeMetadata } from '../page';
 import { BOOKING_HREF } from '@/lib/booking';
+import { localizedBookingHref } from '@/lib/contact';
+import { proof, playStoreSummary } from '@/data/proof';
 import { COMPANY_PHONE, GOOGLE_BUSINESS_PROFILE } from '@/constants';
 import sitemap from '../sitemap';
 
@@ -32,7 +34,7 @@ describe('/es', () => {
     const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] ?? '';
     expect(h1).toContain('Que tu negocio aparezca en Google');
     expect(html).toContain('Agenda una llamada gratis de 15 min');
-    expect(html).toContain(`href="${BOOKING_HREF}"`);
+    expect(html).toContain(`href="${localizedBookingHref(BOOKING_HREF, 'es')}"`);
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);
   });
 
@@ -45,5 +47,24 @@ describe('/es', () => {
   it('never promises a fixed price and does not offer unconfirmed references', () => {
     expect(html).not.toMatch(/precio fijo/i);
     expect(html).not.toMatch(/pídelo en la llamada/i);
+  });
+
+  // QA finding 4 / Rompedor 4: "Agenda" used to land on the English /contact page.
+  it('has its own Spanish contact form, and booking falls back to it, never to English /contact', () => {
+    expect(html).toContain('id="contacto"');
+    expect(html).toContain('Tu nombre');
+    expect(html).toContain('Enviar mensaje');
+    if (BOOKING_HREF === '/contact') expect(html).not.toContain('href="/contact"');
+  });
+
+  // QA finding 7: hard-coded figures could drift from proof.ts.
+  it('takes the proof figures from proof.ts, in Spanish', () => {
+    expect(html).toContain(playStoreSummary(proof.tablaJaladora, 'es'));
+    expect(html).not.toContain('descargas');
+  });
+
+  // Rompedor finding 5: an absolute nobody has verified in Spanish yet.
+  it('does not promise to answer every single call', () => {
+    expect(html).not.toMatch(/cada llamada/i);
   });
 });

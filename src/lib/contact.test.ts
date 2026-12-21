@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   bookingHref,
   bookingConfigWarning,
+  localizedBookingHref,
   submitContact,
   isExternalHref,
   validateContactForm,
@@ -178,5 +179,15 @@ describe('submitContact — the form flow without React (Rompedor S3)', () => {
     const { fetchImpl } = okFetch();
     const r = await submitContact({ form: { ...form, name: '' }, accessKey: 'K', fetchImpl, locale: 'es' });
     expect(r.message).toMatch(/nombre/i);
+  });
+});
+
+describe('localizedBookingHref', () => {
+  it('keeps a real calendar for every language', () => {
+    expect(localizedBookingHref('https://calendar.app.google/AbC', 'es')).toBe('https://calendar.app.google/AbC');
+  });
+  it('without a calendar, Spanish goes to the Spanish form, English to /contact', () => {
+    expect(localizedBookingHref(CONTACT_FALLBACK_HREF, 'es')).toBe('/es#contacto');
+    expect(localizedBookingHref(CONTACT_FALLBACK_HREF, 'en')).toBe('/contact');
   });
 });

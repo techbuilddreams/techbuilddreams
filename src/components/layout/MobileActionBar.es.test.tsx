@@ -11,5 +11,6 @@ describe('MobileActionBar on /es', () => {
     expect(html).toContain('Llamar');
     expect(html).toContain('Agenda una llamada gratis');
     expect(html).not.toContain('>Call<');
+    expect(html).not.toContain('href="/contact"');
   });
 });

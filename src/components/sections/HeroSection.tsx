@@ -5,7 +5,7 @@ import { Container } from '../layout/Container';
 import { BookCallLink } from '../ui/BookCallLink';
 import { FounderCard } from '../ui/FounderCard';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
-import { proof } from '../../data/proof';
+import { proof, playStoreSummary } from '../../data/proof';
 import { WEBSITE_FROM } from '../../data/pricing';
 
 export const HeroSection: React.FC = () => (
@@ -67,7 +67,7 @@ export const HeroSection: React.FC = () => (
                 className="hover:text-gray-900"
               >
                 <strong className="text-gray-900">{proof.tablaJaladora.name}</strong>:{' '}
-                {proof.tablaJaladora.summary}
+                {playStoreSummary(proof.tablaJaladora, 'en')}
               </a>
             </li>
             <li>

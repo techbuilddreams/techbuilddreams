@@ -5,7 +5,10 @@ import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { ICONS } from '@/components/ui/icons';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
-import { proof } from '@/data/proof';
+import { proof, playStoreSummary } from '@/data/proof';
+import { ContactForm } from '@/components/sections/ContactForm';
+import { BOOKING_HREF } from '@/lib/booking';
+import { localizedBookingHref } from '@/lib/contact';
 import { pricing } from '@/data/pricing';
 import { faqPageSchema, breadcrumbSchema } from '@/lib/schema';
 import type { IconKey } from '@/types';
@@ -88,10 +91,12 @@ const crumbs = breadcrumbSchema([
 
 const h2 = 'text-3xl md:text-4xl font-bold text-gray-900 mb-8 tracking-tight';
 
+const BOOKING_ES = localizedBookingHref(BOOKING_HREF, 'es');
+
 function Ctas() {
   return (
     <div className="flex flex-col sm:flex-row gap-3">
-      <BookCallLink className="bg-blue-700 text-white px-7 py-4 rounded-full font-semibold hover:bg-blue-800 transition-colors flex items-center justify-center">
+      <BookCallLink href={BOOKING_ES} className="bg-blue-700 text-white px-7 py-4 rounded-full font-semibold hover:bg-blue-800 transition-colors flex items-center justify-center">
         <Calendar className="w-5 h-5 mr-2" aria-hidden="true" />
         Agenda una llamada gratis de 15 min
       </BookCallLink>
@@ -120,7 +125,7 @@ export default function SpanishPage() {
                 ¿Llamadas perdidas? ¿Un sitio web viejo? ¿Una app hecha con IA que dejó de funcionar?
               </p>
               <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-[1.05] tracking-tight">
-                Que tu negocio aparezca en Google, reciba reservas y conteste cada llamada.
+                Que tu negocio aparezca en Google, reciba reservas y conteste el teléfono.
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
                 Sitios web, recepcionista con IA, automatizaciones y apps para negocios pequeños. Te
@@ -231,7 +236,7 @@ export default function SpanishPage() {
             </p>
             <p>Creado con IA. Verificado con experiencia.</p>
           </div>
-          <BookCallLink className="inline-flex items-center bg-white text-blue-950 px-7 py-4 rounded-full font-semibold hover:bg-blue-50 transition-colors">
+          <BookCallLink href={BOOKING_ES} className="inline-flex items-center bg-white text-blue-950 px-7 py-4 rounded-full font-semibold hover:bg-blue-50 transition-colors">
             Cuéntanos dónde se trabó
           </BookCallLink>
           <p className="text-sm text-blue-200 mt-4">
@@ -246,8 +251,8 @@ export default function SpanishPage() {
             Lo que puedes comprobar tú mismo
           </h2>
           <p className="text-lg text-gray-700 mb-8">
-            Somos una empresa pequeña y no vamos a aparentar otra cosa. Tres reseñas son pocas. Son
-            reales, y puedes leerlas.
+            Somos una empresa pequeña y no vamos a aparentar otra cosa. {proof.google.reviewCount}{' '}
+            reseñas son pocas. Son reales, y puedes leerlas.
           </p>
           <ul className="space-y-3 text-gray-700">
             <li>
@@ -259,8 +264,8 @@ export default function SpanishPage() {
             </li>
             <li>
               <a href={proof.tablaJaladora.href} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
-                <strong className="text-gray-900">Tabla Jaladora</strong>: 4.58★ · 154 calificaciones ·
-                17K descargas en Google Play
+                <strong className="text-gray-900">{proof.tablaJaladora.name}</strong>:{' '}
+                {playStoreSummary(proof.tablaJaladora, 'es')}
               </a>
             </li>
             <li>
@@ -301,9 +306,12 @@ export default function SpanishPage() {
             buena respuesta.
           </p>
           <Ctas />
-          <p className="text-sm text-gray-500 mt-4">
-            Respondemos en menos de 24 horas. Sin spam, sin presión.
-          </p>
+        </Container>
+      </section>
+
+      <section id="contacto" className="py-20 bg-gray-50 scroll-mt-24" aria-label="Formulario de contacto">
+        <Container maxWidth="4xl">
+          <ContactForm locale="es" />
         </Container>
       </section>
     </div>

@@ -13,7 +13,9 @@ export const proof = {
   },
   tablaJaladora: {
     name: 'Tabla Jaladora',
-    summary: '4.58★ · 154 ratings · 17K installs on Google Play',
+    rating: '4.58',
+    ratings: 154,
+    installs: '17K',
     href: 'https://play.google.com/store/apps/details?id=com.techbuilddreams.mentorNumbers',
   },
   flexDash: {
@@ -23,3 +25,16 @@ export const proof = {
     playStore: 'https://play.google.com/store/apps/details?id=com.techbuilddreams.flexhelper',
   },
 } as const;
+
+interface PlayStoreStats {
+  rating: string;
+  ratings: number;
+  installs: string;
+}
+
+/** One set of figures, said in either language — so /es can't drift from the home page. */
+export function playStoreSummary(app: PlayStoreStats, locale: 'en' | 'es'): string {
+  return locale === 'es'
+    ? `${app.rating}★ · ${app.ratings} calificaciones · ${app.installs} instalaciones en Google Play`
+    : `${app.rating}★ · ${app.ratings} ratings · ${app.installs} installs on Google Play`;
+}

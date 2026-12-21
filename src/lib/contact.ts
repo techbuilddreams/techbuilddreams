@@ -48,6 +48,12 @@ export function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
 
+/** Without a calendar, Spanish visitors book through the form on /es, not the English page. */
+export function localizedBookingHref(configured: string, locale: 'en' | 'es'): string {
+  if (isExternalHref(configured) || locale === 'en') return configured;
+  return '/es#contacto';
+}
+
 export interface ContactFields {
   name: string;
   email: string;
