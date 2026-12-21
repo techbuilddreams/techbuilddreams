@@ -4,6 +4,7 @@ import { CheckCircle, ArrowRight } from 'lucide-react';
 import { Container } from '../layout/Container';
 import { SectionHeader } from '../layout/SectionHeader';
 import { SECTION_IDS } from '../../constants';
+import { ICONS } from '../ui/icons';
 import { services } from '../../data/siteData';
 
 interface ServicesSectionProps {
@@ -16,7 +17,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ showCompareLin
     <Container>
       <SectionHeader
         title="How We Help Small Businesses"
-        subtitle="Websites that show up on Google, apps for your customers, an AI receptionist that answers every call, and a senior tech partner to call when something breaks — on-site in Miami and New York's Capital Region, remote across the US."
+        subtitle="Websites that show up on Google, apps for your customers, an AI receptionist that answers every call, and a senior tech partner to call when something breaks — on-site in New York's Capital Region, remote across the US."
       />
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -25,7 +26,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ showCompareLin
             key={service.href}
             className="flex flex-col bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
           >
-            <div className="text-5xl mb-4 text-center">{service.icon}</div>
+            {(() => {
+              const Icon = ICONS[service.icon];
+              return <Icon className="w-8 h-8 text-blue-700 mb-4 mx-auto" strokeWidth={1.5} aria-hidden="true" />;
+            })()}
             <h3 className="text-xl font-bold text-gray-900 mb-2 text-center">
               {service.title}
             </h3>

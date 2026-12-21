@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
+import { ValuesSection } from '@/components/sections/ValuesSection';
 import { CustomersSection } from '@/components/sections/CustomersSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { CtaSection } from '@/components/sections/CtaSection';
 import { faqs, customers } from '@/data/siteData';
 import { faqPageSchema, breadcrumbSchema, portfolioItemListSchema } from '@/lib/schema';
 
@@ -46,12 +46,12 @@ export default function HomePage() {
       />
       <HeroSection />
       <ServicesSection />
+      <ValuesSection />
       <CustomersSection />
       <ProcessSection />
       <AboutSection />
       <FAQSection />
       <ContactSection />
-      <CtaSection />
     </>
   );
 }

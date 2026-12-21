@@ -1,5 +1,17 @@
+export type IconKey =
+  | 'globe'
+  | 'smartphone'
+  | 'phoneCall'
+  | 'shield'
+  | 'key'
+  | 'fileText'
+  | 'check'
+  | 'eye'
+  | 'flask'
+  | 'languages';
+
 export interface Service {
-  icon: string;
+  icon: IconKey;
   title: string;
   description: string;
   features: string[];
@@ -8,7 +20,7 @@ export interface Service {
 }
 
 export interface Value {
-  icon: string;
+  icon: IconKey;
   title: string;
   description: string;
 }
@@ -35,6 +47,7 @@ export interface ProcessStep {
 export interface ContactFormData {
   name: string;
   email: string;
+  phone: string;
   message: string;
 }
 

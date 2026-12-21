@@ -9,15 +9,6 @@ import {
   COMPANY_PHONE_DISPLAY,
   SOCIAL_LINKS,
 } from '../../constants';
-import { serviceAreasByState } from '../../data/business';
-
-/** "Albany, Bronx & Troy" — for compact footer prose, not JSX source. */
-function joinWithAmpersand(items: string[]): string {
-  if (items.length <= 1) return items.join('');
-  return `${items.slice(0, -1).join(', ')} & ${items[items.length - 1]}`;
-}
-
-const serviceAreaGroups = serviceAreasByState();
 
 const serviceLinks = [
   { href: '/services', label: 'All Services' },
@@ -50,8 +41,8 @@ export const Footer: React.FC = () => (
             </Link>
           </div>
           <p className="text-gray-400 mb-6 max-w-md">
-            Miami-based software development and AI agency — custom web platforms, native iOS &amp;
-            Flutter mobile apps, and 24/7 AI voice agents. Bilingual English &amp; Spanish.
+            Websites, AI receptionists, automations, and apps for small businesses, plus rescue for
+            apps built with AI tools. English or Spanish.
           </p>
           <address className="not-italic text-gray-400 space-y-1 mb-6">
             <p className="flex items-center">
@@ -66,7 +57,7 @@ export const Footer: React.FC = () => (
                 {COMPANY_PHONE_DISPLAY}
               </a>
             </p>
-            <p>🌐 English &amp; Spanish · Miami, FL · Remote across the US</p>
+            <p>English &amp; Spanish · Capital Region, NY · Remote across the US</p>
           </address>
           <div className="flex items-center gap-4">
             <a
@@ -122,16 +113,11 @@ export const Footer: React.FC = () => (
         </div>
 
         <div>
-          <h3 className="font-semibold mb-4">Service Areas</h3>
-          <ul className="space-y-2 text-gray-400">
-            {serviceAreaGroups.map((group) => (
-              <li key={group.state}>
-                {joinWithAmpersand(group.cities)}, {group.stateAbbr}
-                {group.state === 'Florida' ? ' (HQ)' : ''}
-              </li>
-            ))}
-            <li>Remote · United States</li>
-          </ul>
+          <h3 className="font-semibold mb-4">Where we work</h3>
+          <p className="text-gray-400">
+            On-site in New York&rsquo;s Capital Region (Troy, Albany, Schenectady). Remote across
+            the US.
+          </p>
           <h3 className="font-semibold mt-6 mb-4">Company</h3>
           <ul className="space-y-2 text-gray-400">
             <li>

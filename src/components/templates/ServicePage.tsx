@@ -1,3 +1,4 @@
+import { BookCallLink } from '@/components/ui/BookCallLink';
 import React from 'react';
 import Link from 'next/link';
 import { CheckCircle, MessageSquare, Clock, DollarSign } from 'lucide-react';
@@ -195,13 +196,9 @@ export const ServicePage: React.FC<ServicePageProps> = ({
           <p className="text-blue-100 text-lg mb-8">
             Free 15-minute discovery call. We respond within 24 hours.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors"
-          >
-            <MessageSquare className="w-5 h-5 mr-2" />
-            Book a Discovery Call
-          </Link>
+          <BookCallLink className="inline-flex items-center bg-white text-blue-700 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+            Book a free 15-min call
+          </BookCallLink>
         </Container>
       </section>
     </>

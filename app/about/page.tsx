@@ -1,8 +1,9 @@
+import { BookCallLink } from '@/components/ui/BookCallLink';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { breadcrumbSchema, profilePageSchema } from '@/lib/schema';
-import { values } from '@/data/siteData';
+import { ValueGrid } from '@/components/ui/ValueGrid';
 
 export const metadata: Metadata = {
   title: 'About Us — Latino-Owned Miami Software Company',
@@ -107,15 +108,7 @@ export default function AboutPage() {
       <section className="py-16 bg-gray-50">
         <Container maxWidth="4xl">
           <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center">What we value</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {values.map((value) => (
-              <div key={value.title} className="bg-white p-6 rounded-xl">
-                <div className="text-4xl mb-3">{value.icon}</div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{value.title}</h3>
-                <p className="text-gray-600">{value.description}</p>
-              </div>
-            ))}
-          </div>
+          <ValueGrid />
         </Container>
       </section>
 
@@ -127,12 +120,9 @@ export default function AboutPage() {
           <p className="text-blue-100 text-lg mb-8">
             Free 15-minute discovery call. We respond within 24 hours.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors"
-          >
-            Book a Discovery Call
-          </Link>
+          <BookCallLink className="inline-flex items-center bg-white text-blue-700 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+            Book a free 15-min call
+          </BookCallLink>
         </Container>
       </section>
     </>

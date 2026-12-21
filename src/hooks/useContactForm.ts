@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { ContactFormData, SubmitStatus } from '../types';
+import { validateContactForm, buildContactPayload } from '../lib/contact';
+
+const EMPTY: ContactFormData = { name: '', email: '', phone: '', message: '' };
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 export function useContactForm() {
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState<ContactFormData>(EMPTY);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
   const [statusMessage, setStatusMessage] = useState('');
@@ -18,7 +17,7 @@ export function useContactForm() {
   };
 
   const resetForm = () => {
-    setFormData({ name: '', email: '', message: '' });
+    setFormData(EMPTY);
     setSubmitStatus('idle');
     setStatusMessage('');
   };
@@ -26,9 +25,10 @@ export function useContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.message) {
+    const invalid = validateContactForm(formData);
+    if (invalid) {
       setSubmitStatus('error');
-      setStatusMessage('Please fill in all required fields.');
+      setStatusMessage(invalid);
       return;
     }
 
@@ -49,13 +49,7 @@ export function useContactForm() {
       const response = await fetch(WEB3FORMS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          subject: `New Project Inquiry from ${formData.name}`,
-        }),
+        body: JSON.stringify(buildContactPayload(formData, accessKey)),
       });
 
       const result = await response.json();
@@ -65,7 +59,7 @@ export function useContactForm() {
         setStatusMessage(
           "Thank you! We've received your message and will respond within 24 hours."
         );
-        setFormData({ name: '', email: '', message: '' });
+        setFormData(EMPTY);
       } else {
         setSubmitStatus('error');
         setStatusMessage(

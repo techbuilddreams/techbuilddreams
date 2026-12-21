@@ -31,4 +31,17 @@ describe('data strings are plain text', () => {
     const offenders = strings.filter(([, s]) => ENTITY.test(s)).map(([p, s]) => `${p}: …${s.match(ENTITY)![0]}…`);
     expect(offenders).toEqual([]);
   });
+
+  // Brand rule: one line-icon set, zero emojis.
+  it('contain no emojis', () => {
+    const EMOJI = /\p{Extended_Pictographic}/u;
+    const offenders = strings.filter(([, s]) => EMOJI.test(s)).map(([p, s]) => `${p}: ${s}`);
+    expect(offenders).toEqual([]);
+  });
+
+  // Contract clause 3.2 lets the price change with scope: never promise "fixed".
+  it('never promise a fixed price', () => {
+    const offenders = strings.filter(([, s]) => /\bfixed\b/i.test(s) && /(quote|price)/i.test(s));
+    expect(offenders).toEqual([]);
+  });
 });

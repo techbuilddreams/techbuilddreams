@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { Container } from './Container';
-import { SECTION_IDS } from '../../constants';
+import { SECTION_IDS, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
 
 const navLinks = [
   { href: '/services', label: 'Services' },
@@ -21,7 +21,7 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
       <Container>
-        <div className="flex justify-between items-center h-24 md:h-32">
+        <div className="flex justify-between items-center h-16 md:h-24">
           <div className="flex items-center">
             <Link href="/" aria-label="Tech Build Dreams home">
               <Image
@@ -30,7 +30,7 @@ export const Navbar: React.FC = () => {
                 width={446}
                 height={112}
                 priority
-                className="h-20 md:h-28 w-auto"
+                className="h-10 md:h-16 w-auto"
               />
             </Link>
           </div>
@@ -45,15 +45,30 @@ export const Navbar: React.FC = () => {
                 {link.label}
               </Link>
             ))}
+            <a
+              href={`tel:${COMPANY_PHONE}`}
+              className="flex items-center gap-1.5 text-gray-900 font-semibold hover:text-blue-700"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              {COMPANY_PHONE_DISPLAY}
+            </a>
             <Link
               href="/contact"
-              className="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 font-medium"
+              className="bg-blue-700 text-white px-6 py-2 rounded-full hover:bg-blue-800 font-medium"
             >
               Let&rsquo;s Talk
             </Link>
           </div>
 
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-4">
+            <a
+              href={`tel:${COMPANY_PHONE}`}
+              aria-label={`Call ${COMPANY_PHONE_DISPLAY}`}
+              className="flex items-center gap-1 text-sm font-semibold text-blue-700"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              Call
+            </a>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}

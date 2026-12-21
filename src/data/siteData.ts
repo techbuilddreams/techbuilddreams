@@ -2,7 +2,7 @@ import { Service, Value, Customer, ProcessStep, FAQ } from '../types';
 
 export const services: Service[] = [
   {
-    icon: '🎨',
+    icon: 'globe',
     title: 'Custom Web Development',
     description:
       'Outdated website that doesn\'t show up on Google? Drowning in spreadsheets? We build fast business websites, customer portals, and custom tools that replace the copy-paste — and you own the code.',
@@ -16,7 +16,7 @@ export const services: Service[] = [
     badge: 'Websites, portals & tools',
   },
   {
-    icon: '📱',
+    icon: 'smartphone',
     title: 'Mobile App Development',
     description:
       'Need an app for your business? We build iPhone and Android apps for your customers or your crew — and handle the App Store and Google Play submission for you.',
@@ -30,7 +30,7 @@ export const services: Service[] = [
     badge: 'iOS & Android',
   },
   {
-    icon: '🤖',
+    icon: 'phoneCall',
     title: 'AI Receptionist & Automation',
     description:
       'Keep missing calls while you\'re on a job? An AI receptionist answers 24/7 in English or Spanish, takes the customer\'s details, books the appointment, and texts back anyone who hung up.',
@@ -44,7 +44,7 @@ export const services: Service[] = [
     badge: '24/7 call coverage',
   },
   {
-    icon: '🛡️',
+    icon: 'shield',
     title: 'Fractional CTO & Tech Partner',
     description:
       'A senior tech partner you can call before you sign a vendor contract, hire a developer, or replace a system — and when your tech breaks. Fractional CTO help on a monthly retainer, in English or Spanish.',
@@ -61,32 +61,32 @@ export const services: Service[] = [
 
 export const values: Value[] = [
   {
-    icon: '🔑',
+    icon: 'key',
     title: 'You own it',
     description: 'On custom builds, the code, the domain, and the accounts are in your name',
   },
   {
-    icon: '📝',
-    title: 'A fixed written quote',
+    icon: 'fileText',
+    title: 'A written quote',
     description: 'A written quote before any work starts. It only changes if the scope does, and you agree first'
   },
   {
-    icon: '✅',
+    icon: 'check',
     title: 'Milestones you approve',
     description: 'You sign off on each step before we move to the next one',
   },
   {
-    icon: '👀',
+    icon: 'eye',
     title: 'Progress you can see',
     description: 'Working software you can click through every week',
   },
   {
-    icon: '🧪',
+    icon: 'flask',
     title: 'Tested before it ships',
     description: 'Every change tested and reviewed before your customers see it',
   },
   {
-    icon: '🌎',
+    icon: 'languages',
     title: 'English or Spanish',
     description: 'Calls, updates, and the finished product in your language',
   },
@@ -308,7 +308,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     step: '2',
-    title: 'A fixed written quote',
+    title: 'A written quote',
     description:
       'A written quote and a list of milestones before any work starts. If the scope changes, we agree on it in writing first.',
   },

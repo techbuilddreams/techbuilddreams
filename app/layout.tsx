@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { MobileActionBar } from '@/components/layout/MobileActionBar';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { siteWideGraph } from '@/lib/schema';
 import { SITE_URL } from '@/lib/seo';
@@ -126,10 +127,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteWideGraph) }}
         />
       </head>
-      <body className="min-h-screen bg-white">
+      <body className="min-h-screen bg-white pb-20 md:pb-0">
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <MobileActionBar />
         <GoogleAnalytics />
         {/*
           Nurivion "Dreamer" chat widget — disabled 2026-12-14 (owner's call).

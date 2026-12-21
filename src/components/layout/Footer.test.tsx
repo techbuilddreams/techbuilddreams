@@ -10,3 +10,13 @@ describe('Footer logo', () => {
     expect(html).toMatch(/data-logo-plate="true"[^>]*class="[^"]*bg-white/);
   });
 });
+
+describe('Footer geography', () => {
+  const html = renderToStaticMarkup(<Footer />);
+
+  it('tells one story (Capital Region home, remote US) instead of a city list', () => {
+    expect(html).toContain('Capital Region');
+    expect(html).not.toContain('West New York');
+    expect(html).not.toContain('New Rochelle');
+  });
+});
