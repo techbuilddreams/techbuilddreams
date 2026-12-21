@@ -13,7 +13,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Miami Software Development for Small Business | Tech Build Dreams',
+    default: 'Small Business Websites & AI | Tech Build Dreams',
     template: '%s | Tech Build Dreams',
   },
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: SITE_URL,
     siteName: 'Tech Build Dreams LLC',
-    title: 'Miami Software Development for Small Business | Tech Build Dreams',
+    title: 'Small Business Websites & AI | Tech Build Dreams',
     description:
       'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Capital Region, NY & US-wide. English or Spanish.',
     locale: 'en_US',
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Tech Build Dreams — Miami software development for small businesses',
+        alt: 'Tech Build Dreams — websites, AI receptionists and app fixes for small businesses',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Miami Software Development for Small Business | Tech Build Dreams',
+    title: 'Small Business Websites & AI | Tech Build Dreams',
     description:
       'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Capital Region, NY & US-wide. English or Spanish.',
     images: ['/og-image.png'],
