@@ -154,7 +154,7 @@ export const Footer: React.FC = () => (
           &copy; {new Date().getFullYear()} Tech Build Dreams LLC. Building technology that builds
           dreams.
         </p>
-        <p data-build-version="true" className="mt-2 text-xs text-gray-500">
+        <p data-build-version="true" className="mt-2 text-xs text-gray-400">
           {buildInfo(process.env).label}
         </p>
       </div>

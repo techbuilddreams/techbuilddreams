@@ -51,8 +51,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ showCompareLin
               href={service.href}
               className="inline-flex items-center justify-center text-blue-600 font-semibold hover:text-blue-700 transition-colors"
             >
-              Learn more
-              <ArrowRight className="w-4 h-4 ml-1" />
+              {/* Descriptive anchor text: Google reads it as what the linked page is about. */}
+              More on {service.title}
+              <ArrowRight className="w-4 h-4 ml-1 flex-shrink-0" aria-hidden="true" />
             </Link>
           </article>
         ))}

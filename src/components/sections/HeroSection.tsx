@@ -22,8 +22,8 @@ export const HeroSection: React.FC = () => (
           </h1>
 
           <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl">
-            Websites, AI receptionists, and automations for small businesses, plus rescue for apps
-            built with AI tools. A written quote before any work starts. English or Spanish.
+            Tech Build Dreams builds websites, AI receptionists, and automations for small businesses,
+            plus rescue for apps built with AI tools. A written quote before any work starts. English or Spanish.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-4">

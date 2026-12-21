@@ -51,8 +51,15 @@ describe('copy rules (all pages)', () => {
     expect(hits(/based in (troy|miami|albany)|con base en|biscayne|on-site|geo\.placename/i)).toEqual([]);
   });
 
-  it('never puts a city in a page title or keyword (remote-first)', () => {
-    expect(hits(/(title|tagline)\s*[:=].*\b(miami|albany)\b|'[^']*\b(development|CTO|apps?) (in )?miami\b|miami (software|&|and albany)|miami, albany|· miami/i)).toEqual([]);
+  // Albany is allowed back in titles as a MARKET we serve remotely (owner OK 2026-12-21:
+  // "recover what gave us views" — GSC had the Albany mobile-app queries at #2 while it was in
+  // the title). Miami stays out: 0 clicks ever, position ~70, and it reads as a home city.
+  it('never puts Miami in a page title or keyword (remote-first)', () => {
+    expect(hits(/(title|tagline)\s*[:=].*\bmiami\b|'[^']*\b(development|CTO|apps?) (in )?miami\b|miami (software|&|and albany)|miami, albany|· miami/i)).toEqual([]);
+  });
+
+  it('names Albany only as a market served, never as where we are based', () => {
+    expect(hits(/(based|located|headquartered|office) in albany|albany office/i)).toEqual([]);
   });
 
   it('never says a team of AI agents builds the work', () => {

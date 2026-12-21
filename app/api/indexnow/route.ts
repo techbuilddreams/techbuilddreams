@@ -9,8 +9,10 @@ const ENDPOINT = 'https://api.indexnow.org/IndexNow';
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
+  const secret = process.env.CRON_SECRET;
   const auth = req.headers.get('authorization');
-  if (auth !== `Bearer ${process.env.CRON_SECRET}`) {
+  // Fail closed: with no secret configured, `Bearer undefined` must not authorize.
+  if (!secret || auth !== `Bearer ${secret}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -39,9 +41,13 @@ export async function GET(req: Request) {
     }),
   });
 
+  const ok = submitRes.status === 200 || submitRes.status === 202;
+  // One structured line per run: the only evidence the daily cron fired (Hobby keeps logs ~1h).
+  console.log(JSON.stringify({ event: 'indexnow', submitted: urls.length, indexNowStatus: submitRes.status, ok }));
+
   return NextResponse.json({
     submitted: urls.length,
     indexNowStatus: submitRes.status,
-    indexNowOk: submitRes.status === 200 || submitRes.status === 202,
+    indexNowOk: ok,
   });
 }

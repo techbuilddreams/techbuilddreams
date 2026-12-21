@@ -3,6 +3,8 @@ import type { ComponentType } from 'react';
 export interface BlogPost {
   slug: string;
   title: string;
+  /** <title> when `title` is over 60 chars; the H1 keeps the full headline. */
+  seoTitle?: string;
   description: string;
   datePublished: string;
   dateModified?: string;
@@ -13,12 +15,13 @@ export interface BlogPost {
 
 /** Shared by the /blog metadata and the RSS channel description. */
 export const BLOG_DESCRIPTION =
-  'Field notes from a senior engineer building AI voice agents, custom web platforms, and mobile apps for small and growing businesses. Honest pricing, real tradeoffs.';
+  'Field notes from a senior engineer building AI receptionists, websites and mobile apps for small businesses. Honest pricing, real tradeoffs.';
 
 export const posts: BlogPost[] = [
   {
     slug: 'capital-region-business-website-audit',
     title: 'I Audited 89 Capital Region Business Websites. Here Is What Is Broken.',
+    seoTitle: 'I Audited 89 Albany-Area Business Websites: What Is Broken',
     description:
       'A hand-checked audit of 89 small businesses across Albany, Schenectady, Troy, Colonie and Clifton Park: 28 with no website, 9 actually broken, 15 stale, 19 losing every lead that arrives after 5pm — plus the five-minute check to run on your own site tonight.',
     datePublished: '2026-09-14',
@@ -29,6 +32,7 @@ export const posts: BlogPost[] = [
   {
     slug: 'ai-visibility-for-small-business',
     title: 'AI Visibility for Small Business: How to Get Recommended by ChatGPT, Gemini, and Google AI Overviews',
+    seoTitle: 'AI Visibility for Small Business: Get Recommended by ChatGPT',
     description:
       'What AI visibility (AEO/GEO) actually means in 2026, how ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews decide who to recommend, and the seven-item checklist to fix your site this week — without paying a vendor.',
     datePublished: '2026-05-30',

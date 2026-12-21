@@ -3,12 +3,13 @@ import { ServicePage } from '@/components/templates/ServicePage';
 import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Mobile App Development for Small Business',
+  // Albany: GSC 2026-12 had "mobile app development company in albany" at #2 with 0 clicks once it left the title.
+  title: { absolute: 'Mobile App Development Company in Albany, NY & US-wide' },
   description:
-    'Need an app for your business? iPhone and Android apps for small businesses, including App Store and Google Play launch.',
+    'iPhone and Android apps for small businesses in Albany, NY and across the US. We build it, launch it on the App Store and Google Play, and you own the code.',
   alternates: { canonical: '/services/mobile-apps' },
   ...shareMetadata({
-    title: 'Mobile App Development for Small Business | Tech Build Dreams',
+    title: 'Mobile App Development Company in Albany, NY & US-wide',
     description:
       'iPhone and Android apps for small businesses, from first build to App Store and Google Play launch.',
     url: '/services/mobile-apps',
@@ -21,9 +22,9 @@ export default function MobileAppsPage() {
       slug="mobile-apps"
       title="Mobile App Development"
       h1="Mobile Apps Built for the App Store, Not Just for Demos"
-      tagline="Mobile App Development · iOS & Flutter"
+      tagline="Mobile App Development · Albany, NY & US-wide"
       intro="Native iOS apps in Swift and cross-platform iOS/Android apps in Flutter, designed and built for products that need to ship — and then keep shipping. App Store submission, subscriptions, push notifications, analytics, and ongoing release management included, not bolted on later."
-      audience="Small and medium-sized businesses that need an app for their customers or their crew — bookings, loyalty, ordering, field work — and owners launching an app of their own who need it to actually get through App Store review."
+      audience="Small and medium-sized businesses in Albany, NY and across the US that need an app for their customers or their crew — bookings, loyalty, ordering, field work — and owners launching an app of their own who need it to actually get through App Store review."
       features={[
         'Native iOS development in Swift / SwiftUI',
         'Cross-platform iOS + Android in Flutter (single codebase)',

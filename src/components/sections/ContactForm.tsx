@@ -93,7 +93,7 @@ export const ContactForm: React.FC<{ locale?: FormLocale }> = ({ locale = 'en' }
           </div>
           <div>
             <label htmlFor={`${idPrefix}-phone`} className="block text-sm font-medium text-gray-700 mb-2">
-              {t.phone} <span className="text-gray-400 font-normal">{t.optional}</span>
+              {t.phone} <span className="text-gray-500 font-normal">{t.optional}</span>
             </label>
             <input
               id={`${idPrefix}-phone`}

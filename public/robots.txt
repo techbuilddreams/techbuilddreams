@@ -1,26 +1,56 @@
 # https://www.robotstxt.org/robotstxt.html
+# Everything is open to every crawler. The named groups below are explicit
+# welcomes for search and AI crawlers (tokens current as of 2026-12-21);
+# a named group replaces `*` for that bot, so each one repeats Allow: /.
 User-agent: *
 Allow: /
 
-# AI crawlers — explicitly welcomed for indexing and citation
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Google AI (Gemini / AI Overviews grounding)
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Claude-Web
+# Anthropic
+User-agent: ClaudeBot
 Allow: /
 
-User-agent: anthropic-ai
+User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Googlebot-Extended
+User-agent: Perplexity-User
 Allow: /
 
+# Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Others
 User-agent: CCBot
 Allow: /
 

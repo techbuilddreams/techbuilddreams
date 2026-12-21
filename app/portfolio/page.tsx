@@ -8,12 +8,12 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Portfolio — Software Development & AI Case Studies',
+  title: 'Portfolio: Websites, Apps & AI Case Studies',
   description:
-    'Selected case studies from Tech Build Dreams LLC: AI-powered SaaS, gig-economy mobile apps, bilingual marketing sites, and 24/7 service-business websites. Capital Region, NY, and US-wide.',
+    'Real projects by Tech Build Dreams: AI-powered SaaS, mobile apps on the App Store and Google Play, bilingual business websites. Live links, real screenshots.',
   alternates: { canonical: '/portfolio' },
   ...shareMetadata({
-    title: 'Portfolio — Software Development & AI Case Studies',
+    title: 'Portfolio: Websites, Apps & AI Case Studies',
     description:
       'Selected case studies: AI SaaS, mobile apps, and business sites built by Tech Build Dreams.',
     url: '/portfolio',

@@ -18,8 +18,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
+  // Absolute: Google shows the site name above the title, so the brand suffix only costs characters.
   return {
-    title: post.title,
+    title: { absolute: post.seoTitle ?? post.title },
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     ...shareMetadata({

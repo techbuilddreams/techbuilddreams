@@ -6,11 +6,11 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Blog — Notes on AI, Software Development, and Building Real Businesses',
+  title: 'Blog: AI, Websites & Apps for Small Business',
   description: BLOG_DESCRIPTION,
   alternates: { canonical: '/blog' },
   ...shareMetadata({
-    title: 'Blog — Tech Build Dreams LLC',
+    title: 'Blog: AI, Websites & Apps for Small Business',
     description: 'Field notes from a senior engineer building AI, web, and mobile for real businesses.',
     url: '/blog',
   }),
