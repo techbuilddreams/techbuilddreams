@@ -41,9 +41,12 @@ describe('/bronx-westchester', () => {
     expect(html).not.toContain('tripleiroadsideservices.com');
   });
 
-  it('makes no claim we cannot back: no home base, no visit frequency', () => {
+  // Owner fact 2026-12-21: in the Bronx in person at least once a month. Claim exactly that, never more.
+  it('states the real visit cadence (at least once a month) and nothing bigger; no home base', () => {
     expect(text).not.toMatch(/based in|located in|office in|con base en/i);
-    expect(text).not.toMatch(/times a month|twice a month|veces al mes|every week|cada semana/i);
+    expect(text).toMatch(/at least once a month/i);
+    expect(text).toMatch(/al menos una vez al mes/i);
+    expect(text).not.toMatch(/twice a month|times a month|veces al mes|every week|cada semana/i);
   });
 
   it('carries a real Spanish section, marked as Spanish, with Spanish contact routes', () => {

@@ -204,7 +204,8 @@ export const regions: readonly Region[] = [
     slug: 'bronx-westchester',
     name: 'Bronx & Westchester',
     stateAbbr: 'NY',
-    proof: 'We built and launched the first website for Triple I Roadside Services, a 24/7 towing company in the Bronx.',
+    proof:
+      'We built and launched the first website for Triple I Roadside Services, a 24/7 towing company in the Bronx. Shender is there at least once a month.',
   },
 ];
 

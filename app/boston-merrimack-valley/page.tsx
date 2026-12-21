@@ -56,20 +56,16 @@ const service = serviceSchema({
 
 const PROBLEMS = [
   {
-    title: 'The phone rings while your hands are full',
-    body: 'An AI receptionist picks up in English or Spanish, takes the details and books the appointment. The caller gets an answer instead of a voicemail.',
+    title: 'Your customers search in two languages, and your website speaks one',
+    body: `A fast website in English and Spanish, with the Spanish written by a native speaker instead of a translation plugin, so Google can match it to someone in Lawrence, Methuen or Lowell looking for what you do in either language. Websites from ${usd}; you get a written quote before any work starts.`,
   },
   {
-    title: 'People search, and another shop comes up',
-    body: `A fast website with your hours, your services and a button that calls you, built so Google can find it when someone in Lawrence or Lowell looks for what you do. Websites from ${usd}, with a written quote before any work starts.`,
+    title: 'A caller starts in Spanish and lands in an English voicemail',
+    body: 'An AI receptionist that answers in the language the caller uses, takes down what they need and books the appointment. The owner at the counter no longer has to choose between the customer in front of them and the one on the line.',
   },
   {
-    title: 'The business lives in a notebook, a spreadsheet and WhatsApp',
-    body: 'Automations that keep bookings, orders and follow-ups in one place, so nobody types the same thing three times.',
-  },
-  {
-    title: 'An app that stalled halfway',
-    body: 'Started it with Lovable, Bolt or Cursor, or the previous developer stopped answering? I find what is actually broken and finish it. New iPhone and Android apps too, when the business really needs one.',
+    title: 'Some things are easier to explain across a table',
+    body: 'Most of the work happens by phone, video and screen share. But I am in Lawrence and Boston about twice a month, and a few things go faster standing in your shop: how orders come in, where the appointment book lives, what gets typed twice.',
   },
 ];
 
@@ -80,8 +76,8 @@ const FAQS_ES = [
       'Casi todo se resuelve por teléfono, video y pantalla compartida. Estoy en Lawrence y en Boston unas dos veces al mes, y cuando un proyecto lo necesita nos sentamos en tu negocio. ¿Qué tendríamos que ver juntos para que valga la visita?',
   },
   {
-    question: '¿Cuánto cuesta?',
-    answer: `Las páginas web empiezan desde USD ${pricing.websiteFromUsd}. Para lo demás recibes una cotización por escrito después de una llamada gratis de 15 minutos. Ves el precio antes de que empiece cualquier trabajo.`,
+    question: '¿Cuánto cuesta una página web?',
+    answer: `Desde USD ${pricing.websiteFromUsd}. Lo demás depende de lo que necesite tu negocio: en la llamada gratis de 15 minutos me cuentas qué pasa y después te mando una cotización por escrito, en español. Nada empieza hasta que hayas visto el precio.`,
   },
   {
     question: '¿Hablas español de verdad?',
@@ -119,9 +115,9 @@ export default function BostonMerrimackValleyPage() {
                 From Lawrence to Boston, a website people find and a phone that gets answered.
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
-                I&rsquo;m Shender Ramos, a software engineer who grew up in Lawrence. I build websites, AI
-                receptionists and apps for small businesses across the Merrimack Valley and Boston, in English or
-                Spanish.
+                I grew up in Lawrence, studied at {business.founder.alumniOf}, and I&rsquo;m back about twice a month.
+                I&rsquo;m Shender Ramos, a software engineer, and I build websites and phone answering that work in
+                both English and Spanish for small businesses from Lawrence and Lowell to Boston.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
                 <BookCallLink className={primaryBtn}>
@@ -175,8 +171,9 @@ export default function BostonMerrimackValleyPage() {
             </p>
             <p>
               I know the kind of business that fills Essex Street and the old mill buildings along the Merrimack:
-              the owner answers the phone, works the counter, and does the books at night. AI is how I work faster.
-              The person who checks the work and answers you is me.
+              the owner answers the phone, works the counter, and does the books at night. I use AI to build faster
+              than one engineer used to. The quote, the decisions and the replies still come from me, in Spanish if
+              that is how you run your day.
             </p>
           </div>
         </Container>
@@ -185,7 +182,7 @@ export default function BostonMerrimackValleyPage() {
       <section className="py-20 bg-white" aria-labelledby="problems">
         <Container>
           <h2 id="problems" className={`${h2} mb-12`}>
-            Four problems worth a 15-minute call
+            What I&rsquo;d look at first in a business that sells in two languages
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {PROBLEMS.map((p) => (
@@ -196,9 +193,9 @@ export default function BostonMerrimackValleyPage() {
             ))}
           </div>
           <p className="mt-8 text-gray-600">
-            Stuck with an app built with AI?{' '}
-            <Link href="/ai-app-rescue" className="text-blue-700 font-semibold hover:text-blue-800">
-              See how app rescue works →
+            Automations, a stalled app, a new iPhone or Android app?{' '}
+            <Link href="/services" className="text-blue-700 font-semibold hover:text-blue-800">
+              The full list of services is here →
             </Link>
           </p>
         </Container>
@@ -220,10 +217,11 @@ export default function BostonMerrimackValleyPage() {
               al mes.
             </p>
             <p>
-              Hago páginas web, una recepcionista con IA que contesta en español o en inglés y agenda las citas,
-              automatizaciones que reemplazan las hojas de cálculo, y apps. Sea una bodega, un salón, un taller o un
-              restaurante, la llamada, la cotización y los mensajes durante el trabajo pueden ser en español. La IA
-              es la herramienta. El que revisa el trabajo y te contesta soy yo.
+              En Lawrence el español se oye en la calle, en el mostrador y en el teléfono. Por eso lo primero que
+              armo aquí es lo que tu cliente ve y oye: una página web que se lee bien en los dos idiomas y una
+              recepcionista con IA que contesta en el idioma en que le hablan y agenda la cita. La IA me deja
+              avanzar más rápido; la cotización, las decisiones y las respuestas salen de mí. Y si hace falta, lo
+              vemos sentados en tu negocio la próxima vez que yo esté por allá.
             </p>
           </div>
 

@@ -5,7 +5,7 @@ import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { FounderCard } from '@/components/ui/FounderCard';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
-import { proof, playStoreSummary } from '@/data/proof';
+import { proof } from '@/data/proof';
 import { regionCities } from '@/data/business';
 import { pricing } from '@/data/pricing';
 import { BOOKING_HREF } from '@/lib/booking';
@@ -18,7 +18,7 @@ import { shareMetadata } from '@/lib/seo';
  * 2026-12-21, from owner facts only: Triple I Roadside Services (Bronx) is a
  * nameable client; we built and launched its first website, and the client now
  * runs it themselves (so we link our case study, never their live site).
- * Visit frequency is unknown, so no in-person cadence is claimed.
+ * Owner fact (later the same day): in the Bronx in person at least once a month; claim exactly that.
  * One bilingual page (Spanish section marked lang="es"), so no hreflang.
  */
 
@@ -58,32 +58,28 @@ const service = serviceSchema({
 
 const PROBLEMS = [
   {
-    title: 'The phone rings while you are under a car',
-    body: 'An AI receptionist picks up in English or Spanish, takes the details and books the appointment. The caller gets an answer instead of a voicemail.',
+    title: 'The customer is on the sidewalk with a phone, and needs you now',
+    body: `A mobile-first website where calling you is one tap and the first screen says what you do and which neighborhoods you cover. That is how I built the Triple I site. Websites from ${usd}, quoted in writing before I start.`,
   },
   {
-    title: 'Someone searches from the sidewalk, and another shop gets the call',
-    body: `A fast, mobile-first website with your hours, your services, the areas you cover and a button that calls you, built so Google can find it when someone in the Bronx or Yonkers looks for what you do. Websites from ${usd}, with a written quote before any work starts.`,
+    title: 'The phone rings while you are under a car or out on a job',
+    body: 'An AI receptionist picks up, in English or Spanish, asks what happened and where, and books the job or takes the message. At 2am too.',
   },
   {
-    title: 'Jobs live in a notebook, a spreadsheet and WhatsApp',
-    body: 'Automations that keep bookings, orders and follow-ups in one place, so nobody types the same thing three times.',
-  },
-  {
-    title: 'An app that stalled halfway',
-    body: 'Started it with Lovable, Bolt or Cursor, or the previous developer stopped answering? I find what is actually broken and finish it. New iPhone and Android apps too, when the business really needs one.',
+    title: 'Google shows the shop two blocks away, not yours',
+    body: 'A page for each service and each area you cover, so a search like "tire change near me" in the Bronx or Yonkers has a page of yours to land on. Triple I launched with that same structure: service pages and coverage pages.',
   },
 ];
 
 const FAQS_ES = [
   {
-    question: '¿Vienes en persona?',
+    question: '¿Nos podemos ver en persona?',
     answer:
-      'Casi todo se resuelve por teléfono, video y pantalla compartida, y en persona cuando un proyecto lo necesita. ¿Qué tendríamos que ver juntos en tu negocio para que valga la visita?',
+      'Sí. Estoy en el Bronx al menos una vez al mes, así que si algo de verdad hay que verlo en tu negocio, lo cuadramos para ese día. Lo demás se hace por llamada, video y compartiendo pantalla. ¿Qué parte crees que no se puede resolver por teléfono?',
   },
   {
-    question: '¿Cuánto cuesta?',
-    answer: `Las páginas web empiezan desde USD ${pricing.websiteFromUsd}. Para lo demás recibes una cotización por escrito después de una llamada gratis de 15 minutos. Ves el precio antes de que empiece cualquier trabajo.`,
+    question: '¿Cuánto me va a costar?',
+    answer: `Depende de lo que haga falta, y por eso no te doy un número a ciegas. El punto de partida para una página web es USD ${pricing.websiteFromUsd}; la recepcionista con IA y lo demás se cotizan por escrito después de una llamada gratis de 15 minutos. El precio lo conoces antes de que yo toque nada.`,
   },
   {
     question: '¿Has trabajado con algún negocio del Bronx?',
@@ -121,9 +117,10 @@ export default function BronxWestchesterPage() {
                 From the Bronx to White Plains, a website that gets the call and a phone that gets answered.
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
-                I&rsquo;m Shender Ramos, a software engineer with more than 10 years of experience. I build websites,
-                AI receptionists and apps for small businesses in the Bronx, Yonkers, White Plains and New Rochelle,
-                in English or Spanish.
+                The first website of a 24/7 Bronx towing company is my work: I designed it, built it and launched
+                it. I&rsquo;m Shender Ramos, ten-plus years writing software, and I&rsquo;m in the Bronx at least once
+                a month. I build call-first websites and AI phone answering for small businesses in the Bronx,
+                Yonkers, White Plains and New Rochelle, in English or Spanish.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
                 <BookCallLink className={primaryBtn}>
@@ -171,17 +168,9 @@ export default function BronxWestchesterPage() {
             </p>
             <p>
               Most businesses here work the same way, whether it is an auto repair shop, a deli, a salon or a
-              contractor. The customer has a phone in hand and wants an answer now. My own apps are live on the App
-              Store and Google Play.{' '}
-              <a
-                href={proof.tablaJaladora.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-700 hover:text-blue-800"
-              >
-                {proof.tablaJaladora.name}: {playStoreSummary(proof.tablaJaladora, 'en')}
-              </a>
-              . AI is how I work faster. The person who checks the work and answers you is me.
+              contractor. The customer has a phone in hand and wants an answer now. I use AI tools to get the work
+              done sooner. Nothing goes live until I have checked it myself, and your questions come to me, not to
+              a bot.
             </p>
           </div>
         </Container>
@@ -190,7 +179,7 @@ export default function BronxWestchesterPage() {
       <section className="py-20 bg-white" aria-labelledby="problems">
         <Container>
           <h2 id="problems" className={`${h2} mb-12`}>
-            Four problems worth a 15-minute call
+            What I&rsquo;d build for a business that lives on its phone
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {PROBLEMS.map((p) => (
@@ -201,10 +190,15 @@ export default function BronxWestchesterPage() {
             ))}
           </div>
           <p className="mt-8 text-gray-600">
-            Stuck with an app built with AI?{' '}
+            Have an app from Lovable, Bolt or Cursor that stalled?{' '}
             <Link href="/ai-app-rescue" className="text-blue-700 font-semibold hover:text-blue-800">
-              See how app rescue works →
+              App rescue is its own page →
+            </Link>{' '}
+            Everything else is under{' '}
+            <Link href="/services" className="text-blue-700 font-semibold hover:text-blue-800">
+              services
             </Link>
+            .
           </p>
         </Container>
       </section>
@@ -212,12 +206,12 @@ export default function BronxWestchesterPage() {
       <section lang="es" className="py-20 bg-gray-50" aria-labelledby="espanol">
         <Container maxWidth="4xl">
           <h2 id="espanol" className={h2}>
-            ¿Tienes un negocio en el Bronx, Yonkers o New Rochelle? Hablemos en español.
+            ¿Tienes un negocio en el Bronx, Yonkers o New Rochelle? Te atiendo en español.
           </h2>
           <div className="space-y-4 text-lg text-gray-700 leading-relaxed mb-10">
             <p>
-              Parece que tu negocio vive del teléfono: si nadie contesta, el cliente llama al siguiente. Y cuando
-              buscas ayuda con la página web, todo llega en inglés, con palabras técnicas y sin un precio claro.
+              Parece que tu negocio vive del teléfono: si nadie contesta, el cliente llama al siguiente. Y casi
+              siempre suena cuando menos puedes: con las manos ocupadas, manejando o de madrugada.
             </p>
             <p>
               Soy Shender Ramos, ingeniero de software latino con más de 10 años de experiencia. Diseñé y construí la
@@ -226,10 +220,10 @@ export default function BronxWestchesterPage() {
               llamar al despacho, y páginas claras de servicios y cobertura.
             </p>
             <p>
-              Hago páginas web, una recepcionista con IA que contesta en español o en inglés y agenda las citas,
-              automatizaciones que reemplazan las hojas de cálculo y el desorden de WhatsApp, y apps. Sea un taller,
-              una bodega, un salón o un contratista, la llamada, la cotización y los mensajes durante el trabajo
-              pueden ser en español. La IA es la herramienta. El que revisa el trabajo y te contesta soy yo.
+              Eso mismo hago para un negocio de aquí, sea un taller, una bodega, un salón o un contratista: una
+              página web pensada para el celular, con el botón de llamar arriba y las zonas que cubres bien claras,
+              y una recepcionista con IA que atiende cuando tú no puedes y anota qué pasó y dónde. La IA me ayuda a
+              entregar antes. Quien revisa cada cosa antes de publicarla y quien te contesta soy yo.
             </p>
           </div>
 
@@ -256,17 +250,18 @@ export default function BronxWestchesterPage() {
               Escríbeme por WhatsApp
             </a>
           </div>
-          <p className="mt-4 text-gray-600">Sin presión. Si no soy el indicado para tu caso, te lo digo.</p>
+          <p className="mt-4 text-gray-600">Si tu caso no es para mí, te lo digo en la misma llamada.</p>
         </Container>
       </section>
 
       <section className="py-20 bg-white" aria-labelledby="where">
         <Container maxWidth="4xl">
           <h2 id="where" className={h2}>
-            Where we meet you
+            In the Bronx at least once a month
           </h2>
           <p className="text-lg text-gray-700 mb-6">
-            By phone, video and screen share, and in person when a project needs it.
+            That is when we can meet at your shop, your counter or your truck. Between those days the work keeps
+            moving over calls, video and a shared screen, so nothing waits for my next trip.
           </p>
           <p className="text-gray-600">{CITIES.join(' · ')}</p>
           <p className="mt-4 text-gray-600">
