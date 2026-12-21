@@ -9,6 +9,7 @@ import { SECTION_IDS, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constan
 
 const navLinks = [
   { href: '/services', label: 'Services' },
+  { href: '/ai-app-rescue', label: 'AI App Rescue' },
   { href: '/portfolio', label: 'Our Work' },
   { href: `/#${SECTION_IDS.OUR_PROCESS}`, label: 'Our Process' },
   { href: '/about', label: 'About' },

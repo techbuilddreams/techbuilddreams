@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { ValuesSection } from '@/components/sections/ValuesSection';
 import { PricingSection } from '@/components/sections/PricingSection';
+import { AiRescueTeaser } from '@/components/sections/AiRescueTeaser';
 import { CustomersSection } from '@/components/sections/CustomersSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { AboutSection } from '@/components/sections/AboutSection';
@@ -47,6 +48,7 @@ export default function HomePage() {
       />
       <HeroSection />
       <ServicesSection />
+      <AiRescueTeaser />
       <ValuesSection />
       <PricingSection />
       <CustomersSection />

@@ -16,6 +16,7 @@ const serviceLinks = [
   { href: '/services/mobile-apps', label: 'Mobile App Development' },
   { href: '/services/ai-voice-agents', label: 'AI Receptionist & Automation' },
   { href: '/services/fractional-cto', label: 'Fractional CTO & Tech Partner' },
+  { href: '/ai-app-rescue', label: 'AI App Rescue' },
 ];
 
 export const Footer: React.FC = () => (

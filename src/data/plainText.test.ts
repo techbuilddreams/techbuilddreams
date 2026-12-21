@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as siteData from './siteData';
 import * as blog from './blog';
 import { business } from './business';
+import * as aiRescue from './aiRescue';
 
 /**
  * Strings in src/data are rendered by React as TEXT, not HTML, so an entity
@@ -22,6 +23,7 @@ describe('data strings are plain text', () => {
   collectStrings(siteData, 'siteData', strings);
   collectStrings(blog, 'blog', strings);
   collectStrings(business, 'business', strings);
+  collectStrings(aiRescue, 'aiRescue', strings);
 
   it('found strings to check', () => {
     expect(strings.length).toBeGreaterThan(50);
