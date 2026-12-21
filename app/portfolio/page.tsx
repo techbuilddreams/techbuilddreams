@@ -92,7 +92,7 @@ export default function PortfolioPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Want to see your project here?
           </h2>
-          <p className="text-blue-100 text-lg mb-8">
+          <p className="text-white text-lg mb-8">
             Tell us what you&rsquo;re building. We respond within 24 hours.
           </p>
           <Link

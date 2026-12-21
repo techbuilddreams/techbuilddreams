@@ -89,7 +89,7 @@ export default function ServicesPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Not sure which service fits?
           </h2>
-          <p className="text-blue-100 text-lg mb-8">
+          <p className="text-white text-lg mb-8">
             Free 15-minute discovery call. We&rsquo;ll tell you which engagement makes sense — and
             when none of them do.
           </p>

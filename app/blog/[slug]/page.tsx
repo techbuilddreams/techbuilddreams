@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Want to talk about your project?
           </h2>
-          <p className="text-blue-100 text-lg mb-8">
+          <p className="text-white text-lg mb-8">
             Free 15-minute discovery call. We respond within 24 hours.
           </p>
           <Link

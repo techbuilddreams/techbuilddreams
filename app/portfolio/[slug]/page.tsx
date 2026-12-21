@@ -136,7 +136,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Have a project like this?
           </h2>
-          <p className="text-blue-100 text-lg mb-8">
+          <p className="text-white text-lg mb-8">
             Tell us what you&rsquo;re building — we respond within 24 hours.
           </p>
           <Link
