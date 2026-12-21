@@ -209,6 +209,29 @@ export const regions: readonly Region[] = [
   },
 ];
 
+/**
+ * Countries outside the US where we have clients and go in person. Deliberately
+ * NOT in `serviceAreas` (that list mirrors the US Google Business Profile) and
+ * with no landing page of its own (owner, 2026-12-21: hub card only; a new
+ * market needs pricing and payment decisions first). Case studies are the proof.
+ */
+export interface AbroadArea {
+  country: string;
+  cities: string[];
+  proof: string;
+  /** Portfolio slugs (each must have a detail page). */
+  caseStudies: string[];
+}
+
+export const abroadAreas: readonly AbroadArea[] = [
+  {
+    country: 'Dominican Republic',
+    cities: ['Santo Domingo', 'Santiago'],
+    proof: 'Three projects in our portfolio are Dominican, and Shender is there in person at least every two to three months.',
+    caseStudies: ['drfactory', 'jysmartsolution', 'tiendacloud'],
+  },
+];
+
 /** A city as it reads mid-sentence: people say "the Bronx". */
 export function cityInProse(city: string): string {
   return city === 'Bronx' ? 'the Bronx' : city;

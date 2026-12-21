@@ -1,4 +1,4 @@
-import { business, regions, regionCities, cityInProse } from '../data/business';
+import { business, regions, regionCities, cityInProse, abroadAreas } from '../data/business';
 import { services, customers } from '../data/siteData';
 import { SITE_URL, absUrl } from './seo';
 
@@ -17,9 +17,12 @@ function portfolioUrl(customer: (typeof customers)[number]): string {
 }
 
 function serviceAreaLines(): string[] {
-  return business.serviceAreas.map((area) =>
-    area.city ? `${area.city}, ${area.state} (${area.note})` : `${area.state} (${area.note})`,
-  );
+  return [
+    ...business.serviceAreas.map((area) =>
+      area.city ? `${area.city}, ${area.state} (${area.note})` : `${area.state} (${area.note})`,
+    ),
+    ...abroadAreas.map((a) => `${a.cities.join(' and ')}, ${a.country} (clients there; in person every 2-3 months)`),
+  ];
 }
 
 /** Landing pages worth citing directly, beyond the service list. */

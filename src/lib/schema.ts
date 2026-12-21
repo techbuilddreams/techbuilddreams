@@ -6,7 +6,7 @@ import {
   SERVICE_IDS,
   absUrl,
 } from './seo';
-import { business, organizationSameAs, serviceAreaStates } from '../data/business';
+import { business, organizationSameAs, serviceAreaStates, abroadAreas } from '../data/business';
 
 export const organizationSchema = {
   '@type': ['LocalBusiness', 'ProfessionalService', 'Organization'],
@@ -39,6 +39,7 @@ export const organizationSchema = {
     })),
     ...serviceAreaStates().map((state) => ({ '@type': 'State', name: state })),
     { '@type': 'Country', name: 'United States' },
+    ...abroadAreas.map((a) => ({ '@type': 'Country', name: a.country })),
   ],
   // No `serviceArea: [{ ... 'United States' }]` here — that field is the
   // Organization-level analog of the GBP's single service-area radius, and a

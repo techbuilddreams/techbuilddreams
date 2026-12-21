@@ -88,3 +88,9 @@ Rules: "in person when a project needs it" only where true; never "based in" (co
 - Rompedor (Opus) found no P0; its items 2–9 are fixed with tests (vacuous tests tightened, WCAG lang, list grammar, card-link a11y).
 - **FIXED on develop (branch `fix/region-overlap`, not released):** Boston/Bronx overlap 0.35 → 0.046 (Capital ≤ 0.055). Fable rewrote each page around its own angle — Boston = two languages + Lawrence; Bronx = phone-first business + Triple I + monthly visit. 3 cards each + link to /services; Tabla Jaladora line kept on Boston only. `app/regionPages.test.tsx` caps pairwise 5-gram Jaccard at 0.15, so a 4th region page can't be a copy. Was: Boston and Bronx pages share ~1/3 of their text (5-gram Jaccard 0.33: the "four problems" block, founder bio, Tabla Jaladora line, Spanish FAQ). Capital vs either ≈ 0.07. Doorway risk now that the hub lists them side by side. Recommendation: give each region its own services block (local examples) or cut the shared block to a link to /services, plus a test capping pairwise overlap (≤ 0.15). Its own release.
 - Smoke OK in prod: 200, title, ItemList + Breadcrumb schema, region links, sitemap, llms.txt ("the Bronx"), hub link on region pages and footer, footer v2.10.0.
+
+### Dominican Republic (owner, 2026-12-21) — hub card only, on develop, not released
+- Facts: DR Factory C+ (Santiago), JY Smart Solutions (Santo Domingo), TiendaCloud — all already public case studies. In the DR in person **at least every 2–3 months**.
+- Owner chose: a card on `/service-areas` linking the 3 case studies; NO own DR page. A DR page = a new market (DOP vs USD pricing, Cardnet since Stripe doesn't serve DR, DGII) — decide those first.
+- `abroadAreas` in business.ts → hub card, org schema `areaServed` Country, llms.txt. NOT in `serviceAreas` (that mirrors the US GBP).
+- Next release (develop): overlap fix + DR card → **v2.11.0** (minor: new hub content). Waits for owner OK.

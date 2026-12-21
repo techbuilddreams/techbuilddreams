@@ -8,7 +8,10 @@ import BostonPage from '../boston-merrimack-valley/page';
 import BronxPage from '../bronx-westchester/page';
 import { BOOKING_HREF } from '@/lib/booking';
 import { COMPANY_PHONE } from '@/constants';
-import { business, regions, regionCities, remoteOnlyAreas } from '@/data/business';
+import { business, regions, regionCities, remoteOnlyAreas, abroadAreas } from '@/data/business';
+import { customers } from '@/data/siteData';
+import { buildLlmsTxt } from '@/lib/aiDiscovery';
+import { organizationSchema } from '@/lib/schema';
 import sitemap from '../sitemap';
 
 const html = renderToStaticMarkup(<ServiceAreasPage />);
@@ -82,6 +85,45 @@ describe('/service-areas', () => {
     expect(html).toContain(`href="${BOOKING_HREF}"`);
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);
     expect(html).toContain('href="/es"');
+  });
+});
+
+/**
+ * Owner facts 2026-12-21: three portfolio clients are Dominican (DR Factory C+,
+ * JY Smart Solutions, TiendaCloud) and Shender is there at least every 2-3 months.
+ * Owner chose: a hub card only, no own DR page (a new market needs pricing and
+ * payment decisions first). Not in serviceAreas: that list mirrors the US GBP.
+ */
+describe('/service-areas: Dominican Republic card', () => {
+  const dr = abroadAreas.find((a) => a.country === 'Dominican Republic');
+  // The card runs from its marker to the end of the regions grid section.
+  const card = html.match(/data-abroad="Dominican Republic"(.*?)<\/section>/s)?.[1] ?? '';
+
+  it('exists, with Santo Domingo and Santiago', () => {
+    expect(dr).toBeDefined();
+    expect(card).toContain('Santo Domingo');
+    expect(card).toContain('Santiago');
+  });
+
+  it('links each Dominican case study, and each one has a real page', () => {
+    for (const slug of dr!.caseStudies) {
+      const c = customers.find((x) => x.slug === slug);
+      expect(c?.hasDetailPage).toBe(true);
+      expect(card).toContain(`href="/portfolio/${slug}"`);
+      expect(card).toContain(c!.name.replace(/&/g, '&amp;'));
+    }
+    expect(dr!.caseStudies).toEqual(['drfactory', 'jysmartsolution', 'tiendacloud']);
+  });
+
+  it('states the real visit cadence and nothing bigger', () => {
+    expect(card).toMatch(/at least every two to three months/i);
+    expect(card).not.toMatch(/once a month|twice a month|based in|located in/i);
+  });
+
+  it('is in the org schema and llms.txt, but not in the GBP-mirrored serviceAreas', () => {
+    expect(JSON.stringify(organizationSchema.areaServed)).toContain('"Country","name":"Dominican Republic"');
+    expect(buildLlmsTxt()).toMatch(/Dominican Republic/);
+    expect(business.serviceAreas.some((a) => /Dominican/.test(a.state))).toBe(false);
   });
 });
 

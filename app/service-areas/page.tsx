@@ -4,7 +4,8 @@ import { Calendar, Phone, MapPin, ArrowRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
-import { regions, regionCities, remoteOnlyAreas } from '@/data/business';
+import { regions, regionCities, remoteOnlyAreas, abroadAreas } from '@/data/business';
+import { customers } from '@/data/siteData';
 import { breadcrumbSchema, pageItemListSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
@@ -94,6 +95,32 @@ export default function ServiceAreasPage() {
                   See {r.name}
                   <ArrowRight className="w-4 h-4 ml-1.5" />
                 </span>
+              </div>
+            ))}
+            {abroadAreas.map((a) => (
+              <div
+                key={a.country}
+                data-abroad={a.country}
+                className="rounded-2xl border border-gray-200 bg-white p-8 flex flex-col md:col-span-3"
+              >
+                <h3 className="text-2xl font-semibold text-gray-900 mb-2">{a.country}</h3>
+                <p className="flex items-start text-sm text-gray-600 mb-4">
+                  <MapPin className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" aria-hidden="true" />
+                  {a.cities.join(' · ')}
+                </p>
+                <p className="text-gray-700 leading-relaxed mb-4">{a.proof}</p>
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                  {a.caseStudies.map((slug) => {
+                    const c = customers.find((x) => x.slug === slug);
+                    return c ? (
+                      <li key={slug}>
+                        <Link href={`/portfolio/${slug}`} className="font-semibold text-blue-700 hover:text-blue-800">
+                          {c.name} →
+                        </Link>
+                      </li>
+                    ) : null;
+                  })}
+                </ul>
               </div>
             ))}
           </div>
