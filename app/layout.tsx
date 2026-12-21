@@ -83,6 +83,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: '/',
+    languages: { en: '/', es: '/es', 'x-default': '/' },
   },
   other: {
     'geo.region': 'US-FL',

@@ -14,6 +14,7 @@ const navLinks = [
   { href: `/#${SECTION_IDS.OUR_PROCESS}`, label: 'Our Process' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
+  { href: '/es', label: 'Español' },
 ];
 
 export const Navbar: React.FC = () => {

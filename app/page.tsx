@@ -13,7 +13,7 @@ import { faqs, customers } from '@/data/siteData';
 import { faqPageSchema, breadcrumbSchema, portfolioItemListSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', es: '/es', 'x-default': '/' } },
 };
 
 const homeFaqSchema = faqPageSchema(faqs);
