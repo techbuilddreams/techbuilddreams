@@ -30,13 +30,11 @@ export const PricingSection: React.FC = () => (
         </div>
 
         <div className={`${cardClass} bg-white`}>
-          <h3 className="font-semibold text-gray-900 mb-2">Website care plan</h3>
-          <p className="mb-4">
-            <span className="text-4xl font-bold text-gray-900">{formatUsd(pricing.carePlanMonthlyUsd)}</span>
-            <span className="text-sm text-gray-500">/month</span>
-          </p>
+          <h3 className="font-semibold text-gray-900 mb-2">Care plan for websites &amp; apps</h3>
+          <p className="mb-4 text-2xl font-bold text-gray-900">Priced with your project</p>
           <p className="text-gray-600">
-            {pricing.carePlanIncludes} New features are quoted separately.
+            {pricing.carePlanIncludes} {pricing.carePlanAppsAlso} New features are quoted
+            separately. It goes in the same written quote as the build.
           </p>
         </div>
 

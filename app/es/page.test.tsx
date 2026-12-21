@@ -40,7 +40,7 @@ describe('/es', () => {
 
   it('uses the same price anchors and real proof', () => {
     expect(html).toContain('USD 500');
-    expect(html).toContain('USD 100');
+    expect(html).not.toContain('USD 100');
     expect(html).toContain(`href="${GOOGLE_BUSINESS_PROFILE}"`);
   });
 
@@ -74,5 +74,14 @@ describe('/es founder card', () => {
     expect(html).toMatch(/<img[^>]*alt="Shender Ramos, fundador de Tech Build Dreams, en su escritorio"[^>]*>/);
     expect(html).toContain('shender-ramos-founder.jpg');
     expect(html).not.toMatch(/>SR<\/div>/);
+  });
+});
+
+describe('/es precios', () => {
+  it('el plan de mantenimiento cubre sitios y apps, sin número', () => {
+    expect(html).toContain('Plan de mantenimiento para sitios y apps');
+    expect(html).toMatch(/App Store y Google Play/);
+    expect(html).not.toMatch(/al mes/);
+    expect(html).toContain('USD 500');
   });
 });

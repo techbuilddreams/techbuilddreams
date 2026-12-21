@@ -11,6 +11,7 @@ import { join, relative } from 'node:path';
  *    "on-site" promise for a region. Miami is only the origin story.
  *  - AI is the "how", Shender is the "who": never "a team of AI agents".
  *  - Contract clause 3.2: never a "fixed" price, quote, or retainer.
+ *  - Care plan (websites AND apps) has no published number; only "Websites from $500" stays.
  */
 const ROOT = join(__dirname, '..');
 const SCAN_DIRS = ['app', 'src', 'content'];
@@ -56,6 +57,11 @@ describe('copy rules (all pages)', () => {
 
   it('never says a team of AI agents builds the work', () => {
     expect(hits(/team of AI|AI coding agents/i)).toEqual([]);
+  });
+
+  it('never publishes a monthly price (care plan is quoted, owner 2026-12-21)', () => {
+    // Scoped to the care plan: blog posts may quote third-party vendor prices per month.
+    expect(hits(/carePlanMonthlyUsd|(care plan|mantenimiento)[^.]{0,60}(\$|USD )\s?\d|(\$|USD )\s?\d[\d,]*\s*(\/\s*mo(nth)?\b|al mes)[^.]{0,60}(care|mantenimiento)/i)).toEqual([]);
   });
 
   it('never promises a fixed price, quote, or retainer', () => {

@@ -41,7 +41,7 @@ export default function WebDevelopmentPage() {
         'Documented codebase and handoff so your in-house team can take over later',
       ]}
       engagement="Discovery call, written scope, then milestones you approve"
-      investment={`${WEBSITE_FROM}; bigger sites and custom tools get a written quote after a free 15-minute call. ${CARE_PLAN} for updates, security, backups and small edits.`}
+      investment={`${WEBSITE_FROM}; bigger sites and custom tools get a written quote after a free 15-minute call. ${CARE_PLAN}: updates, security, backups and small edits.`}
       schema={{
         id: SERVICE_IDS.web,
         name: 'Custom Web Development',

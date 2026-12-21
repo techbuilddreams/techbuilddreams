@@ -23,7 +23,7 @@ describe('/capital-region', () => {
 
   it('shows prices, real Google proof, and both ways to reach us', () => {
     expect(html).toContain('$500');
-    expect(html).toContain('$100');
+    expect(html).not.toContain('$100');
     expect(html).toContain(`href="${GOOGLE_BUSINESS_PROFILE}"`);
     expect(html).toContain(`href="${BOOKING_HREF}"`);
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);

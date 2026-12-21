@@ -291,7 +291,7 @@ export const faqs: FAQ[] = [
   {
     question: 'How much does it cost?',
     answer:
-      `${WEBSITE_FROM} for a simple business site; bigger sites get a written quote. Our ${CARE_PLAN.toLowerCase()} covers updates, security, backups and small edits; new features are quoted separately. Apps, AI receptionists and fixes for apps built with AI tools get a written quote after a free 15-minute call. No hourly billing. If the scope changes, we agree on the new price in writing before any extra work.`,
+      `${WEBSITE_FROM} for a simple business site; bigger sites get a written quote. A ${CARE_PLAN.toLowerCase()}, covers updates, security, backups and small edits (and store releases for apps); new features are quoted separately. Apps, AI receptionists and fixes for apps built with AI tools get a written quote after a free 15-minute call. No hourly billing. If the scope changes, we agree on the new price in writing before any extra work.`,
   },
   {
     question: 'How do I get started with Tech Build Dreams?',

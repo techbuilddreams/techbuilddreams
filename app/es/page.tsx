@@ -60,7 +60,7 @@ const SERVICES: Array<{ icon: IconKey; title: string; body: string }> = [
 const FAQS = [
   {
     question: '¿Cuánto cuesta?',
-    answer: `Los sitios web empiezan en ${usd(pricing.websiteFromUsd)}. El plan de mantenimiento cuesta ${usd(pricing.carePlanMonthlyUsd)} al mes. Para lo demás (recepcionista con IA, automatizaciones, apps) recibes una cotización por escrito después de una llamada gratis de 15 minutos. Sin cobro por hora. Ves el precio antes de que empiece cualquier trabajo.`,
+    answer: `Los sitios web empiezan en ${usd(pricing.websiteFromUsd)}. El plan de mantenimiento mensual, para sitios y apps, va en la misma cotización por escrito. Para lo demás (recepcionista con IA, automatizaciones, apps) recibes una cotización por escrito después de una llamada gratis de 15 minutos. Sin cobro por hora. Ves el precio antes de que empiece cualquier trabajo.`,
   },
   {
     question: '¿Cuánto tiempo toma?',
@@ -193,14 +193,12 @@ export default function SpanishPage() {
               <p className="text-gray-600">Los sitios más grandes llevan cotización por escrito.</p>
             </div>
             <div className="rounded-2xl border border-gray-200 p-8">
-              <h3 className="font-semibold text-gray-900 mb-2">Plan de mantenimiento</h3>
-              <p className="mb-3">
-                <span className="text-4xl font-bold text-gray-900">{usd(pricing.carePlanMonthlyUsd)}</span>
-                <span className="text-sm text-gray-500"> al mes</span>
-              </p>
+              <h3 className="font-semibold text-gray-900 mb-2">Plan de mantenimiento para sitios y apps</h3>
+              <p className="mb-3 text-2xl font-bold text-gray-900">Se cotiza con tu proyecto</p>
               <p className="text-gray-600">
-                Actualizaciones, seguridad, copias de respaldo y cambios pequeños. Las funciones
-                nuevas se cotizan aparte.
+                Actualizaciones, seguridad, copias de respaldo, monitoreo y cambios pequeños. En
+                apps, también las versiones para App Store y Google Play y los cambios de iOS y
+                Android. Las funciones nuevas se cotizan aparte.
               </p>
             </div>
             <div className="rounded-2xl border border-gray-200 p-8">

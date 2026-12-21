@@ -120,7 +120,7 @@ export const business = {
     sameAs: ['https://shenderramos.com'],
   },
 
-  pricing: `${WEBSITE_FROM}; ${CARE_PLAN} (updates, security, backups, small edits). Apps, AI receptionists and fixes for AI-built apps: ${QUOTE_LINE}`,
+  pricing: `${WEBSITE_FROM}. ${CARE_PLAN} (updates, security, backups, monitoring; app store releases for apps). Apps, AI receptionists and fixes for AI-built apps: ${QUOTE_LINE}`,
 
   differentiators: [
     'Bilingual English & Spanish service',
