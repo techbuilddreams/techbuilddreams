@@ -58,3 +58,9 @@ One page per REGION, never per city (Google doorway policy). Each needs facts on
 Rules: "in person when a project needs it" only where true; never "based in" (copyRules); `Service` schema with `areaServed` = that region; GBP service areas must match `business.serviceAreas` and these regions; add a `/service-areas` hub linking all regions only once 2+ region pages exist. Add each new page's winning queries to `app/rankingGuard.test.tsx` once GSC shows them.
 
 **Owner inputs needed before building each region:** clients there (nameable?), visit frequency, target business types.
+
+### Owner facts (2026-12-21) — the unique content for each region
+- **Massachusetts → rename region "Boston & Merrimack Valley"** (Lawrence, Haverhill, Methuen, Lowell, Boston), URL `/boston-merrimack-valley` or `/massachusetts`. Shender grew up in **Lawrence, MA**, studied at **Northern Essex Community College** (already in Person schema `alumniOf`), has family in Lawrence and Boston, and is there **in person twice a month**. Lawrence is majority Latino → this page goes Spanish-heavy (pairs with /es). Order: move to #2, right after /capital-region. Copy: personal story is fine ("crecí en Lawrence, vengo dos veces al mes"); never "based in Lawrence". Past MA clients exist but are not current — do not name them.
+- **Bronx & Westchester:** current client **Triple Rosetta System** (Bronx). Not on the site yet. ASK owner before naming it: OK to name? what was built? live URL? Then add to `src/data/siteData.ts` portfolio and cite it on the region page.
+- **Miami:** no new facts → stays last / optional.
+- **To-do with these pages:** add Lawrence, Haverhill, Methuen, Lowell to `business.serviceAreas` AND the GBP service areas (owner) so site, schema and Google Business Profile match.
