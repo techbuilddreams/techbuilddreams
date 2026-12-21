@@ -148,7 +148,7 @@ export default function SpanishPage() {
             </div>
 
             <aside className="rounded-3xl border border-gray-200 bg-gray-50 p-8">
-              <FounderPhoto locale="es" />
+              <FounderPhoto locale="es" preload />
               <p className="text-lg text-gray-900 leading-relaxed mb-4">
                 Soy <strong>Shender Ramos</strong>, ingeniero de software con más de 10 años
                 publicando aplicaciones que la gente usa todos los días. La IA es la herramienta con la

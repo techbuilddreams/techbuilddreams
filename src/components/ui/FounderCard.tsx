@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { Globe } from 'lucide-react';
 import { FounderPhoto } from './FounderPhoto';
 
-export const FounderCard: React.FC = () => (
+/** `preload` only where the card is above the fold (the home hero). */
+export const FounderCard: React.FC<{ preload?: boolean }> = ({ preload = false }) => (
   <aside className="rounded-3xl border border-gray-200 bg-gray-50 p-8">
-    <FounderPhoto />
+    <FounderPhoto preload={preload} />
     <p className="text-lg text-gray-900 leading-relaxed mb-4">
       I&rsquo;m <strong>Shender Ramos</strong>, a senior software engineer with 10+ years shipping
       production apps. AI is how I build faster. I check every change, and you talk to me.

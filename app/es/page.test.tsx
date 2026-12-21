@@ -13,7 +13,8 @@ const html = renderToStaticMarkup(<SpanishPage />);
 
 describe('/es', () => {
   it('declares Spanish content for the page body', () => {
-    expect(html).toMatch(/^<div lang="es"/);
+    // React hoists <link rel="preload"> (the hero photo) into <head>; static markup prepends it.
+    expect(html.replace(/^(<link [^>]*\/>)+/, '')).toMatch(/^<div lang="es"/);
   });
 
   it('fits title/description limits, is canonical and in the sitemap', () => {

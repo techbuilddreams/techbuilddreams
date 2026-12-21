@@ -100,7 +100,9 @@ describe('on-page signals', () => {
   });
 
   it('/es content is marked Spanish (root <html> is shared and says en)', () => {
-    expect(renderToStaticMarkup(<EsPage />)).toMatch(/^<[a-z]+ lang="es"/);
+    // React hoists <link rel="preload"> (the hero photo) into <head>; static markup prepends it.
+    const body = renderToStaticMarkup(<EsPage />).replace(/^(<link [^>]*\/>)+/, '');
+    expect(body).toMatch(/^<[a-z]+ lang="es"/);
   });
 });
 

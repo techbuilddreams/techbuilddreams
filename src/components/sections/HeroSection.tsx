@@ -80,7 +80,7 @@ export const HeroSection: React.FC = () => (
           </ul>
         </div>
 
-        <FounderCard />
+        <FounderCard preload />
       </div>
     </Container>
   </section>
