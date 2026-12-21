@@ -114,6 +114,8 @@ export const business = {
     bio: 'a Latino software engineer with 10+ years of experience and two associate degrees, in Computer Science and in Information Technology',
     url: 'https://shenderramos.com',
     alumniOf: 'Northern Essex Community College',
+    /** Real photo, cropped from the 2026 desk shot. Used by FounderPhoto and the Person schema. */
+    photo: '/images/shender-ramos-founder.jpg',
     /**
      * The founder's OWN profiles — not the company's. Keep these separate from
      * `business.sameAs` so Google resolves the Person and the Organization as

@@ -13,6 +13,7 @@ import { pricing } from '@/data/pricing';
 import { faqPageSchema, breadcrumbSchema } from '@/lib/schema';
 import type { IconKey } from '@/types';
 import { shareMetadata } from '@/lib/seo';
+import { FounderPhoto } from '@/components/ui/FounderPhoto';
 
 /**
  * Spanish landing. Copy: docs/copy-v1-es.md (Fable copywriter), written for
@@ -138,12 +139,7 @@ export default function SpanishPage() {
             </div>
 
             <aside className="rounded-3xl border border-gray-200 bg-gray-50 p-8">
-              <div
-                aria-hidden="true"
-                className="w-20 h-20 rounded-2xl bg-blue-900 text-white flex items-center justify-center text-2xl font-bold tracking-tight mb-6"
-              >
-                SR
-              </div>
+              <FounderPhoto locale="es" />
               <p className="text-lg text-gray-900 leading-relaxed mb-4">
                 Soy <strong>Shender Ramos</strong>, ingeniero de software con más de 10 años
                 publicando aplicaciones que la gente usa todos los días. La IA es la herramienta con la

@@ -130,6 +130,7 @@ export const founderSchema = {
     'Technology Strategy',
   ],
   url: business.founder.url,
+  image: `${SITE_URL}${business.founder.photo}`,
   sameAs: business.founder.sameAs,
   worksFor: { '@id': ORG_ID },
   alumniOf: {

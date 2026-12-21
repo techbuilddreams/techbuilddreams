@@ -68,3 +68,11 @@ describe('/es', () => {
     expect(html).not.toMatch(/cada llamada/i);
   });
 });
+
+describe('/es founder card', () => {
+  it('shows the real photo with Spanish alt text, not the SR monogram', () => {
+    expect(html).toMatch(/<img[^>]*alt="Shender Ramos, fundador de Tech Build Dreams, en su escritorio"[^>]*>/);
+    expect(html).toContain('shender-ramos-founder.jpg');
+    expect(html).not.toMatch(/>SR<\/div>/);
+  });
+});

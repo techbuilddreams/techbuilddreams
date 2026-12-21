@@ -37,9 +37,11 @@ describe('HeroSection', () => {
     expect(html).toMatch(/5\.0.*Google.*3 reviews/s);
   });
 
-  it('introduces the founder by name, with a monogram until a photo exists', () => {
+  it('introduces the founder by name, with his real photo (no monogram)', () => {
     expect(html).toContain('Shender Ramos');
     expect(html).toContain('10+ years');
-    expect(html).toContain('data-founder-monogram');
+    expect(html).toMatch(/<img[^>]*alt="Shender Ramos, founder of Tech Build Dreams, at his desk"[^>]*>/);
+    expect(html).toContain('shender-ramos-founder.jpg');
+    expect(html).not.toContain('data-founder-monogram');
   });
 });
