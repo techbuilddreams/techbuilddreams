@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { ServicePage } from '@/components/templates/ServicePage';
-import { SERVICE_IDS } from '@/lib/seo';
+import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Fractional CTO for Small Business',
   description:
     'A senior tech partner to call before you sign a vendor contract, hire a developer or replace a system. Monthly retainer for small businesses. EN/ES.',
   alternates: { canonical: '/services/fractional-cto' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Fractional CTO for Small Business | Tech Build Dreams',
     description:
       'A senior tech partner to call before you sign a vendor contract, hire a developer, or replace a system — without a full-time hire.',
     url: '/services/fractional-cto',
-  },
+  }, { ownImage: true }),
 };
 
 export default function FractionalCtoPage() {

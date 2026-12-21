@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { ServicePage } from '@/components/templates/ServicePage';
-import { SERVICE_IDS } from '@/lib/seo';
+import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'AI Receptionist for Small Business',
   description:
     'Missing calls? An AI receptionist answers 24/7, captures leads, books appointments and texts back missed callers, in English or Spanish. Miami & Albany.',
   alternates: { canonical: '/services/ai-voice-agents' },
-  openGraph: {
+  ...shareMetadata({
     title: 'AI Receptionist for Small Business | Tech Build Dreams',
     description:
       'Never miss a call. An AI receptionist answers 24/7, captures leads, and books appointments for small businesses.',
     url: '/services/ai-voice-agents',
-  },
+  }, { ownImage: true }),
 };
 
 export default function AiVoiceAgentsPage() {

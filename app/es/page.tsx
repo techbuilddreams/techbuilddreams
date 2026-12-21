@@ -9,6 +9,7 @@ import { proof } from '@/data/proof';
 import { pricing } from '@/data/pricing';
 import { faqPageSchema, breadcrumbSchema } from '@/lib/schema';
 import type { IconKey } from '@/types';
+import { shareMetadata } from '@/lib/seo';
 
 /**
  * Spanish landing. Copy: docs/copy-v1-es.md (Fable copywriter), written for
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/es', languages: { en: '/', es: '/es', 'x-default': '/' } },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: '/es', locale: 'es_US' },
+  ...shareMetadata({ title: TITLE, description: DESCRIPTION, url: '/es', locale: 'es_US' }),
 };
 
 const usd = (n: number) => `USD ${n.toLocaleString('en-US')}`;

@@ -1,19 +1,19 @@
 import { WEBSITE_FROM, CARE_PLAN } from '@/data/pricing';
 import type { Metadata } from 'next';
 import { ServicePage } from '@/components/templates/ServicePage';
-import { SERVICE_IDS } from '@/lib/seo';
+import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Custom Software Development in Miami & Albany',
   description:
     'Outdated website or drowning in spreadsheets? Custom software, websites and web apps for small businesses in Miami and Albany, NY. You own the code.',
   alternates: { canonical: '/services/web-development' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Custom Software Development in Miami & Albany | Tech Build Dreams',
     description:
       'Websites that show up on Google, customer portals, and custom tools that replace spreadsheets. You own the code.',
     url: '/services/web-development',
-  },
+  }, { ownImage: true }),
 };
 
 export default function WebDevelopmentPage() {

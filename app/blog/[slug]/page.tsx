@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/Container';
 import { getPostBySlug, getPostSlugs } from '@/data/blog';
 import { blogPostSchema, breadcrumbSchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,14 +22,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
+    ...shareMetadata({
       type: 'article',
       title: post.title,
       description: post.description,
       url: `/blog/${post.slug}`,
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified ?? post.datePublished,
-    },
+    }, { ownImage: true }),
   };
 }
 

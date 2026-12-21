@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { ServicesSection } from '@/components/sections/ServicesSection';
-import { SERVICE_IDS } from '@/lib/seo';
+import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 import { breadcrumbSchema, servicesListSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description:
     'Websites, apps, AI receptionists and a tech partner for small and medium-sized businesses in Miami, Albany and across the US. English or Spanish.',
   alternates: { canonical: '/services' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Software & AI Services for Small Business | Tech Build Dreams',
     description:
       'Websites, apps, AI receptionists, automations, and a senior tech partner for small businesses — Miami, Albany NY, and US-wide.',
     url: '/services',
-  },
+  }),
 };
 
 const breadcrumb = breadcrumbSchema([

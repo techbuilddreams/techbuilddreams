@@ -4,18 +4,19 @@ import { ExternalLink } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { customers } from '@/data/siteData';
 import { breadcrumbSchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Portfolio — Software Development & AI Case Studies',
   description:
     'Selected case studies from Tech Build Dreams LLC: AI-powered SaaS, gig-economy mobile apps, bilingual marketing sites, and 24/7 service-business websites. Capital Region, NY, and US-wide.',
   alternates: { canonical: '/portfolio' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Portfolio — Software Development & AI Case Studies',
     description:
       'Selected case studies: AI SaaS, mobile apps, and business sites built by Tech Build Dreams.',
     url: '/portfolio',
-  },
+  }),
 };
 
 const breadcrumb = breadcrumbSchema([

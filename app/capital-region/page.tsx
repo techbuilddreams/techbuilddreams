@@ -8,6 +8,7 @@ import { PricingSection } from '@/components/sections/PricingSection';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
 import { proof } from '@/data/proof';
 import { breadcrumbSchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 const TITLE = 'Capital Region NY Websites & AI';
 const DESCRIPTION =
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/capital-region' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: '/capital-region' },
+  ...shareMetadata({ title: TITLE, description: DESCRIPTION, url: '/capital-region' }),
 };
 
 const crumbs = breadcrumbSchema([

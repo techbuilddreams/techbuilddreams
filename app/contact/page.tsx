@@ -2,18 +2,19 @@ import type { Metadata } from 'next';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { Container } from '@/components/layout/Container';
 import { breadcrumbSchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Contact Tech Build Dreams — Free 15-Minute Discovery Call',
   description:
     'Tell us about your project. Free 15-minute discovery call, 24-hour response. Bilingual English & Spanish. Capital Region, NY, and remote across the US.',
   alternates: { canonical: '/contact' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Contact Tech Build Dreams — Free 15-Minute Discovery Call',
     description:
       'Free 15-minute discovery call, 24-hour response. Bilingual English & Spanish.',
     url: '/contact',
-  },
+  }),
 };
 
 const breadcrumb = breadcrumbSchema([

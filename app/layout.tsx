@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { MobileActionBar } from '@/components/layout/MobileActionBar';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { siteWideGraph } from '@/lib/schema';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -55,19 +55,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    siteName: 'Tech Build Dreams LLC',
+    siteName: SITE_NAME,
     title: 'Small Business Websites & AI | Tech Build Dreams',
     description:
       'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Capital Region, NY & US-wide. English or Spanish.',
     locale: 'en_US',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Tech Build Dreams — websites, AI receptionists and app fixes for small businesses',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',

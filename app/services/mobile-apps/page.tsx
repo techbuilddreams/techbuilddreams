@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { ServicePage } from '@/components/templates/ServicePage';
-import { SERVICE_IDS } from '@/lib/seo';
+import { SERVICE_IDS, shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Mobile App Development in Miami & Albany',
   description:
     'Need an app for your business? iPhone and Android apps for small businesses in Miami and Albany, NY, including App Store and Google Play launch.',
   alternates: { canonical: '/services/mobile-apps' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Mobile App Development in Miami & Albany | Tech Build Dreams',
     description:
       'iPhone and Android apps for small businesses, from first build to App Store and Google Play launch.',
     url: '/services/mobile-apps',
-  },
+  }, { ownImage: true }),
 };
 
 export default function MobileAppsPage() {

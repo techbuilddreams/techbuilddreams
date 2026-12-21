@@ -3,16 +3,17 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { posts, BLOG_DESCRIPTION } from '@/data/blog';
 import { breadcrumbSchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Blog — Notes on AI, Software Development, and Building Real Businesses',
   description: BLOG_DESCRIPTION,
   alternates: { canonical: '/blog' },
-  openGraph: {
+  ...shareMetadata({
     title: 'Blog — Tech Build Dreams LLC',
     description: 'Field notes from a senior engineer building AI, web, and mobile for real businesses.',
     url: '/blog',
-  },
+  }),
 };
 
 const breadcrumb = breadcrumbSchema([

@@ -5,16 +5,17 @@ import { BookCallLink } from '@/components/ui/BookCallLink';
 import { aiRescue } from '@/data/aiRescue';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
 import { faqPageSchema, breadcrumbSchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: aiRescue.seo.title,
   description: aiRescue.seo.description,
   alternates: { canonical: '/ai-app-rescue' },
-  openGraph: {
+  ...shareMetadata({
     title: aiRescue.seo.title,
     description: aiRescue.seo.description,
     url: '/ai-app-rescue',
-  },
+  }),
 };
 
 const faqSchema = faqPageSchema([...aiRescue.faqs]);

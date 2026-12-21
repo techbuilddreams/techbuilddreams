@@ -5,6 +5,7 @@ import { ExternalLink } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { getCaseStudyBySlug, getCaseStudySlugs } from '@/data/siteData';
 import { breadcrumbSchema, caseStudySchema } from '@/lib/schema';
+import { shareMetadata } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description: study.description,
     alternates: { canonical: `/portfolio/${study.slug}` },
-    openGraph: {
+    ...shareMetadata({
       title,
       description: study.description,
       url: `/portfolio/${study.slug}`,
-    },
+    }, { ownImage: true }),
   };
 }
 

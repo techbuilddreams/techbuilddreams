@@ -4,19 +4,20 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { breadcrumbSchema, profilePageSchema } from '@/lib/schema';
 import { ValueGrid } from '@/components/ui/ValueGrid';
+import { shareMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'About Shender Ramos & Tech Build Dreams',
   description:
     'Latino-owned software partner for small businesses. Shender Ramos, a senior engineer with 10+ years, builds with AI and checks every change. English or Spanish.',
   alternates: { canonical: '/about' },
-  openGraph: {
+  ...shareMetadata({
     type: 'profile',
     title: 'About Shender Ramos & Tech Build Dreams',
     description:
       'Shender Ramos: 10+ years of engineering. AI is how he builds faster; he checks every change. For small businesses, in English or Spanish.',
     url: '/about',
-  },
+  }),
 };
 
 const breadcrumb = breadcrumbSchema([
