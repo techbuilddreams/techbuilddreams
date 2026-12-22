@@ -6,7 +6,6 @@ import { BookCallLink } from '../ui/BookCallLink';
 import { FounderCard } from '../ui/FounderCard';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
 import { proof, playStoreSummary } from '../../data/proof';
-import { WEBSITE_FROM } from '../../data/pricing';
 
 export const HeroSection: React.FC = () => (
   <section className="pt-12 pb-16 md:pt-24 md:pb-24 bg-white">
@@ -14,16 +13,24 @@ export const HeroSection: React.FC = () => (
       <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center">
         <div>
           <p className="text-base md:text-lg text-gray-600 font-medium mb-4">
-            Missing calls? Website stuck in 2015? AI-built app that stopped working?
+            Missing calls while you&rsquo;re on a job or with a customer?
           </p>
 
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-[1.05] tracking-tight">
-            Your business, found on Google, booked, and answered.
+            Stop losing customers to missed calls.
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl">
-            Tech Build Dreams builds websites, AI receptionists, and automations for small businesses,
-            plus rescue for apps built with AI tools. A written quote before any work starts. English or Spanish.
+          <p className="text-lg md:text-xl text-gray-600 mb-4 leading-relaxed max-w-2xl">
+            Tech Build Dreams builds AI receptionists for small businesses. Yours picks up your line
+            24/7, in English or Spanish, takes the caller&rsquo;s details, books the appointment, and
+            texts back anyone who hung up.
+          </p>
+          <p className="text-base text-gray-600 mb-8 max-w-2xl">
+            Need customers to find you on Google first? We build the website too.{' '}
+            <Link href="/services/ai-voice-agents" className="font-semibold text-blue-700 hover:text-blue-800 inline-flex items-center">
+              See how the AI receptionist works
+              <ArrowRight className="w-4 h-4 ml-1" aria-hidden="true" />
+            </Link>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-4">
@@ -40,8 +47,7 @@ export const HeroSection: React.FC = () => (
             </a>
           </div>
           <p className="text-sm text-gray-500 mb-10">
-            {WEBSITE_FROM}{' '}
-            · No hourly billing · No pressure. If we&rsquo;re not the right fit, we&rsquo;ll tell you.
+            A written quote before any work · No hourly billing · No pressure. If we&rsquo;re not the right fit, we&rsquo;ll tell you.
           </p>
 
           <ul className="flex flex-col gap-2 text-sm text-gray-600">

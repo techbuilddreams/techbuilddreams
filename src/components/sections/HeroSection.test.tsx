@@ -9,12 +9,8 @@ const html = renderToStaticMarkup(<HeroSection />);
 describe('HeroSection', () => {
   it('leads with the owner-language H1, with no city in it', () => {
     const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] ?? '';
-    expect(h1).toContain('Your business, found on Google, booked, and answered.');
+    expect(h1).toContain('Stop losing customers to missed calls.');
     expect(h1).not.toMatch(/Miami|Troy/);
-  });
-
-  it('speaks to people whose AI-built app broke', () => {
-    expect(html).toMatch(/AI-built app/);
   });
 
   it('drops the heart pill and the "team of AI agents" line', () => {
@@ -28,8 +24,8 @@ describe('HeroSection', () => {
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);
   });
 
-  it('keeps a space around the price separator', () => {
-    expect(html.replace(/<!-- -->/g, '')).toContain('Websites from $500 · No hourly billing');
+  it('keeps a space around the reassurance separators', () => {
+    expect(html.replace(/<!-- -->/g, '')).toContain('A written quote before any work · No hourly billing');
   });
 
   it('shows real Google proof linked to the Business Profile', () => {
@@ -51,5 +47,35 @@ describe('hero proof says the apps are ours', () => {
   it('Tabla Jaladora and FlexDash are labelled "our app"', () => {
     expect(html).toMatch(/Tabla Jaladora<\/strong>\s*\(our app\)/);
     expect(html).toMatch(/FlexDash<\/strong>\s*\(our app\)/);
+  });
+});
+
+// Backlog 5 (persona test 2026-12-21): 4 of 5 were confused by five services. One door:
+// local businesses, with the AI receptionist as the lead. Rescue keeps its nav link,
+// its own page and the teaser lower on home — but not the hero.
+describe('hero has one entry door', () => {
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/<!-- -->/g, '');
+
+  it('leads with the AI receptionist and links to its page', () => {
+    expect(text).toMatch(/AI receptionist/);
+    expect(html).toContain('href="/services/ai-voice-agents"');
+  });
+
+  it('offers the website only as the second step', () => {
+    expect(text.indexOf('AI receptionist')).toBeLessThan(text.search(/website/i));
+  });
+
+  it('does not list the other services or AI app rescue', () => {
+    expect(text).not.toMatch(/AI-built|built with AI tools|rescue/i);
+    expect(text).not.toMatch(/automations|mobile app|fractional/i);
+  });
+
+  it('shows no website price where the lead offer is the receptionist', () => {
+    expect(text).not.toMatch(/\$\s?\d/);
+  });
+
+  // Same absolute the Rompedor removed from /es: nobody has verified "every call".
+  it('does not promise to answer every single call', () => {
+    expect(text).not.toMatch(/every (single )?call|never miss/i);
   });
 });

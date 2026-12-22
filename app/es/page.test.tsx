@@ -33,7 +33,7 @@ describe('/es', () => {
 
   it('has a Spanish H1 and Spanish CTAs to the same booking and phone', () => {
     const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] ?? '';
-    expect(h1).toContain('Que tu negocio aparezca en Google');
+    expect(h1).toContain('Deja de perder clientes por llamadas que nadie contesta.');
     expect(html).toContain('Agenda una llamada gratis de 15 min');
     expect(html).toContain(`href="${localizedBookingHref(BOOKING_HREF, 'es')}"`);
     expect(html).toContain(`href="tel:${COMPANY_PHONE}"`);
@@ -125,5 +125,20 @@ describe('/es — prueba en español y salida a la página regional', () => {
     for (const id of ['servicios', 'precios', 'prueba', 'preguntas', 'contacto']) {
       expect(html).toMatch(new RegExp(`id="${id}"[^>]*class="[^"]*scroll-mt-24|class="[^"]*scroll-mt-24[^"]*"[^>]*id="${id}"`));
     }
+  });
+});
+
+// Backlog 5: same single door as the English hero.
+describe('/es hero has one entry door', () => {
+  const hero = html.match(/<section[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+  const text = hero.replace(/<[^>]+>/g, ' ');
+
+  it('leads with the receptionist, website second', () => {
+    expect(text).toMatch(/recepcionista con IA/);
+    expect(text.indexOf('recepcionista')).toBeLessThan(text.search(/sitio web/i));
+  });
+
+  it('does not list app rescue, apps or automations in the hero', () => {
+    expect(text).not.toMatch(/hecha con IA|rescate|automatizaciones|\bapps?\b/i);
   });
 });

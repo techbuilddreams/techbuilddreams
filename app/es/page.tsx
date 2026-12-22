@@ -128,13 +128,15 @@ export default function SpanishPage() {
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center">
             <div>
               <p className="text-base md:text-lg text-gray-600 font-medium mb-4">
-                ¿Llamadas perdidas? ¿Un sitio web viejo? ¿Una app hecha con IA que dejó de funcionar?
+                ¿Se te van llamadas mientras estás trabajando o atendiendo a un cliente?
               </p>
               <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-[1.05] tracking-tight">
-                Que tu negocio aparezca en Google, reciba reservas y conteste el teléfono.
+                Deja de perder clientes por llamadas que nadie contesta.
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
-                Sitios web, recepcionista con IA, automatizaciones y apps para negocios pequeños. Te
+                Una recepcionista con IA contesta el teléfono de tu negocio 24/7, en español o en
+                inglés: toma los datos de quien llama, agenda la cita y le escribe por texto a quien
+                colgó. ¿Quieres que también te encuentren en Google? Te hacemos el sitio web. Te
                 atendemos en español: la llamada, la cotización y el trabajo terminado.
               </p>
               <Ctas />
