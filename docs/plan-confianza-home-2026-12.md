@@ -110,6 +110,15 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    communities (not Google Maps).
 6. **Receptionist price** (Mike, Carlos, Yanelis): "usage that scales" reads as February-bill risk. Owner call:
    publish a typical monthly range or a cap.
+   **BLOCKED on Nurivion (2026-12-21).** The receptionist product IS Nurivion voice (Twilio + OpenAI Realtime,
+   `ai-voice-service`), gated to the Professional plan — but `VOICE_ENABLED=false` in its config ("Voice is NOT
+   offered"). Do not publish a price for something that does not answer today. Owner is doing Nurivion fixes first.
+   Facts read from Nurivion code: Starter $99, Professional $249 (`app/core/config.py` defaults; README's $29/$79
+   is stale). Estimated cost/min (code estimate, not measured): mini ~$0.04, full ~$0.10 incl. Twilio $0.014 →
+   1,000 min ≈ $43 / $102. CTO proposal, owner to confirm: "From $249/mo, 1,000 minutes included; never billed for
+   extra minutes without your approval, alert at 80%; setup quoted in writing" (setup = where client needs vary).
+   Open for owner: (1) $249 is the real voice price? (2) 1,000 min + approval cap OK? (3) voice turned on in prod
+   first. Before publishing: check real per-call cost in Nurivion logs (`realtime_call_cost`) vs the estimate.
 7. Trades/restaurant examples on the receptionist page (Mike: no plumbing proof; Yanelis: "I take orders, not
    appointments"). Timeline ("your phone answers in X days") — owner to confirm a real number.
 
