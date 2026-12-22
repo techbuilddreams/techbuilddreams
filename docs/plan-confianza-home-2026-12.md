@@ -63,7 +63,14 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    Open: Nurivion outcome says "serving real small-business customers" — owner to confirm or soften.
    Original note — /portfolio says "shipped for clients across the US" but FlexDash, Tabla Jaladora,
    TiendaCloud are OUR products. Split "Built for clients" / "Apps we built and run". (Denise; = plan section 3)
-2. **"If we disappear" box** (Denise #1, Mike #1): say what is already true — the client owns every account
+2. ~~**"If we disappear" box**~~ ON DEVELOP 2026-12-21 (00619440, not yet released): box inside
+   "How We Work Together" (ProcessSection), data `continuity` in siteData. Says: accounts in client's name
+   ("On custom builds"), we join as collaborator, keys in env vars, never ask for passwords, response tiers
+   (4 business h / 1 / 2–3 days) "on a care plan". Test forbids deposit/refund/%/cancel until owner gives them.
+   STILL OWNER: deposit %, payment schedule, care-plan cancellation; confirm "in your name" covers $500 site
+   (then drop "On custom builds" here, in values and processSteps); confirm publishing the contract's
+   response tiers publicly is OK.
+   Original note — (Denise #1, Mike #1): say what is already true — the client owns every account
    (domain registrar, GitHub, hosting); we join as collaborator; keys live in env vars, never in the repo;
    response times. Owner must give: deposit %, payment schedule, cancellation terms of the care plan.
    Also: "in your name" today says "on custom builds" — owner to confirm it covers the $500 site.
