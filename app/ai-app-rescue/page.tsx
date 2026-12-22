@@ -110,6 +110,45 @@ export default function AiAppRescuePage() {
         </Container>
       </section>
 
+      <section className="py-20 bg-white" aria-labelledby="checklist">
+        <Container>
+          <h2 id="checklist" className={h2}>
+            {aiRescue.checklist.heading}
+          </h2>
+          <p className="text-lg text-gray-700 mb-10 max-w-3xl">{aiRescue.checklist.intro}</p>
+          <ul className="grid md:grid-cols-2 gap-6">
+            {aiRescue.checklist.items.map((item) => (
+              <li key={item.title} className="rounded-2xl border border-gray-200 p-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-gray-600 leading-relaxed mb-3">{item.body}</p>
+                <p className="text-gray-900 leading-relaxed">
+                  <span className="font-semibold">How we test it: </span>
+                  {item.test}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="py-20 bg-gray-50" aria-labelledby="example">
+        <Container maxWidth="4xl">
+          <h2 id="example" className={h2}>
+            {aiRescue.example.heading}
+          </h2>
+          <p className="text-xl font-semibold text-gray-900 mb-2">{aiRescue.example.title}</p>
+          <p className="text-sm text-gray-500 mb-8">{aiRescue.example.note}</p>
+          <dl className="space-y-6">
+            {aiRescue.example.stages.map((s) => (
+              <div key={s.label} className="border-l-4 border-blue-700 pl-5">
+                <dt className="text-sm font-semibold uppercase tracking-wide text-blue-700 mb-1">{s.label}</dt>
+                <dd className="text-gray-700 leading-relaxed">{s.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
       <section className="py-20 bg-white" aria-labelledby="how">
         <Container maxWidth="4xl">
           <h2 id="how" className={h2}>

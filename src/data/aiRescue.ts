@@ -15,6 +15,19 @@ export interface Offer {
   body: string;
 }
 
+export interface CheckItem {
+  title: string;
+  /** What can go wrong, in plain words with the real name of the thing. */
+  body: string;
+  /** How we test it. Starts with "We". */
+  test: string;
+}
+
+export interface ExampleStage {
+  label: 'What you see' | 'What we found' | 'What we changed' | 'How we proved it';
+  body: string;
+}
+
 export const aiRescue = {
   seo: {
     title: 'AI App Rescue for Lovable, Bolt, Replit',
@@ -94,6 +107,70 @@ export const aiRescue = {
   ] as Offer[],
   honestLimit:
     'A review covers what we tested, not your whole app. We tell you exactly which steps we checked and which we didn’t.',
+
+  // Backlog 4: a technical founder wants the real names (Supabase, RLS, Stripe, webhooks,
+  // key rotation) and how each is tested. Only checks we actually run; no price here.
+  checklist: {
+    heading: 'What we check first',
+    intro:
+      'These are the places apps built with AI tools break most often. We check the ones your app actually uses. Not every app has all six.',
+    items: [
+      {
+        title: 'Who can read your database.',
+        body: 'On Supabase, every table needs Row Level Security turned on, with rules that let a signed-in user see only their own rows. AI tools often leave a table open to anyone who has the app’s public key.',
+        test: 'We sign in as one test user and try to read another test user’s rows. Then we try again signed out.',
+      },
+      {
+        title: 'Secret keys in the wrong place.',
+        body: 'The Supabase service_role key, the Stripe secret key, or an OpenAI key must never ship in the code that runs in the browser, or sit in your repository’s history.',
+        test: 'We search the live site’s code and the repository history. If a key leaked, we rotate it: a new key goes into environment variables and the old one is revoked.',
+      },
+      {
+        title: 'Payments that unlock the plan.',
+        body: 'Stripe tells your app about a payment through a webhook. It has to be set up for live mode, check Stripe’s signature, and find the user by their Stripe customer, not by an email that can change.',
+        test: 'We pay with a test card, then have Stripe send the same event again. The plan turns on once. The event arriving twice changes nothing.',
+      },
+      {
+        title: 'Sign-in on your real domain.',
+        body: 'Supabase Auth and Google sign-in only send people back to redirect URLs you have allowed. If only the preview address is on that list, sign-in works in preview and fails when it’s live.',
+        test: 'We sign up, confirm the email, sign out, reset the password and sign in again, on the live domain, in a fresh browser.',
+      },
+      {
+        title: 'Preview and live set up the same way.',
+        body: 'Many “works in preview, breaks when it’s live” bugs are environment variables set in one place and missing in the other, or test keys left in production.',
+        test: 'We compare each environment’s settings name by name, without copying the secret values themselves.',
+      },
+      {
+        title: 'Subscriptions inside the iPhone or Android app.',
+        body: 'The products in App Store Connect and Play Console, the purchase actually unlocking the app, and “Restore purchases” on a new phone.',
+        test: 'We buy, cancel and restore with App Store and Google Play sandbox accounts, never real money.',
+      },
+    ] as CheckItem[],
+  },
+
+  example: {
+    heading: 'One example, start to finish',
+    note: 'A composite of a failure we see often, not a client story. Your app’s problem will have its own details.',
+    title: '“The payment goes through, but my customer is still on the free plan.”',
+    stages: [
+      {
+        label: 'What you see',
+        body: 'A customer pays. Stripe shows the charge. They sign in and still see the free plan, then email you asking where their money went.',
+      },
+      {
+        label: 'What we found',
+        body: 'The Stripe webhook was set up only in test mode, so live payments never reached the app. Even in test mode it looked the customer up by email, so anyone who paid with a different email was never matched. And it didn’t check Stripe’s signature, so anyone who found the address could have sent a fake “payment succeeded”.',
+      },
+      {
+        label: 'What we changed',
+        body: 'We set the webhook up for live mode, made it check Stripe’s signature, linked each user to their Stripe customer at checkout, and made a repeated event change nothing. Its signing secret went into environment variables, not the code.',
+      },
+      {
+        label: 'How we proved it',
+        body: 'In test mode, with a test card: one charge, the plan turned on once, the same event sent again with nothing changing, and the plan still there after the customer signed out and back in. You watch it happen on the walkthrough.',
+      },
+    ] as ExampleStage[],
+  },
 
   steps: [
     {

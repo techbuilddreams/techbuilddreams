@@ -94,3 +94,71 @@ describe('/ai-app-rescue — in-app subscriptions', () => {
     expect(page).toMatch(/"name":"Can you fix in-app subscriptions/);
   });
 });
+
+// Backlog 4 (persona Priya, 2026-12-21): a technical founder found 0× Supabase, Stripe,
+// webhook, RLS, key rotation, and no worked example. Price range stays an owner call.
+describe('/ai-app-rescue — named checklist', () => {
+  const page = renderToStaticMarkup(<AiAppRescuePage />);
+  const section = page.match(/<section[^>]*aria-labelledby="checklist"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+
+  it('has its own section with a heading', () => {
+    expect(section).toMatch(/<h2 id="checklist"/);
+    expect(aiRescue.checklist.items.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it.each([
+    ['Supabase', /Supabase/],
+    ['Row Level Security', /Row Level Security/],
+    ['Stripe', /Stripe/],
+    ['webhook', /webhook/i],
+    ['webhook signature', /signature/i],
+    ['duplicate events', /twice|duplicate/i],
+    ['leaked keys', /service_role|secret key/i],
+    ['key rotation', /rotat/i],
+    ['environment variables', /environment variables/i],
+    ['sign-in redirect URLs', /redirect URL/i],
+  ])('names %s by its real name', (_, re) => {
+    expect(section).toMatch(re);
+  });
+
+  it('says how each item is tested, not only what it is called', () => {
+    for (const item of aiRescue.checklist.items) {
+      expect(item.test.length, item.title).toBeGreaterThan(40);
+      expect(item.test, item.title).toMatch(/^We /);
+      expect(section).toContain(item.title.replace(/'/g, '&#x27;'));
+      expect(section).toContain(item.test.replace(/'/g, '&#x27;'));
+    }
+  });
+});
+
+describe('/ai-app-rescue — worked example', () => {
+  const page = renderToStaticMarkup(<AiAppRescuePage />);
+  const section = page.match(/<section[^>]*aria-labelledby="example"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+
+  it('walks one bug from symptom to proof', () => {
+    expect(section).toMatch(/<h2 id="example"/);
+    const labels = aiRescue.example.stages.map((s) => s.label);
+    expect(labels).toEqual(['What you see', 'What we found', 'What we changed', 'How we proved it']);
+    for (const s of aiRescue.example.stages) expect(section).toContain(s.label);
+  });
+
+  it('proves the payment fix the way the Fix & launch card promises', () => {
+    const proof = aiRescue.example.stages.at(-1)!.body;
+    expect(proof).toMatch(/one charge/i);
+    expect(proof).toMatch(/sign(s|ed)? out/i);
+    expect(proof).toMatch(/test (card|mode)/i);
+  });
+
+  // It is a composite of a common failure, not a client story: no names, no "a client".
+  it('is labelled as an illustration, never presented as a client case', () => {
+    expect(section).toMatch(/not a client story/i);
+    expect(section).not.toMatch(/our client|a client of ours|customer of ours/i);
+  });
+});
+
+describe('/ai-app-rescue — still no price', () => {
+  it('publishes no dollar figure (owner call, backlog 4)', () => {
+    const page = renderToStaticMarkup(<AiAppRescuePage />);
+    expect(page).not.toMatch(/\$\s?\d/);
+  });
+});
