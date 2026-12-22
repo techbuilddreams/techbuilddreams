@@ -324,6 +324,28 @@ export const processSteps: ProcessStep[] = [
   },
 ];
 
+/**
+ * "If we disappear" (plan-confianza-home backlog #2). Only what the service
+ * contract template already commits to: Anexo B (client owns every platform,
+ * TBD is a collaborator), cl. 11.3 (keys in env vars, never in the repo) and the
+ * response tiers. Deposit, payment schedule and cancellation are owner inputs —
+ * do not add them here until the owner gives them.
+ */
+export const continuity = {
+  title: 'If we disappear tomorrow',
+  intro: 'Your business keeps running, and any developer can pick up where we left off.',
+  promises: [
+    'On custom builds, your domain, GitHub, and hosting accounts are in your name. We join as a collaborator; you stay the owner and can remove us any time.',
+    'Keys and secrets live in environment variables, never in the code. We never ask for your passwords.',
+  ],
+  responseTitle: 'On a care plan, we answer:',
+  responseTimes: [
+    'Critical: within 4 business hours',
+    'High: within 1 business day',
+    'Normal: within 2–3 business days',
+  ],
+} as const;
+
 /** How each kind of entry is labelled, on the site and in llms.txt / ai.txt. */
 export const PORTFOLIO_GROUPS = {
   client: { title: 'Built for clients', tag: 'client project', badge: 'Client project' },
