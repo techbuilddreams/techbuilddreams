@@ -84,8 +84,7 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    service cards link nowhere, service pages are English-only, 0× "restaurante"/"Bronx", named reviews not on /es.
    Minimum: Spanish nav/footer on /es, Emilio Yang's review on /es, link /bronx-westchester. (Reverses the
    "reviews home only" choice for /es: Emilio's review is Spanish, so /es is its natural home — still 1 place per language.)
-4. ~~**AI rescue page lacks specifics**~~ DONE on branch `feat/rescue-especificos`, merged to develop, NOT released
-   (waits for owner OK → v2.16.0). /ai-app-rescue gets "What we check first" (6 items: Supabase RLS read+write incl.
+4. ~~**AI rescue page lacks specifics**~~ SHIPPED v2.16.0 2026-12-21 (tag v2.16.0, prod smoke OK). /ai-app-rescue gets "What we check first" (6 items: Supabase RLS read+write incl.
    self-upgrading plan; leaked keys — owner rotates in own dashboard, we guide; Stripe webhook live mode/signature/
    duplicates; Supabase Site URL fallback + Google consent "Testing"; env vars by sk_test_/sk_live_ prefix; in-app
    subs with Apple sandbox + Google Play license testers) and one worked example (paid but still free; labelled
