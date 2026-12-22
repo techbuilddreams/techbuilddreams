@@ -123,7 +123,7 @@ export const aiRescue = {
       {
         title: 'Secret keys in the wrong place.',
         body: 'The Supabase service_role key, the Stripe secret key, or an OpenAI key must never ship in the code that runs in the browser, or sit in your repository’s history.',
-        test: 'We search the live site’s code, and the repository history if you’ve shared it. If a key leaked, we walk you through rotating it in your own dashboard: the new key goes into environment variables, the old one is revoked, and we check nothing that used it broke, including a phone app already in the stores.',
+        test: 'We search the live site’s code, and the repository history if you’ve shared it. If a key leaked, we walk you through rotating it in your own dashboard: the new key goes into environment variables, the old one is revoked, and if the leaked key was built into a phone app, we plan the store update before the old key is revoked.',
       },
       {
         title: 'Payments that unlock the plan.',
@@ -167,7 +167,7 @@ export const aiRescue = {
       },
       {
         label: 'How we proved it',
-        body: 'In test mode, with a test card: one charge, the plan turned on once, the same event sent again with nothing changing, and the plan still there after the customer signed out and back in. Then we confirm the live-mode endpoint listens for the same events with its own signing secret, and you watch your next real payment arrive in its delivery log.',
+        body: 'In test mode, with a test card: one charge, the plan turned on once, the same event sent again with nothing changing, and the plan still there after the customer signed out and back in. Then we confirm the live-mode endpoint listens for the same events with its own signing secret set (we check it’s there, not what it is), and you watch your next real payment arrive in its delivery log.',
       },
     ] as ExampleStage[],
   },

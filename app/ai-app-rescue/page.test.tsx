@@ -125,8 +125,9 @@ describe('/ai-app-rescue — named checklist', () => {
 
   // Breaker 2026-12-21 (mutant M3): keywords passed whatever the sentence meant.
   it('pins the meaning, not just the keyword', () => {
-    expect(section).toMatch(/check Stripe’s signature/);
-    expect(section).toMatch(/twice changes nothing/);
+    // M3b: whole sentences, so a "not" wrapped around a keyword fails.
+    expect(section).toMatch(/It has to be set up for live mode, check Stripe’s signature, and find the user/);
+    expect(section).toMatch(/the event arriving twice changes nothing\. The example/);
     expect(section).toMatch(/read and change another/);
     expect(section).toMatch(/upgrade our own plan/);
     expect(section).toMatch(/Site URL/);
@@ -138,11 +139,15 @@ describe('/ai-app-rescue — named checklist', () => {
   it('has the owner rotate keys in their own dashboard, with us guiding', () => {
     expect(section).toMatch(/walk you through rotating it in your own dashboard/);
     expect(section).not.toMatch(/we rotate it/i);
+    // M7: rotating must never turn into asking for their password or key.
+    expect(section).not.toMatch(/your password|send us (your|the) key/i);
+    // A secret key in a shipped phone app breaks it on rotation: plan the update first.
+    expect(section).toMatch(/plan the store update before the old key is revoked/);
   });
 
   // M4: removing an item left "all six" on the page.
   it('hard-codes no item count', () => {
-    expect(aiRescue.checklist.intro).not.toMatch(/\b(five|six|seven|eight)\b/i);
+    expect(aiRescue.checklist.intro).not.toMatch(/\b(five|six|seven|eight)\b|\b\d+\b/i);
   });
 
   it('makes no frequency claim we cannot back up', () => {
@@ -182,6 +187,8 @@ describe('/ai-app-rescue — worked example', () => {
     expect(proof).toMatch(/with a test card/i);
     // M5: never test with a card on the live account.
     expect(proof).not.toMatch(/test card on (your|the) live/i);
+    // M5b: the test-mode run is stated first, and plainly.
+    expect(proof.startsWith('In test mode, with a test card: one charge')).toBe(true);
   });
 
   // Breaker finding 1: the bug was live-only, so a test-mode run alone proves nothing about it.
@@ -189,6 +196,8 @@ describe('/ai-app-rescue — worked example', () => {
     const proof = aiRescue.example.stages.at(-1)!.body;
     expect(proof).toMatch(/live-mode endpoint/);
     expect(proof).toMatch(/its own signing secret/);
+    // We confirm the secret is set, never read it (page promises: never your secret keys).
+    expect(proof).toMatch(/we check it’s there, not what it is/);
     expect(proof).toMatch(/delivery log/);
   });
 
@@ -197,13 +206,15 @@ describe('/ai-app-rescue — worked example', () => {
     expect(section).toMatch(/not a client story/i);
     expect(section).not.toMatch(/our client|a client of ours|customer of ours/i);
     // M2: no invented specifics (who, where, when).
-    expect(section).not.toMatch(/hired us|last (spring|summer|fall|winter|year|month)|a founder in/i);
+    expect(section).not.toMatch(
+      /hired us|worked with|we helped|had this|last (spring|summer|fall|winter|year|month)|a (founder|client|customer|business) in|in (New York|Boston|the Bronx|Albany)/i,
+    );
   });
 });
 
 describe('/ai-app-rescue — still no price', () => {
   it('publishes no dollar figure (owner call, backlog 4)', () => {
     const page = renderToStaticMarkup(<AiAppRescuePage />);
-    expect(page).not.toMatch(/\$\s?\d|\d+\s?(USD|dollars)/i);
+    expect(page).not.toMatch(/[$€£]\s?\d|\d+\s?(USD|dollars|k\b)/i);
   });
 });
