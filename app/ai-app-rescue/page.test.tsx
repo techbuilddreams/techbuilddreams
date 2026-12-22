@@ -77,6 +77,13 @@ describe('/ai-app-rescue — in-app subscriptions', () => {
     expect(faq!.answer).toMatch(/sandbox/i);
   });
 
+  // Owner 2026-12-21; FlexDash has RevenueCat webhook handlers with tests (firebase/functions).
+  it('says we wire the RevenueCat SDK and its webhooks, so the server knows who paid', () => {
+    const faq = aiRescue.faqs.find((f) => /in-app subscriptions/i.test(f.question));
+    expect(faq!.answer).toMatch(/RevenueCat/);
+    expect(faq!.answer).toMatch(/webhooks?/i);
+  });
+
   it('tests store purchases in sandbox, never with real money', () => {
     const item = aiRescue.access.items.find((i) => /payments/i.test(i.title));
     expect(item?.body).toMatch(/App Store and Google Play sandbox/);

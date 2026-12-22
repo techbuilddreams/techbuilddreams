@@ -59,7 +59,7 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    `relationship: client|own` on every entry; /portfolio + home split; case-study badge; llms/ai.txt tags;
    hero + /es say "our app"; personal blog out of the portfolio. Home shows 3 clients + 3 own apps.
    Same branch: /ai-app-rescue names in-app subscriptions (owner ask), proof = FlexDash + Tabla Jaladora
-   (both RevenueCat + restore purchases; NO server webhook found, so the page does not claim one).
+   (RevenueCat SDK + restore purchases; RevenueCat webhooks with tests in flexhelper/firebase/functions — owner confirmed).
    Open: Nurivion outcome says "serving real small-business customers" — owner to confirm or soften.
    Original note — /portfolio says "shipped for clients across the US" but FlexDash, Tabla Jaladora,
    TiendaCloud are OUR products. Split "Built for clients" / "Apps we built and run". (Denise; = plan section 3)

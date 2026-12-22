@@ -147,7 +147,7 @@ export const aiRescue = {
     {
       question: 'Can you fix in-app subscriptions on iPhone and Android?',
       answer:
-        'Yes. We run two apps of our own with in-app subscriptions on the App Store and Google Play, FlexDash and Tabla Jaladora, so we know where AI-built ones usually break: the products set up in App Store Connect and Play Console, the purchase actually unlocking the app, “Restore purchases” on a new phone, the plan staying right after a renewal or a cancellation, and getting through App Review. We test with sandbox accounts, never your customers’ money.',
+        'Yes. We run two apps of our own with in-app subscriptions on the App Store and Google Play, FlexDash and Tabla Jaladora, built on the RevenueCat SDK with its webhooks keeping our server in sync, so we know where AI-built ones usually break: the products set up in App Store Connect and Play Console, the purchase actually unlocking the app, “Restore purchases” on a new phone, the plan staying right on your server after a renewal, a refund, or a cancellation, and getting through App Review. We test with sandbox accounts, never your customers’ money.',
     },
     {
       question: 'How much does it cost?',
