@@ -94,7 +94,8 @@ const crumbs = breadcrumbSchema([
 /** Verbatim Spanish Google reviews; the English ones live on the home page. */
 const SPANISH_REVIEWS = googleReviews.filter((r) => r.lang === 'es');
 
-const h2 = 'text-3xl md:text-4xl font-bold text-gray-900 mb-8 tracking-tight';
+// scroll-mt: the sticky nav links to these ids and would cover the heading otherwise.
+const h2 = 'text-3xl md:text-4xl font-bold text-gray-900 mb-8 tracking-tight scroll-mt-24';
 
 const BOOKING_ES = localizedBookingHref(BOOKING_HREF, 'es');
 
@@ -278,12 +279,15 @@ export default function SpanishPage() {
             </li>
           </ul>
           <p className="mt-8 text-gray-700">
-            ¿Tu negocio está en el Bronx o en Westchester? Ahí hicimos la primera página web de una
-            compañía de grúas del Bronx.{' '}
-            <Link href="/bronx-westchester" className="text-blue-700 font-semibold hover:text-blue-800">
-              Mira la página del Bronx y Westchester
+            ¿Tu negocio está en el Bronx o en Westchester? Allí diseñamos y lanzamos la primera página
+            web de Triple I Roadside Services, una compañía de grúas.{' '}
+            <Link
+              href="/bronx-westchester#espanol"
+              className="text-blue-700 font-semibold hover:text-blue-800"
+            >
+              Lee lo que hacemos en el Bronx y Westchester
             </Link>
-            , que tiene una parte en español.
+            .
           </p>
         </Container>
       </section>

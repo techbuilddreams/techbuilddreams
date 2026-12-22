@@ -21,9 +21,12 @@ const serviceLinks = [
 /**
  * Client so it can read the path (like MobileActionBar). The build label comes in as a
  * prop: VERCEL_GIT_COMMIT_SHA exists only on the server, so computing it here would
- * hydrate to a different string.
+ * hydrate to a different string. Same for the year: a page built in 2026 and opened in 2027.
  */
-export const FooterView: React.FC<{ buildLabel: string }> = ({ buildLabel }) => {
+export const FooterView: React.FC<{ buildLabel: string; year: number }> = ({
+  buildLabel,
+  year,
+}) => {
   const locale = localeFromPath(usePathname());
   const copy = chromeCopy(locale);
   return (
@@ -69,7 +72,7 @@ export const FooterView: React.FC<{ buildLabel: string }> = ({ buildLabel }) => 
                 href={SOCIAL_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Tech Build Dreams on LinkedIn"
+                aria-label={`Tech Build Dreams ${copy.footer.socialOn} LinkedIn`}
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Linkedin className="w-5 h-5" />
@@ -78,7 +81,7 @@ export const FooterView: React.FC<{ buildLabel: string }> = ({ buildLabel }) => 
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Tech Build Dreams on Instagram"
+                aria-label={`Tech Build Dreams ${copy.footer.socialOn} Instagram`}
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Instagram className="w-5 h-5" />
@@ -87,7 +90,7 @@ export const FooterView: React.FC<{ buildLabel: string }> = ({ buildLabel }) => 
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Tech Build Dreams on Facebook"
+                aria-label={`Tech Build Dreams ${copy.footer.socialOn} Facebook`}
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Facebook className="w-5 h-5" />
@@ -96,7 +99,7 @@ export const FooterView: React.FC<{ buildLabel: string }> = ({ buildLabel }) => 
                 href={SOCIAL_LINKS.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Tech Build Dreams on YouTube"
+                aria-label={`Tech Build Dreams ${copy.footer.socialOn} YouTube`}
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <Youtube className="w-5 h-5" />
@@ -169,7 +172,7 @@ export const FooterView: React.FC<{ buildLabel: string }> = ({ buildLabel }) => 
 
         <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
           <p>
-            &copy; {new Date().getFullYear()} Tech Build Dreams LLC. {copy.footer.tagline}
+            &copy; {year} Tech Build Dreams LLC. {copy.footer.tagline}
           </p>
           <p data-build-version="true" className="mt-2 text-xs text-gray-400">
             {buildLabel}

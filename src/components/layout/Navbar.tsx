@@ -12,11 +12,15 @@ import { chromeCopy, localeFromPath } from '../../lib/locale';
 /** Speaks the page's language: on /es every link stays on /es except the one labelled English. */
 export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const copy = chromeCopy(localeFromPath(usePathname()));
+  const locale = localeFromPath(usePathname());
+  const copy = chromeCopy(locale);
   const navLinks = copy.nav;
 
   return (
-    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <nav
+      lang={locale === 'es' ? 'es' : undefined}
+      className="bg-white border-b border-gray-100 sticky top-0 z-50"
+    >
       <Container>
         <div className="flex justify-between items-center h-16 lg:h-20">
           <div className="flex items-center">

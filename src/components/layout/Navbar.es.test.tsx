@@ -21,6 +21,11 @@ describe('Navbar on /es', () => {
     expect(html).toMatch(/<a[^>]*href="\/"[^>]*lang="en"|<a[^>]*lang="en"[^>]*href="\/"/);
   });
 
+  // Rompedor de /es: <html lang="en"> on /es, so the Spanish nav was read as English.
+  it('marks the nav itself as Spanish', () => {
+    expect(html).toMatch(/<nav[^>]*lang="es"/);
+  });
+
   it('logo goes to the Spanish home', () => {
     expect(html).toMatch(/aria-label="Inicio de Tech Build Dreams"/);
     expect(html).not.toContain('aria-label="Tech Build Dreams home"');

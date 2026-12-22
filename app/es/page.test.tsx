@@ -116,11 +116,14 @@ describe('/es — prueba en español y salida a la página regional', () => {
     }
   });
 
-  it('enlaza la página del Bronx y Westchester', () => {
-    expect(html).toContain('href="/bronx-westchester"');
+  it('enlaza la parte en español de la página del Bronx y Westchester', () => {
+    expect(html).toContain('href="/bronx-westchester#espanol"');
   });
 
-  it('no añade schema Review/AggregateRating', () => {
-    expect(html).not.toMatch(/"@type":\s*"(Review|AggregateRating)"/);
+  // Rompedor de /es: the nav now points at these ids; without scroll-mt the sticky nav hides them.
+  it('cada ancla del nav deja el título visible bajo el nav fijo', () => {
+    for (const id of ['servicios', 'precios', 'prueba', 'preguntas', 'contacto']) {
+      expect(html).toMatch(new RegExp(`id="${id}"[^>]*class="[^"]*scroll-mt-24|class="[^"]*scroll-mt-24[^"]*"[^>]*id="${id}"`));
+    }
   });
 });

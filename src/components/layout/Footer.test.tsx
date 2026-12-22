@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Footer } from './Footer';
+import { FooterView } from './FooterView';
 
 describe('Footer logo', () => {
   // The logo's wordmark is dark navy and there is no reversed lockup; on the
@@ -32,5 +33,14 @@ describe('Footer build identity', () => {
     const html = renderToStaticMarkup(<Footer />);
     expect(html).toMatch(/data-build-version="true"[^>]*>v\d+\.\d+\.\d+/);
     expect(html).toContain(buildInfo(process.env).label);
+  });
+});
+
+// Rompedor de /es: the client view computed the year itself, so a page built in 2026 and opened
+// in 2027 would hydrate to a different string (React #418) on every page.
+describe('Footer year', () => {
+  it('comes from the server shell, never from the client clock', () => {
+    const html = renderToStaticMarkup(<FooterView buildLabel="v0.0.0" year={1999} />);
+    expect(html).toContain('© 1999');
   });
 });

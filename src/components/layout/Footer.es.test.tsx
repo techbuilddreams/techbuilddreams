@@ -17,7 +17,7 @@ describe('Footer on /es', () => {
   });
 
   it('links the Bronx & Westchester page (it has a Spanish section)', () => {
-    expect(html).toContain('href="/bronx-westchester"');
+    expect(html).toContain('href="/bronx-westchester#espanol"');
   });
 
   it('still shows the build version', () => {

@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { localeFromPath, actionBarLabels, chromeCopy } from './locale';
 
 describe('localeFromPath', () => {
-  it('is Spanish only under /es', () => {
+  it('is Spanish only on /es itself (the one Spanish page)', () => {
     expect(localeFromPath('/es')).toBe('es');
     expect(localeFromPath('/es/')).toBe('es');
-    expect(localeFromPath('/es/anything')).toBe('es');
+    // Rompedor de /es: /es/foo serves the English 404; calling it Spanish flipped the nav on hydration.
+    expect(localeFromPath('/es/anything')).toBe('en');
     expect(localeFromPath('/')).toBe('en');
     expect(localeFromPath('/escape-room')).toBe('en');
     expect(localeFromPath(null)).toBe('en');
@@ -48,6 +49,12 @@ describe('chromeCopy — nav and footer speak the page’s language (Yanelis, pe
   it('has no English leftovers in the Spanish footer', () => {
     const text = JSON.stringify(es.footer);
     expect(text).not.toMatch(/Capital Region|Fractional CTO|Let’s Talk|Services|Company/);
-    expect(es.footer.links.map((l) => l.href)).toContain('/bronx-westchester');
+    expect(es.footer.links.some((l) => l.href.startsWith('/bronx-westchester'))).toBe(true);
+  });
+});
+
+describe('chromeCopy — Bronx link lands on the Spanish section', () => {
+  it('points at /bronx-westchester#espanol', () => {
+    expect(chromeCopy('es').footer.links.map((l) => l.href)).toContain('/bronx-westchester#espanol');
   });
 });

@@ -2,5 +2,7 @@ import React from 'react';
 import { buildInfo } from '../../lib/buildInfo';
 import { FooterView } from './FooterView';
 
-/** Server shell: reads the build env here, where VERCEL_GIT_COMMIT_SHA exists. */
-export const Footer: React.FC = () => <FooterView buildLabel={buildInfo(process.env).label} />;
+/** Server shell: env and clock are read here (at build time), never in the client view. */
+export const Footer: React.FC = () => (
+  <FooterView buildLabel={buildInfo(process.env).label} year={new Date().getFullYear()} />
+);

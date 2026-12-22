@@ -1,8 +1,11 @@
 export type Locale = 'en' | 'es';
 
-/** Spanish lives under /es only. */
+/**
+ * Spanish is /es itself — the one Spanish page. /es/anything is the English 404, so a prefix
+ * match flipped its nav to Spanish on hydration (React #418). Widen this when /es/* pages exist.
+ */
 export function localeFromPath(pathname: string | null | undefined): Locale {
-  return pathname === '/es' || pathname?.startsWith('/es/') ? 'es' : 'en';
+  return pathname === '/es' || pathname === '/es/' ? 'es' : 'en';
 }
 
 export function actionBarLabels(locale: Locale): { call: string; book: string } {
@@ -35,6 +38,8 @@ export interface ChromeCopy {
     whereTitle: string;
     where: string;
     tagline: string;
+    /** "on" / "en" in "Tech Build Dreams on LinkedIn". */
+    socialOn: string;
   };
 }
 
@@ -71,12 +76,13 @@ export function chromeCopy(locale: Locale): ChromeCopy {
           { href: '/es#precios', label: 'Lo que cuesta' },
           { href: '/es#preguntas', label: 'Preguntas frecuentes' },
           { href: '/es#contacto', label: 'Escríbenos' },
-          { href: '/bronx-westchester', label: 'Bronx y Westchester' },
+          { href: '/bronx-westchester#espanol', label: 'Bronx y Westchester' },
           { href: '/', label: 'English', lang: 'en' },
         ],
         whereTitle: 'Dónde trabajamos',
         where: 'Remoto en todo EE. UU., y en persona cuando el proyecto lo necesita.',
         tagline: 'Tecnología que construye sueños.',
+        socialOn: 'en',
       },
     };
   }
@@ -105,6 +111,7 @@ export function chromeCopy(locale: Locale): ChromeCopy {
       whereTitle: 'Where we work',
       where: '',
       tagline: 'Building technology that builds dreams.',
+      socialOn: 'on',
     },
   };
 }
