@@ -5,6 +5,7 @@ import { ValuesSection } from '@/components/sections/ValuesSection';
 import { PricingSection } from '@/components/sections/PricingSection';
 import { AiRescueTeaser } from '@/components/sections/AiRescueTeaser';
 import { CustomersSection } from '@/components/sections/CustomersSection';
+import { ReviewsSection } from '@/components/sections/ReviewsSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { FAQSection } from '@/components/sections/FAQSection';
@@ -52,6 +53,7 @@ export default function HomePage() {
       <ValuesSection />
       <PricingSection />
       <CustomersSection />
+      <ReviewsSection />
       <ProcessSection />
       <AboutSection />
       <FAQSection />

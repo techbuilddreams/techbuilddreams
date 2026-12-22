@@ -38,3 +38,30 @@ export function playStoreSummary(app: PlayStoreStats, locale: 'en' | 'es'): stri
     ? `${app.rating}★ · ${app.ratings} calificaciones · ${app.installs} instalaciones en Google Play`
     : `${app.rating}★ · ${app.ratings} ratings · ${app.installs} installs on Google Play`;
 }
+
+export interface GoogleReview {
+  author: string;
+  /** Verbatim from the public Google Business Profile — never edited, never translated. */
+  text: string;
+  lang: 'en' | 'es';
+}
+
+/**
+ * Client reviews shown on the home page, copied word for word from the Google profile
+ * (read 2026-12-21). Only real clients: a review from a possible relative is left out
+ * (FTC rule on insider reviews) — it still counts in `google.reviewCount`.
+ * No Review/AggregateRating schema: Google treats a business's reviews of itself on its
+ * own site as self-serving and not eligible for stars.
+ */
+export const googleReviews: readonly GoogleReview[] = [
+  {
+    author: 'Israel Roman',
+    lang: 'en',
+    text: 'TECH BUILD DREAMS LLC did an amazing job on my website. Real easy to work with, kept it professional, and delivered exactly what I was looking for. The site came out clean, modern, and better than I expected. Definitely someone you can trust. Highly recommend if you need a website done right.',
+  },
+  {
+    author: 'Emilio Yang',
+    lang: 'es',
+    text: 'Excelente experiencia trabajando con TECH BUILD DREAMS LLC. Se destacan por su profesionalismo, responsabilidad y compromiso con la calidad. Ofrecen un servicio confiable, mantienen una buena comunicación y demuestran dedicación en cada detalle. Sin duda, una empresa que recomiendo por su excelente trabajo y atención. ¡Muchos éxitos y que continúen creciendo!',
+  },
+];
