@@ -77,7 +77,8 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
 3. **/es is a dead end** — ON BRANCH `feat/es-sin-callejon` (not released): nav + footer read the path
    (`chromeCopy()` in src/lib/locale.ts; Footer = server shell + client FooterView so the build label keeps
    the server env); on /es every link stays on /es except one "English" (lang="en"). Emilio's review on /es
-   (home keeps both). Link to /bronx-westchester. English footer HTML byte-identical. NOT done: service cards
+   (home keeps both). Link to /bronx-westchester#espanol. English footer text identical. Rompedor de /es (2 rounds)
+   found: client-clock year (#418 from 2027-01-01), Spanish nav on /es/* 404, anchors under sticky nav — all fixed. NOT done: service cards
    still link nowhere; service pages English-only; 0× "restaurante" (that is backlog 7).
    Original note — (Yanelis): nav + footer in English ("Let's Talk", "Fractional CTO", "Capital Region, NY"),
    service cards link nowhere, service pages are English-only, 0× "restaurante"/"Bronx", named reviews not on /es.

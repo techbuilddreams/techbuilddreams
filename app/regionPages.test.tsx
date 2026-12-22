@@ -52,3 +52,13 @@ describe('region pages are not near-duplicates', () => {
     expect(jaccard(pages[a], pages[b])).toBeLessThanOrEqual(MAX_OVERLAP);
   });
 });
+
+// Rompedor de /es: /es links to /bronx-westchester#espanol; the sticky nav covered that heading.
+import BronxScrollPage from './bronx-westchester/page';
+import { renderToStaticMarkup as renderBronx } from 'react-dom/server';
+describe('/bronx-westchester#espanol', () => {
+  it('lands below the sticky nav', () => {
+    const h = renderBronx(<BronxScrollPage />);
+    expect(h).toMatch(/<h2 id="espanol" class="[^"]*scroll-mt-24/);
+  });
+});

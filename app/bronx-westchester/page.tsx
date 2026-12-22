@@ -203,7 +203,7 @@ export default function BronxWestchesterPage() {
 
       <section lang="es" className="py-20 bg-gray-50" aria-labelledby="espanol">
         <Container maxWidth="4xl">
-          <h2 id="espanol" className={h2}>
+          <h2 id="espanol" className={`${h2} scroll-mt-24`}>
             ¿Tienes un negocio en el Bronx, Yonkers o New Rochelle? Te atiendo en español.
           </h2>
           <div className="space-y-4 text-lg text-gray-700 leading-relaxed mb-10">

@@ -44,3 +44,9 @@ describe('Footer year', () => {
     expect(html).toContain('© 1999');
   });
 });
+
+describe('Footer server shell', () => {
+  it('passes the current year to the view', () => {
+    expect(renderToStaticMarkup(<Footer />)).toContain(`© ${new Date().getFullYear()}`);
+  });
+});
