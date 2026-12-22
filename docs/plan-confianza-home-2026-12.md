@@ -74,7 +74,12 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    (domain registrar, GitHub, hosting); we join as collaborator; keys live in env vars, never in the repo;
    response times. Owner must give: deposit %, payment schedule, cancellation terms of the care plan.
    Also: "in your name" today says "on custom builds" — owner to confirm it covers the $500 site.
-3. **/es is a dead end** (Yanelis): nav + footer in English ("Let's Talk", "Fractional CTO", "Capital Region, NY"),
+3. **/es is a dead end** — ON BRANCH `feat/es-sin-callejon` (not released): nav + footer read the path
+   (`chromeCopy()` in src/lib/locale.ts; Footer = server shell + client FooterView so the build label keeps
+   the server env); on /es every link stays on /es except one "English" (lang="en"). Emilio's review on /es
+   (home keeps both). Link to /bronx-westchester. English footer HTML byte-identical. NOT done: service cards
+   still link nowhere; service pages English-only; 0× "restaurante" (that is backlog 7).
+   Original note — (Yanelis): nav + footer in English ("Let's Talk", "Fractional CTO", "Capital Region, NY"),
    service cards link nowhere, service pages are English-only, 0× "restaurante"/"Bronx", named reviews not on /es.
    Minimum: Spanish nav/footer on /es, Emilio Yang's review on /es, link /bronx-westchester. (Reverses the
    "reviews home only" choice for /es: Emilio's review is Spanish, so /es is its natural home — still 1 place per language.)
