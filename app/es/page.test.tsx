@@ -61,7 +61,9 @@ describe('/es', () => {
   // QA finding 7: hard-coded figures could drift from proof.ts.
   it('takes the proof figures from proof.ts, in Spanish', () => {
     expect(html).toContain(playStoreSummary(proof.tablaJaladora, 'es'));
-    expect(html).not.toContain('descargas');
+    // Figures must match the PUBLIC Play listing (it says "Downloads"), not Play Console.
+    expect(html).not.toContain('17K');
+    expect(html).not.toContain('4.58');
   });
 
   // Rompedor finding 5: an absolute nobody has verified in Spanish yet.

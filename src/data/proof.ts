@@ -5,17 +5,19 @@ import { GOOGLE_BUSINESS_PROFILE } from '../constants';
  * Re-verify on each release that touches it; update `verifiedOn` when you do.
  */
 export const proof = {
-  verifiedOn: '2026-12-20',
+  verifiedOn: '2026-12-21',
   google: {
     rating: '5.0',
     reviewCount: 3,
     href: GOOGLE_BUSINESS_PROFILE,
   },
+  // Figures as the PUBLIC Play listing shows them (en_US), so a visitor who clicks sees the
+  // same numbers. Play Console figures (all installs) are higher but nobody can check them.
   tablaJaladora: {
     name: 'Tabla Jaladora',
-    rating: '4.58',
-    ratings: 154,
-    installs: '17K',
+    rating: '4.4',
+    ratings: 157,
+    installs: '10K+',
     href: 'https://play.google.com/store/apps/details?id=com.techbuilddreams.mentorNumbers',
   },
   flexDash: {
@@ -35,8 +37,8 @@ interface PlayStoreStats {
 /** One set of figures, said in either language — so /es can't drift from the home page. */
 export function playStoreSummary(app: PlayStoreStats, locale: 'en' | 'es'): string {
   return locale === 'es'
-    ? `${app.rating}★ · ${app.ratings} calificaciones · ${app.installs} instalaciones en Google Play`
-    : `${app.rating}★ · ${app.ratings} ratings · ${app.installs} installs on Google Play`;
+    ? `${app.rating}★ · ${app.ratings} reseñas · ${app.installs} descargas en Google Play`
+    : `${app.rating}★ · ${app.ratings} reviews · ${app.installs} downloads on Google Play`;
 }
 
 export interface GoogleReview {
