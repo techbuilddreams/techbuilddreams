@@ -95,7 +95,16 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    dashboard invites, which the checklist's tests imply.
    Original note — (Priya): 0× Supabase, Stripe, webhook, RLS, key rotation; no price range,
    no worked example. Add a named checklist and one worked example; price range = owner call.
-5. **One entry door** (4/5 confused by 5 services; friend's note 2026-12-21 says the same): for local businesses
+5. **One entry door** — BUILT, v2.17.0 committed on develop (84562a69), NOT yet on main/tagged/deployed
+   (awaiting owner release OK). Hero / and /es: H1 "Stop losing customers to missed calls." / "Deja de perder
+   clientes por llamadas que nadie contesta."; receptionist first, website second, link to the receptionist page
+   (EN only: /es links stay on /es); no price line in the hero; rescue only in nav + teaser + own page.
+   Root meta/OG/Twitter and /es description lead with the receptionist (/es title kept: it ranks).
+   Rompedor de copy (opus): no unbacked claims; "every call"/"never miss" removed from receptionist page H1,
+   OG and JSON-LD and from the Services subtitle; 20/20 mutants killed (app/oneDoor.test.tsx + hero tests).
+   NOT done: hero proof is still our own apps, none backs the receptionist (needs a receptionist client
+   or a demo call = owner); services order unchanged (shared with /services); regional page H1s unchanged.
+   Original note — (4/5 confused by 5 services; friend's note 2026-12-21 says the same): for local businesses
    the AI receptionist is what makes them call (Mike, Carlos). Recommendation: hero speaks only to local
    businesses; receptionist as the lead; rescue keeps nav + own page + distribution on Reddit/Lovable/Bolt
    communities (not Google Maps).
