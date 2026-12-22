@@ -2,29 +2,25 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { Menu, X, Phone } from 'lucide-react';
 import { Container } from './Container';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
+import { chromeCopy, localeFromPath } from '../../lib/locale';
 
-const navLinks = [
-  { href: '/services', label: 'Services' },
-  { href: '/ai-app-rescue', label: 'AI App Rescue' },
-  { href: '/portfolio', label: 'Our Work' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/es', label: 'Español' },
-];
-
+/** Speaks the page's language: on /es every link stays on /es except the one labelled English. */
 export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const copy = chromeCopy(localeFromPath(usePathname()));
+  const navLinks = copy.nav;
 
   return (
     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
       <Container>
         <div className="flex justify-between items-center h-16 lg:h-20">
           <div className="flex items-center">
-            <Link href="/" aria-label="Tech Build Dreams home">
+            <Link href={copy.homeHref} aria-label={copy.homeLabel}>
               <Image
                 src="/logo.png"
                 alt="Tech Build Dreams LLC"
@@ -41,6 +37,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
+                lang={link.lang}
                 className="text-gray-600 hover:text-gray-900 font-medium"
               >
                 {link.label}
@@ -54,25 +51,25 @@ export const Navbar: React.FC = () => {
               {COMPANY_PHONE_DISPLAY}
             </a>
             <Link
-              href="/contact"
+              href={copy.cta.href}
               className="bg-blue-700 text-white px-6 py-2 rounded-full hover:bg-blue-800 font-medium"
             >
-              Let&rsquo;s Talk
+              {copy.cta.label}
             </Link>
           </div>
 
           <div className="lg:hidden flex items-center gap-4">
             <a
               href={`tel:${COMPANY_PHONE}`}
-              aria-label={`Call ${COMPANY_PHONE_DISPLAY}`}
+              aria-label={`${copy.callAria} ${COMPANY_PHONE_DISPLAY}`}
               className="flex items-center gap-1 text-sm font-semibold text-blue-700"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
-              Call
+              {copy.call}
             </a>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isMenuOpen ? copy.menuClose : copy.menuOpen}
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -87,6 +84,7 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
+                lang={link.lang}
                 className="block text-gray-600 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
@@ -94,11 +92,11 @@ export const Navbar: React.FC = () => {
               </Link>
             ))}
             <Link
-              href="/contact"
+              href={copy.cta.href}
               className="block bg-blue-600 text-white px-6 py-2 rounded-full text-center font-medium"
               onClick={() => setIsMenuOpen(false)}
             >
-              Let&rsquo;s Talk
+              {copy.cta.label}
             </Link>
           </div>
         </div>

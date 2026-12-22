@@ -55,12 +55,17 @@ describe('placement — one page carries the full reviews, so there is no duplic
     expect(home).toContain(escape(googleReviews[0].text));
   });
 
-  it('/about and /es do not repeat them', () => {
+  it('/about does not repeat them', () => {
     const about = renderToStaticMarkup(<AboutPage />);
+    for (const r of googleReviews) expect(about).not.toContain(escape(r.text));
+  });
+
+  // Backlog 3 (2026-12-21) reversed "home only" for /es: a Spanish review belongs on the Spanish page.
+  it('/es carries only the Spanish ones', () => {
     const es = renderToStaticMarkup(<EsPage />);
     for (const r of googleReviews) {
-      expect(about).not.toContain(escape(r.text));
-      expect(es).not.toContain(escape(r.text));
+      if (r.lang === 'es') expect(es).toContain(escape(r.text));
+      else expect(es).not.toContain(escape(r.text));
     }
   });
 });

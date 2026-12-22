@@ -5,7 +5,7 @@ import { metadata as rootMetadata } from '../layout';
 import { metadata as homeMetadata } from '../page';
 import { BOOKING_HREF } from '@/lib/booking';
 import { localizedBookingHref } from '@/lib/contact';
-import { proof, playStoreSummary } from '@/data/proof';
+import { proof, playStoreSummary, googleReviews } from '@/data/proof';
 import { COMPANY_PHONE, GOOGLE_BUSINESS_PROFILE } from '@/constants';
 import sitemap from '../sitemap';
 
@@ -93,5 +93,34 @@ describe('/es — las apps de prueba son nuestras', () => {
   it('Tabla Jaladora y FlexDash dicen "nuestra app"', () => {
     expect(html).toMatch(/Tabla Jaladora<\/strong>\s*\(nuestra app\)/);
     expect(html).toMatch(/FlexDash<\/strong>\s*\(nuestra app\)/);
+  });
+});
+
+// Backlog 3 (Yanelis): /es was a dead end. Emilio Yang's review is in Spanish, so /es is its home.
+describe('/es — prueba en español y salida a la página regional', () => {
+  const escape = (t: string) => renderToStaticMarkup(<>{t}</>);
+  const es = googleReviews.filter((r) => r.lang === 'es');
+
+  it('muestra las reseñas en español, palabra por palabra, marcadas lang="es"', () => {
+    expect(es.length).toBeGreaterThan(0);
+    for (const r of es) {
+      expect(html).toContain(escape(r.text));
+      expect(html).toContain(r.author);
+    }
+    expect(html).toContain('<blockquote lang="es"');
+  });
+
+  it('no repite las reseñas en inglés', () => {
+    for (const r of googleReviews.filter((x) => x.lang === 'en')) {
+      expect(html).not.toContain(escape(r.text));
+    }
+  });
+
+  it('enlaza la página del Bronx y Westchester', () => {
+    expect(html).toContain('href="/bronx-westchester"');
+  });
+
+  it('no añade schema Review/AggregateRating', () => {
+    expect(html).not.toMatch(/"@type":\s*"(Review|AggregateRating)"/);
   });
 });

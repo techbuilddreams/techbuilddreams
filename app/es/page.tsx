@@ -5,7 +5,8 @@ import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { ICONS } from '@/components/ui/icons';
 import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '@/constants';
-import { proof, playStoreSummary } from '@/data/proof';
+import { proof, playStoreSummary, googleReviews } from '@/data/proof';
+import { ReviewCard } from '@/components/sections/ReviewsSection';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { BOOKING_HREF } from '@/lib/booking';
 import { localizedBookingHref } from '@/lib/contact';
@@ -89,6 +90,9 @@ const crumbs = breadcrumbSchema([
   { name: 'Inicio', url: '/' },
   { name: 'Español', url: '/es' },
 ]);
+
+/** Verbatim Spanish Google reviews; the English ones live on the home page. */
+const SPANISH_REVIEWS = googleReviews.filter((r) => r.lang === 'es');
 
 const h2 = 'text-3xl md:text-4xl font-bold text-gray-900 mb-8 tracking-tight';
 
@@ -248,6 +252,11 @@ export default function SpanishPage() {
             Somos una empresa pequeña y no vamos a aparentar otra cosa. {proof.google.reviewCount}{' '}
             reseñas son pocas. Son reales, y puedes leerlas.
           </p>
+          {SPANISH_REVIEWS.map((r) => (
+            <div key={r.author} className="mb-8">
+              <ReviewCard review={r} locale="es" />
+            </div>
+          ))}
           <ul className="space-y-3 text-gray-700">
             <li>
               <a href={proof.google.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-gray-900">
@@ -268,6 +277,14 @@ export default function SpanishPage() {
               </Link>
             </li>
           </ul>
+          <p className="mt-8 text-gray-700">
+            ¿Tu negocio está en el Bronx o en Westchester? Ahí hicimos la primera página web de una
+            compañía de grúas del Bronx.{' '}
+            <Link href="/bronx-westchester" className="text-blue-700 font-semibold hover:text-blue-800">
+              Mira la página del Bronx y Westchester
+            </Link>
+            , que tiene una parte en español.
+          </p>
         </Container>
       </section>
 
