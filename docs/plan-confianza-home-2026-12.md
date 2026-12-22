@@ -84,7 +84,17 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    service cards link nowhere, service pages are English-only, 0× "restaurante"/"Bronx", named reviews not on /es.
    Minimum: Spanish nav/footer on /es, Emilio Yang's review on /es, link /bronx-westchester. (Reverses the
    "reviews home only" choice for /es: Emilio's review is Spanish, so /es is its natural home — still 1 place per language.)
-4. **AI rescue page lacks specifics** (Priya): 0× Supabase, Stripe, webhook, RLS, key rotation; no price range,
+4. ~~**AI rescue page lacks specifics**~~ DONE on branch `feat/rescue-especificos`, merged to develop, NOT released
+   (waits for owner OK → v2.16.0). /ai-app-rescue gets "What we check first" (6 items: Supabase RLS read+write incl.
+   self-upgrading plan; leaked keys — owner rotates in own dashboard, we guide; Stripe webhook live mode/signature/
+   duplicates; Supabase Site URL fallback + Google consent "Testing"; env vars by sk_test_/sk_live_ prefix; in-app
+   subs with Apple sandbox + Google Play license testers) and one worked example (paid but still free; labelled
+   composite, not a client story; proof covers the live-mode endpoint). Rompedor de copy técnico (opus, 2 rounds):
+   12 mutants, all killed after test fixes. Tests forbid any price ($ € £ USD k).
+   STILL OWNER: price range; whether to keep the claim "we see apps built with AI tools break" (we have own apps,
+   no rescue clients named). Not done: access section does not list App Store Connect / Play Console / host
+   dashboard invites, which the checklist's tests imply.
+   Original note — (Priya): 0× Supabase, Stripe, webhook, RLS, key rotation; no price range,
    no worked example. Add a named checklist and one worked example; price range = owner call.
 5. **One entry door** (4/5 confused by 5 services; friend's note 2026-12-21 says the same): for local businesses
    the AI receptionist is what makes them call (Mike, Carlos). Recommendation: hero speaks only to local
