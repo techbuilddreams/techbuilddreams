@@ -43,3 +43,41 @@ Specialists (Fable, opposing angles): **Especialista en confianza** (add every e
 ## Deliberately NOT doing
 - No Review/AggregateRating schema (self-serving). No badge walls, carousels, or "trusted by" logo strips.
 - No Gabriel Ramos review on the page (possible relative).
+
+## Persona test 2026-12-21 (v2.12.1 live) — 5 agents, different models, knew nothing about us
+Mike (plumber, Albany, haiku) · Yanelis (Dominican restaurant, Bronx, fable) · Priya (Lovable founder, sonnet) ·
+Denise (burned salon owner, Lowell, opus, told to find reasons NOT to hire) · Carlos (bilingual tax office, Lawrence, sonnet).
+Trap: WebFetch summarises pages, so persona quotes can be invented ("based in Capital Region" was). Every item
+below was re-checked against live HTML before it went in.
+
+**Verdict:** 4 of 5 would contact (all as a call/WhatsApp, none would book). Strongest assets they named on their
+own: "code, domain and accounts in your name", "a written quote before any work", a real person + photo, "no hourly
+billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitation, not a password".
+
+### Backlog, by damage (each its own release, TDD)
+1. **Portfolio honesty** — /portfolio says "shipped for clients across the US" but FlexDash, Tabla Jaladora,
+   TiendaCloud are OUR products. Split "Built for clients" / "Apps we built and run". (Denise; = plan section 3)
+2. **"If we disappear" box** (Denise #1, Mike #1): say what is already true — the client owns every account
+   (domain registrar, GitHub, hosting); we join as collaborator; keys live in env vars, never in the repo;
+   response times. Owner must give: deposit %, payment schedule, cancellation terms of the care plan.
+   Also: "in your name" today says "on custom builds" — owner to confirm it covers the $500 site.
+3. **/es is a dead end** (Yanelis): nav + footer in English ("Let's Talk", "Fractional CTO", "Capital Region, NY"),
+   service cards link nowhere, service pages are English-only, 0× "restaurante"/"Bronx", named reviews not on /es.
+   Minimum: Spanish nav/footer on /es, Emilio Yang's review on /es, link /bronx-westchester. (Reverses the
+   "reviews home only" choice for /es: Emilio's review is Spanish, so /es is its natural home — still 1 place per language.)
+4. **AI rescue page lacks specifics** (Priya): 0× Supabase, Stripe, webhook, RLS, key rotation; no price range,
+   no worked example. Add a named checklist and one worked example; price range = owner call.
+5. **One entry door** (4/5 confused by 5 services; friend's note 2026-12-21 says the same): for local businesses
+   the AI receptionist is what makes them call (Mike, Carlos). Recommendation: hero speaks only to local
+   businesses; receptionist as the lead; rescue keeps nav + own page + distribution on Reddit/Lovable/Bolt
+   communities (not Google Maps).
+6. **Receptionist price** (Mike, Carlos, Yanelis): "usage that scales" reads as February-bill risk. Owner call:
+   publish a typical monthly range or a cap.
+7. Trades/restaurant examples on the receptionist page (Mike: no plumbing proof; Yanelis: "I take orders, not
+   appointments"). Timeline ("your phone answers in X days") — owner to confirm a real number.
+
+### Owner, not code
+- **Google Maps pin is in the ocean** (34.25,-75.53, off North Carolina; Denise also got 46.42,-129.94).
+  Service-area business with hidden address — fix the pin/service area in GBP. Prospects who click see water.
+- Reviews: keep asking every client (in progress). Reply to Emilio Yang.
+- One-person risk (Carlos: "if he's sick in March?") — decide whether to say anything (backup, response tiers).
