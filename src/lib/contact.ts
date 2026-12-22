@@ -155,16 +155,3 @@ export async function submitContact(args: {
   return { status: 'error', message: m.failed, resetForm: false };
 }
 
-/**
- * WhatsApp click-to-chat on the same number as Google and the site (one NAP).
- * wa.me wants digits only, country code included. The opener is pre-filled so
- * the first message is never blank — the visitor just finishes the sentence.
- */
-export function whatsappHref(locale: 'en' | 'es'): string {
-  const digits = COMPANY_PHONE.replace(/\D/g, '');
-  const text =
-    locale === 'es'
-      ? 'Hola, vi la página de Tech Build Dreams y necesito ayuda con: '
-      : 'Hi, I found Tech Build Dreams online and I need help with: ';
-  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-}

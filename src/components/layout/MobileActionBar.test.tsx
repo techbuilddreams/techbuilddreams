@@ -19,11 +19,3 @@ describe('MobileActionBar', () => {
   });
 });
 
-describe('MobileActionBar — WhatsApp', () => {
-  it('offers WhatsApp next to Call and Book (fastest channel for Spanish speakers)', async () => {
-    const { whatsappHref } = await import('../../lib/contact');
-    const html = renderToStaticMarkup(<MobileActionBar />);
-    expect(html).toContain(`href="${whatsappHref('en').replace(/&/g, '&amp;')}"`);
-    expect(html).toContain('WhatsApp');
-  });
-});

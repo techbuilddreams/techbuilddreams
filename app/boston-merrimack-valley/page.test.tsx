@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import BostonPage, { metadata } from './page';
 import { BOOKING_HREF } from '@/lib/booking';
-import { localizedBookingHref, whatsappHref } from '@/lib/contact';
+import { localizedBookingHref } from '@/lib/contact';
 import { COMPANY_PHONE, GOOGLE_BUSINESS_PROFILE } from '@/constants';
 import { regionCities } from '@/data/business';
 import sitemap from '../sitemap';
@@ -45,7 +45,6 @@ describe('/boston-merrimack-valley', () => {
   it('carries a real Spanish section, marked as Spanish, with Spanish contact routes', () => {
     const es = html.match(/<section[^>]*lang="es"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
     expect(es).toMatch(/crecí en Lawrence/);
-    expect(es).toContain(`href="${whatsappHref('es').replace(/&/g, '&amp;')}"`);
     expect(es).toContain(`href="${localizedBookingHref(BOOKING_HREF, 'es').replace(/&/g, '&amp;')}"`);
   });
 

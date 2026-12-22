@@ -5,8 +5,8 @@ export function localeFromPath(pathname: string | null | undefined): Locale {
   return pathname === '/es' || pathname?.startsWith('/es/') ? 'es' : 'en';
 }
 
-export function actionBarLabels(locale: Locale): { call: string; book: string; whatsapp: string } {
+export function actionBarLabels(locale: Locale): { call: string; book: string } {
   return locale === 'es'
-    ? { call: 'Llamar', book: 'Agendar llamada', whatsapp: 'WhatsApp' }
-    : { call: 'Call', book: 'Book a call', whatsapp: 'WhatsApp' };
+    ? { call: 'Llamar', book: 'Agendar llamada' }
+    : { call: 'Call', book: 'Book a call' };
 }

@@ -1,11 +1,10 @@
 import React from 'react';
-import { Mail, Phone, Calendar, MapPin, Languages, MessageCircle } from 'lucide-react';
+import { Mail, Phone, Calendar, MapPin, Languages } from 'lucide-react';
 import { Container } from '../layout/Container';
 import { BookCallLink } from '../ui/BookCallLink';
 import { SECTION_IDS, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from '../../constants';
 import { hoursLabel } from '../../data/business';
 import { ContactForm } from './ContactForm';
-import { whatsappHref } from '../../lib/contact';
 
 
 export const ContactSection: React.FC = () => {
@@ -39,12 +38,6 @@ export const ContactSection: React.FC = () => {
                     Shender answers · {hoursLabel()}
                   </span>
                 </span>
-              </p>
-              <p className="flex items-center">
-                <MessageCircle className="w-5 h-5 mr-3 text-blue-700" strokeWidth={1.5} aria-hidden="true" />
-                <a href={whatsappHref('en')} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-900 hover:text-blue-700">
-                  Message us on WhatsApp
-                </a>
               </p>
               <p className="flex items-center">
                 <Mail className="w-5 h-5 mr-3 text-blue-700" strokeWidth={1.5} aria-hidden="true" />

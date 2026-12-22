@@ -14,7 +14,7 @@ describe('localeFromPath', () => {
 
 describe('actionBarLabels', () => {
   it('speaks the page’s language', () => {
-    expect(actionBarLabels('en')).toEqual({ call: 'Call', book: 'Book a call', whatsapp: 'WhatsApp' });
-    expect(actionBarLabels('es')).toEqual({ call: 'Llamar', book: 'Agendar llamada', whatsapp: 'WhatsApp' });
+    expect(actionBarLabels('en')).toEqual({ call: 'Call', book: 'Book a call' });
+    expect(actionBarLabels('es')).toEqual({ call: 'Llamar', book: 'Agendar llamada' });
   });
 });

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Calendar, Phone, Star, MapPin, MessageCircle } from 'lucide-react';
+import { Calendar, Phone, Star, MapPin } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { BookCallLink } from '@/components/ui/BookCallLink';
 import { FounderCard } from '@/components/ui/FounderCard';
@@ -9,7 +9,7 @@ import { proof } from '@/data/proof';
 import { regionCities } from '@/data/business';
 import { pricing } from '@/data/pricing';
 import { BOOKING_HREF } from '@/lib/booking';
-import { localizedBookingHref, whatsappHref } from '@/lib/contact';
+import { localizedBookingHref } from '@/lib/contact';
 import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
@@ -94,8 +94,6 @@ const primaryBtn =
   'bg-blue-700 text-white px-7 py-4 rounded-full font-semibold hover:bg-blue-800 transition-colors flex items-center justify-center';
 const secondaryBtn =
   'border border-gray-300 text-gray-900 px-7 py-4 rounded-full font-semibold hover:border-blue-700 hover:text-blue-700 transition-colors flex items-center justify-center';
-const whatsappBtn =
-  'bg-[#1f7a4d] text-white px-7 py-4 rounded-full font-semibold hover:bg-[#17613d] transition-colors flex items-center justify-center';
 const h2 = 'text-3xl md:text-4xl font-bold text-gray-900 mb-6 tracking-tight';
 
 export default function BronxWestchesterPage() {
@@ -244,10 +242,6 @@ export default function BronxWestchesterPage() {
             <a href={`tel:${COMPANY_PHONE}`} className={secondaryBtn}>
               <Phone className="w-5 h-5 mr-2" aria-hidden="true" />
               Llama al {COMPANY_PHONE_DISPLAY}
-            </a>
-            <a href={whatsappHref('es')} target="_blank" rel="noopener noreferrer" className={whatsappBtn}>
-              <MessageCircle className="w-5 h-5 mr-2" aria-hidden="true" />
-              Escríbeme por WhatsApp
             </a>
           </div>
           <p className="mt-4 text-gray-600">Si tu caso no es para mí, te lo digo en la misma llamada.</p>
