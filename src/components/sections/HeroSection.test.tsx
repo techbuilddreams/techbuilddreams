@@ -56,8 +56,9 @@ describe('hero proof says the apps are ours', () => {
 describe('hero has one entry door', () => {
   const text = html.replace(/<[^>]+>/g, ' ').replace(/<!-- -->/g, '');
 
-  it('leads with the AI receptionist and links to its page', () => {
+  it('leads with the AI receptionist, open 24/7, and links to its page', () => {
     expect(text).toMatch(/AI receptionist/);
+    expect(text).toContain('24/7');
     expect(html).toContain('href="/services/ai-voice-agents"');
   });
 
@@ -66,16 +67,16 @@ describe('hero has one entry door', () => {
   });
 
   it('does not list the other services or AI app rescue', () => {
-    expect(text).not.toMatch(/AI-built|built with AI tools|rescue/i);
-    expect(text).not.toMatch(/automations|mobile app|fractional/i);
+    expect(text).not.toMatch(/AI-built|built with AI|made with AI|rescue|fix(es)? apps?/i);
+    expect(text).not.toMatch(/automation|mobile app|custom software|fractional/i);
   });
 
   it('shows no website price where the lead offer is the receptionist', () => {
-    expect(text).not.toMatch(/\$\s?\d/);
+    expect(text).not.toMatch(/(\$|USD)\s?\d/);
   });
 
   // Same absolute the Rompedor removed from /es: nobody has verified "every call".
   it('does not promise to answer every single call', () => {
-    expect(text).not.toMatch(/every (single )?call|never miss/i);
+    expect(text).not.toMatch(/every (single )?call|never miss|unanswered|100%/i);
   });
 });

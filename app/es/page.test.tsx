@@ -130,15 +130,26 @@ describe('/es — prueba en español y salida a la página regional', () => {
 
 // Backlog 5: same single door as the English hero.
 describe('/es hero has one entry door', () => {
-  const hero = html.match(/<section[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+  // The sales column only: the founder card beside it says "publicando aplicaciones" on purpose.
+  const hero = html.match(/<section[^>]*>(.*?)<aside/s)?.[1] ?? '';
   const text = hero.replace(/<[^>]+>/g, ' ');
 
-  it('leads with the receptionist, website second', () => {
+  it('leads with the receptionist, open 24/7, website second', () => {
     expect(text).toMatch(/recepcionista con IA/);
+    expect(text).toContain('24/7');
     expect(text.indexOf('recepcionista')).toBeLessThan(text.search(/sitio web/i));
   });
 
   it('does not list app rescue, apps or automations in the hero', () => {
-    expect(text).not.toMatch(/hecha con IA|rescate|automatizaciones|\bapps?\b/i);
+    expect(text).not.toMatch(/hecha con (IA|inteligencia)|rescat|arregl|automatizaci|\bapps?\b|aplicaci/i);
+  });
+
+  it('shows no price and no unverified absolute in the hero', () => {
+    expect(text).not.toMatch(/(\$|USD)\s?\d/);
+    expect(text).not.toMatch(/nunca (pierdas|se pierde)|todas las llamadas|cada llamada|100%/i);
+  });
+
+  it('uses natural Spanish for the text-back', () => {
+    expect(text).toContain('le manda un texto a quien colgó');
   });
 });

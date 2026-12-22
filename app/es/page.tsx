@@ -24,7 +24,7 @@ import { FounderPhoto } from '@/components/ui/FounderPhoto';
 
 const TITLE = 'Sitios web y recepcionista con IA';
 const DESCRIPTION =
-  'Sitios web desde USD 500, recepcionista con IA y automatizaciones para negocios pequeños en EE. UU. Te atendemos en español. Llamada gratis de 15 minutos.';
+  'Recepcionista con IA que contesta 24/7 y sitios web desde USD 500 para negocios pequeños en EE. UU. Te atendemos en español. Llamada gratis de 15 minutos.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -133,11 +133,13 @@ export default function SpanishPage() {
               <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-[1.05] tracking-tight">
                 Deja de perder clientes por llamadas que nadie contesta.
               </h1>
-              <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-lg md:text-xl text-gray-600 mb-4 leading-relaxed">
                 Una recepcionista con IA contesta el teléfono de tu negocio 24/7, en español o en
-                inglés: toma los datos de quien llama, agenda la cita y le escribe por texto a quien
-                colgó. ¿Quieres que también te encuentren en Google? Te hacemos el sitio web. Te
-                atendemos en español: la llamada, la cotización y el trabajo terminado.
+                inglés: toma los datos de quien llama, agenda la cita y le manda un texto a quien colgó.
+              </p>
+              <p className="text-base text-gray-600 mb-8">
+                ¿Quieres que también te encuentren en Google? Te hacemos el sitio web. Y te atendemos
+                en español: la llamada, la cotización y el trabajo terminado.
               </p>
               <Ctas />
               <p className="text-sm text-gray-500 mt-4">

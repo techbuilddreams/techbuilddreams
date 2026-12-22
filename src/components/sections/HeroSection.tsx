@@ -13,7 +13,7 @@ export const HeroSection: React.FC = () => (
       <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center">
         <div>
           <p className="text-base md:text-lg text-gray-600 font-medium mb-4">
-            Missing calls while you&rsquo;re on a job or with a customer?
+            On a job, with a customer, or closed for the night?
           </p>
 
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-[1.05] tracking-tight">

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | Tech Build Dreams',
   },
   description:
-    'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Remote across the US. English or Spanish.',
+    'An AI receptionist that picks up 24/7 for your small business, plus a website that gets you found on Google. Remote across the US. English or Spanish.',
   keywords: [
     'AI receptionist for small business',
     'never miss a call small business',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: 'Small Business Websites & AI | Tech Build Dreams',
     description:
-      'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Remote across the US. English or Spanish.',
+      'An AI receptionist that picks up 24/7 for your small business, plus a website that gets you found on Google. Remote across the US. English or Spanish.',
     locale: 'en_US',
     images: [DEFAULT_OG_IMAGE],
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Small Business Websites & AI | Tech Build Dreams',
     description:
-      'Missing calls? Website stuck in 2015? App built with AI that broke? We build and fix it for small businesses. Remote across the US. English or Spanish.',
+      'An AI receptionist that picks up 24/7 for your small business, plus a website that gets you found on Google. Remote across the US. English or Spanish.',
     images: ['/og-image.png'],
   },
   manifest: '/manifest.json',

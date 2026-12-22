@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   ...shareMetadata({
     title: 'AI Receptionist for Small Business | Tech Build Dreams',
     description:
-      'Never miss a call. An AI receptionist answers 24/7, captures leads, and books appointments for small businesses.',
+      'Stop losing customers to missed calls. An AI receptionist answers 24/7, captures leads, and books appointments for small businesses.',
     url: '/services/ai-voice-agents',
   }, { ownImage: true }),
 };
@@ -20,7 +20,7 @@ export default function AiVoiceAgentsPage() {
     <ServicePage
       slug="ai-voice-agents"
       title="AI Receptionist & Automation"
-      h1="An AI Receptionist That Answers Every Call — So You Stop Losing Customers"
+      h1="An AI Receptionist That Picks Up 24/7 — So You Stop Losing Customers"
       tagline="AI Receptionist · 24/7 Coverage"
       intro="Most service businesses lose more revenue to missed calls than to bad marketing. We build AI voice agents that pick up your phone 24/7, ask the right qualifying questions, capture lead details into your CRM, and book appointments on your calendar — in English or Spanish, in your business&rsquo;s voice."
       audience="Service businesses (roadside, HVAC, plumbing, legal intake, medical, real estate, home services) and small teams who are losing leads after-hours, on weekends, or while they are on a job. Anyone whose phone rings more often than someone can pick it up."
@@ -46,7 +46,7 @@ export default function AiVoiceAgentsPage() {
         name: 'AI Receptionist & Automation',
         url: '/services/ai-voice-agents',
         description:
-          '24/7 AI receptionists that answer calls, capture leads, schedule appointments, and qualify customers — so your business never misses a call. Includes website chat assistants, missed-call text-back, and automated booking and follow-ups.',
+          '24/7 AI receptionists that answer calls, capture leads, schedule appointments, and qualify customers — so callers reach your business even when you can’t pick up. Includes website chat assistants, missed-call text-back, and automated booking and follow-ups.',
         serviceType: 'Artificial Intelligence Integration',
         category: 'AI Receptionist, AI Voice Agents, Automation, Chatbots',
         audience:
