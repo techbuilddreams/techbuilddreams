@@ -42,6 +42,10 @@ export const aiRescue = {
       label: 'It seems like people can pay you and not get what they paid for.',
     },
     {
+      quote: '“People subscribe in the app, and it still shows them the paywall.”',
+      label: 'It sounds like Apple or Google took the money and your app never found out.',
+    },
+    {
       quote: '“Login works for me. My users get sent back to the sign-in screen.”',
       label: 'It sounds like you can’t tell who is locked out, or how many.',
     },
@@ -81,7 +85,7 @@ export const aiRescue = {
     },
     {
       title: 'Fix & launch',
-      body: 'We fix what’s stopping you, at a scope and price you agreed to in writing. Then we prove it. For a payment bug, that means one charge, the right plan turned on, and access that’s still there after the user signs out and back in.',
+      body: 'We fix what’s stopping you, at a scope and price you agreed to in writing. Then we prove it. For a payment bug, that means one charge, the right plan turned on, and access that’s still there after the user signs out and back in, on the web or inside an iPhone or Android app.',
     },
     {
       title: 'Keep it running',
@@ -120,7 +124,7 @@ export const aiRescue = {
       },
       {
         title: 'Test mode for payments.',
-        body: 'We test charges with test accounts and test cards, not your real customers’ money.',
+        body: 'We test charges with test accounts and test cards, and in-app purchases with App Store and Google Play sandbox accounts. Never your real customers’ money.',
       },
       {
         title: 'You stay the owner.',
@@ -139,6 +143,11 @@ export const aiRescue = {
       question: 'Will you tell me to rebuild from scratch?',
       answer:
         'Rarely, and never as the opening move. Most stuck apps have a few specific problems, not a hopeless foundation. If a rebuild really is the cheaper path, you hear it with the reasons before you pay for anything.',
+    },
+    {
+      question: 'Can you fix in-app subscriptions on iPhone and Android?',
+      answer:
+        'Yes. We run two apps of our own with in-app subscriptions on the App Store and Google Play, FlexDash and Tabla Jaladora, so we know where AI-built ones usually break: the products set up in App Store Connect and Play Console, the purchase actually unlocking the app, “Restore purchases” on a new phone, the plan staying right after a renewal or a cancellation, and getting through App Review. We test with sandbox accounts, never your customers’ money.',
     },
     {
       question: 'How much does it cost?',

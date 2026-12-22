@@ -58,3 +58,32 @@ describe('/ai-app-rescue page', () => {
     expect(html).not.toMatch(/\$149|RuntimeClear|fixed price|apps rescued/i);
   });
 });
+
+// Owner 2026-12-21: name in-app subscriptions. We run two apps with them (FlexDash and
+// Tabla Jaladora, RevenueCat on both), so this is experience, not a promise.
+describe('/ai-app-rescue — in-app subscriptions', () => {
+  const page = renderToStaticMarkup(<AiAppRescuePage />);
+
+  it('names the store-subscription pain in the buyer’s words', () => {
+    expect(aiRescue.pains.some((p) => /subscribe in the app/i.test(p.quote))).toBe(true);
+  });
+
+  it('answers "can you fix in-app subscriptions" with our own apps as the proof', () => {
+    const faq = aiRescue.faqs.find((f) => /in-app subscriptions/i.test(f.question));
+    expect(faq).toBeDefined();
+    expect(faq!.answer).toMatch(/FlexDash/);
+    expect(faq!.answer).toMatch(/Tabla Jaladora/);
+    expect(faq!.answer).toMatch(/Restore purchases/);
+    expect(faq!.answer).toMatch(/sandbox/i);
+  });
+
+  it('tests store purchases in sandbox, never with real money', () => {
+    const item = aiRescue.access.items.find((i) => /payments/i.test(i.title));
+    expect(item?.body).toMatch(/App Store and Google Play sandbox/);
+  });
+
+  it('shows it on the page and in the FAQ schema', () => {
+    expect(page).toMatch(/in-app subscriptions/i);
+    expect(page).toMatch(/"name":"Can you fix in-app subscriptions/);
+  });
+});
