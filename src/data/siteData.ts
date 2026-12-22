@@ -171,9 +171,9 @@ export const customers: Customer[] = [
       'Our own app for lottery players in the Dominican Republic, Nicaragua, and Costa Rica — live on Google Play and the App Store, with its own landing page',
     category: 'Mobile App',
     challenge:
-      'We wanted to know what it really takes to build, publish, and grow a consumer app on our own: store review, ratings, ads, updates, and support — for an audience we know, lottery players in the Dominican Republic, Nicaragua, and Costa Rica.',
+      'We wanted to know what it really takes to build, publish, and grow a consumer app on our own: store review, ratings, ads, in-app subscriptions, updates, and support — for an audience we know, lottery players in the Dominican Republic, Nicaragua, and Costa Rica.',
     solution:
-      'Built Tabla Jaladora as our own iOS and Android app, plus its landing page at tablajaladora.com with direct App Store and Google Play links. We write the store listings, ship the updates, and answer the reviews ourselves.',
+      'Built Tabla Jaladora as our own iOS and Android app, plus its landing page at tablajaladora.com with direct App Store and Google Play links. We write the store listings and ship the updates ourselves.',
     stack: ['iOS', 'Android', 'Next.js', 'App Store Connect', 'Play Console'],
     outcome: `Live on Google Play and the App Store. On its public Google Play listing: ${playStoreSummary(proof.tablaJaladora, 'en').replace(' on Google Play', '')}.`,
     relationship: 'own',
