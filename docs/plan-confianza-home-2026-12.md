@@ -55,7 +55,7 @@ own: "code, domain and accounts in your name", "a written quote before any work"
 billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitation, not a password".
 
 ### Backlog, by damage (each its own release, TDD)
-1. ~~**Portfolio honesty**~~ DONE on branch `feat/portfolio-honesty` (not released yet, target v2.13.0):
+1. ~~**Portfolio honesty**~~ SHIPPED v2.13.0 2026-12-21 (tag v2.13.0, prod smoke OK):
    `relationship: client|own` on every entry; /portfolio + home split; case-study badge; llms/ai.txt tags;
    hero + /es say "our app"; personal blog out of the portfolio. Home shows 3 clients + 3 own apps.
    Same branch: /ai-app-rescue names in-app subscriptions (owner ask), proof = FlexDash + Tabla Jaladora
