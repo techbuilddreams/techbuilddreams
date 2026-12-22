@@ -55,7 +55,13 @@ own: "code, domain and accounts in your name", "a written quote before any work"
 billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitation, not a password".
 
 ### Backlog, by damage (each its own release, TDD)
-1. **Portfolio honesty** — /portfolio says "shipped for clients across the US" but FlexDash, Tabla Jaladora,
+1. ~~**Portfolio honesty**~~ DONE on branch `feat/portfolio-honesty` (not released yet, target v2.13.0):
+   `relationship: client|own` on every entry; /portfolio + home split; case-study badge; llms/ai.txt tags;
+   hero + /es say "our app"; personal blog out of the portfolio. Home shows 3 clients + 3 own apps.
+   Same branch: /ai-app-rescue names in-app subscriptions (owner ask), proof = FlexDash + Tabla Jaladora
+   (both RevenueCat + restore purchases; NO server webhook found, so the page does not claim one).
+   Open: Nurivion outcome says "serving real small-business customers" — owner to confirm or soften.
+   Original note — /portfolio says "shipped for clients across the US" but FlexDash, Tabla Jaladora,
    TiendaCloud are OUR products. Split "Built for clients" / "Apps we built and run". (Denise; = plan section 3)
 2. **"If we disappear" box** (Denise #1, Mike #1): say what is already true — the client owns every account
    (domain registrar, GitHub, hosting); we join as collaborator; keys live in env vars, never in the repo;
