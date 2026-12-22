@@ -95,8 +95,8 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    dashboard invites, which the checklist's tests imply.
    Original note — (Priya): 0× Supabase, Stripe, webhook, RLS, key rotation; no price range,
    no worked example. Add a named checklist and one worked example; price range = owner call.
-5. **One entry door** — BUILT, v2.17.0 committed on develop (84562a69), NOT yet on main/tagged/deployed
-   (awaiting owner release OK). Hero / and /es: H1 "Stop losing customers to missed calls." / "Deja de perder
+5. ~~**One entry door**~~ SHIPPED v2.17.0 2026-12-21 (tag v2.17.0, main=d1602dfe, prod smoke OK: /, /es,
+   receptionist page, rescue, services 200; footer v2.17.0). Hero / and /es: H1 "Stop losing customers to missed calls." / "Deja de perder
    clientes por llamadas que nadie contesta."; receptionist first, website second, link to the receptionist page
    (EN only: /es links stay on /es); no price line in the hero; rescue only in nav + teaser + own page.
    Root meta/OG/Twitter and /es description lead with the receptionist (/es title kept: it ranks).
