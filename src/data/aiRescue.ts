@@ -113,44 +113,44 @@ export const aiRescue = {
   checklist: {
     heading: 'What we check first',
     intro:
-      'These are the places apps built with AI tools break most often. We check the ones your app actually uses. Not every app has all six.',
+      'These are the places we see apps built with AI tools break. We check the ones your app actually uses. Not every app uses all of them.',
     items: [
       {
-        title: 'Who can read your database.',
-        body: 'On Supabase, every table needs Row Level Security turned on, with rules that let a signed-in user see only their own rows. AI tools often leave a table open to anyone who has the app’s public key.',
-        test: 'We sign in as one test user and try to read another test user’s rows. Then we try again signed out.',
+        title: 'Who can read and change your data.',
+        body: 'On Supabase, every table needs Row Level Security turned on, with policies that let a signed-in user see and change only their own rows. AI tools often leave a table open to anyone who has the app’s public key, or let a user edit their own plan.',
+        test: 'We sign in as one test user and try to read and change another test user’s rows, and try to upgrade our own plan from the browser. Then we try again signed out.',
       },
       {
         title: 'Secret keys in the wrong place.',
         body: 'The Supabase service_role key, the Stripe secret key, or an OpenAI key must never ship in the code that runs in the browser, or sit in your repository’s history.',
-        test: 'We search the live site’s code and the repository history. If a key leaked, we rotate it: a new key goes into environment variables and the old one is revoked.',
+        test: 'We search the live site’s code, and the repository history if you’ve shared it. If a key leaked, we walk you through rotating it in your own dashboard: the new key goes into environment variables, the old one is revoked, and we check nothing that used it broke, including a phone app already in the stores.',
       },
       {
         title: 'Payments that unlock the plan.',
         body: 'Stripe tells your app about a payment through a webhook. It has to be set up for live mode, check Stripe’s signature, and find the user by their Stripe customer, not by an email that can change.',
-        test: 'We pay with a test card, then have Stripe send the same event again. The plan turns on once. The event arriving twice changes nothing.',
+        test: 'We pay with a test card and have Stripe send the same event again: the event arriving twice changes nothing. The example below walks through it.',
       },
       {
         title: 'Sign-in on your real domain.',
-        body: 'Supabase Auth and Google sign-in only send people back to redirect URLs you have allowed. If only the preview address is on that list, sign-in works in preview and fails when it’s live.',
-        test: 'We sign up, confirm the email, sign out, reset the password and sign in again, on the live domain, in a fresh browser.',
+        body: 'Supabase Auth only sends people back to the redirect URLs you have allowed. Anything else falls back to the Site URL, which AI tools often leave as localhost or the preview address. Google sign-in has its own settings in Google Cloud, and a consent screen left in “Testing” only lets in the people you listed.',
+        test: 'We sign up, confirm the email, sign out, reset the password, sign in again, and sign in with Google, on the live domain, in a fresh browser.',
       },
       {
         title: 'Preview and live set up the same way.',
         body: 'Many “works in preview, breaks when it’s live” bugs are environment variables set in one place and missing in the other, or test keys left in production.',
-        test: 'We compare each environment’s settings name by name, without copying the secret values themselves.',
+        test: 'We compare each environment’s settings by name and by the visible prefix (sk_test_ or sk_live_), without copying the secret values themselves.',
       },
       {
         title: 'Subscriptions inside the iPhone or Android app.',
-        body: 'The products in App Store Connect and Play Console, the purchase actually unlocking the app, and “Restore purchases” on a new phone.',
-        test: 'We buy, cancel and restore with App Store and Google Play sandbox accounts, never real money.',
+        body: 'The products in App Store Connect and Play Console have to match the app, the purchase has to actually unlock it, and “Restore purchases” has to work on a new phone.',
+        test: 'We buy, cancel and restore with Apple sandbox accounts and Google Play license testers.',
       },
     ] as CheckItem[],
   },
 
   example: {
     heading: 'One example, start to finish',
-    note: 'A composite of a failure we see often, not a client story. Your app’s problem will have its own details.',
+    note: 'A composite of a common failure, not a client story. Your app’s problem will have its own details.',
     title: '“The payment goes through, but my customer is still on the free plan.”',
     stages: [
       {
@@ -167,7 +167,7 @@ export const aiRescue = {
       },
       {
         label: 'How we proved it',
-        body: 'In test mode, with a test card: one charge, the plan turned on once, the same event sent again with nothing changing, and the plan still there after the customer signed out and back in. You watch it happen on the walkthrough.',
+        body: 'In test mode, with a test card: one charge, the plan turned on once, the same event sent again with nothing changing, and the plan still there after the customer signed out and back in. Then we confirm the live-mode endpoint listens for the same events with its own signing secret, and you watch your next real payment arrive in its delivery log.',
       },
     ] as ExampleStage[],
   },
@@ -201,7 +201,7 @@ export const aiRescue = {
       },
       {
         title: 'Test mode for payments.',
-        body: 'We test charges with test accounts and test cards, and in-app purchases with App Store and Google Play sandbox accounts. Never your real customers’ money.',
+        body: 'We test charges with test accounts and test cards, and in-app purchases with Apple sandbox accounts and Google Play license testers. Never your real customers’ money.',
       },
       {
         title: 'You stay the owner.',
@@ -224,7 +224,7 @@ export const aiRescue = {
     {
       question: 'Can you fix in-app subscriptions on iPhone and Android?',
       answer:
-        'Yes. We run two apps of our own with in-app subscriptions on the App Store and Google Play, FlexDash and Tabla Jaladora, built on the RevenueCat SDK with its webhooks keeping our server in sync, so we know where AI-built ones usually break: the products set up in App Store Connect and Play Console, the purchase actually unlocking the app, “Restore purchases” on a new phone, the plan staying right on your server after a renewal, a refund, or a cancellation, and getting through App Review. We test with sandbox accounts, never your customers’ money.',
+        'Yes. We run two apps of our own with in-app subscriptions on the App Store and Google Play, FlexDash and Tabla Jaladora, built on the RevenueCat SDK with its webhooks keeping our server in sync, so we know where AI-built ones usually break: the products set up in App Store Connect and Play Console, the purchase actually unlocking the app, “Restore purchases” on a new phone, the plan staying right on your server after a renewal, a refund, or a cancellation, and getting through App Review. We test with Apple sandbox accounts and Google Play license testers, never your customers’ money.',
     },
     {
       question: 'How much does it cost?',

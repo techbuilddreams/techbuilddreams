@@ -75,6 +75,8 @@ describe('/ai-app-rescue — in-app subscriptions', () => {
     expect(faq!.answer).toMatch(/Tabla Jaladora/);
     expect(faq!.answer).toMatch(/Restore purchases/);
     expect(faq!.answer).toMatch(/sandbox/i);
+    // Google Play has license testers, not sandbox accounts (breaker 2026-12-21).
+    expect(faq!.answer).not.toMatch(/Google Play sandbox/);
   });
 
   // Owner 2026-12-21; FlexDash has RevenueCat webhook handlers with tests (firebase/functions).
@@ -86,7 +88,7 @@ describe('/ai-app-rescue — in-app subscriptions', () => {
 
   it('tests store purchases in sandbox, never with real money', () => {
     const item = aiRescue.access.items.find((i) => /payments/i.test(i.title));
-    expect(item?.body).toMatch(/App Store and Google Play sandbox/);
+    expect(item?.body).toMatch(/Apple sandbox accounts and Google Play license testers/);
   });
 
   it('shows it on the page and in the FAQ schema', () => {
@@ -121,6 +123,32 @@ describe('/ai-app-rescue — named checklist', () => {
     expect(section).toMatch(re);
   });
 
+  // Breaker 2026-12-21 (mutant M3): keywords passed whatever the sentence meant.
+  it('pins the meaning, not just the keyword', () => {
+    expect(section).toMatch(/check Stripe’s signature/);
+    expect(section).toMatch(/twice changes nothing/);
+    expect(section).toMatch(/read and change another/);
+    expect(section).toMatch(/upgrade our own plan/);
+    expect(section).toMatch(/Site URL/);
+    expect(section).toMatch(/sign in with Google/);
+    expect(section).toMatch(/sk_test_/);
+  });
+
+  // Rotating needs admin on the client's dashboards; the page promises least access.
+  it('has the owner rotate keys in their own dashboard, with us guiding', () => {
+    expect(section).toMatch(/walk you through rotating it in your own dashboard/);
+    expect(section).not.toMatch(/we rotate it/i);
+  });
+
+  // M4: removing an item left "all six" on the page.
+  it('hard-codes no item count', () => {
+    expect(aiRescue.checklist.intro).not.toMatch(/\b(five|six|seven|eight)\b/i);
+  });
+
+  it('makes no frequency claim we cannot back up', () => {
+    expect(section).not.toMatch(/most often/i);
+  });
+
   it('says how each item is tested, not only what it is called', () => {
     for (const item of aiRescue.checklist.items) {
       expect(item.test.length, item.title).toBeGreaterThan(40);
@@ -135,30 +163,47 @@ describe('/ai-app-rescue — worked example', () => {
   const page = renderToStaticMarkup(<AiAppRescuePage />);
   const section = page.match(/<section[^>]*aria-labelledby="example"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
 
-  it('walks one bug from symptom to proof', () => {
+  it('walks one bug from symptom to proof, rendered', () => {
     expect(section).toMatch(/<h2 id="example"/);
     const labels = aiRescue.example.stages.map((s) => s.label);
     expect(labels).toEqual(['What you see', 'What we found', 'What we changed', 'How we proved it']);
-    for (const s of aiRescue.example.stages) expect(section).toContain(s.label);
+    // M1: assert the RENDERED section, not the data file.
+    expect(section).toContain(aiRescue.example.title);
+    for (const s of aiRescue.example.stages) {
+      expect(section).toContain(s.label);
+      expect(section).toContain(s.body);
+    }
   });
 
   it('proves the payment fix the way the Fix & launch card promises', () => {
     const proof = aiRescue.example.stages.at(-1)!.body;
     expect(proof).toMatch(/one charge/i);
     expect(proof).toMatch(/sign(s|ed)? out/i);
-    expect(proof).toMatch(/test (card|mode)/i);
+    expect(proof).toMatch(/with a test card/i);
+    // M5: never test with a card on the live account.
+    expect(proof).not.toMatch(/test card on (your|the) live/i);
+  });
+
+  // Breaker finding 1: the bug was live-only, so a test-mode run alone proves nothing about it.
+  it('checks the live endpoint too, since the bug was live-only', () => {
+    const proof = aiRescue.example.stages.at(-1)!.body;
+    expect(proof).toMatch(/live-mode endpoint/);
+    expect(proof).toMatch(/its own signing secret/);
+    expect(proof).toMatch(/delivery log/);
   });
 
   // It is a composite of a common failure, not a client story: no names, no "a client".
   it('is labelled as an illustration, never presented as a client case', () => {
     expect(section).toMatch(/not a client story/i);
     expect(section).not.toMatch(/our client|a client of ours|customer of ours/i);
+    // M2: no invented specifics (who, where, when).
+    expect(section).not.toMatch(/hired us|last (spring|summer|fall|winter|year|month)|a founder in/i);
   });
 });
 
 describe('/ai-app-rescue — still no price', () => {
   it('publishes no dollar figure (owner call, backlog 4)', () => {
     const page = renderToStaticMarkup(<AiAppRescuePage />);
-    expect(page).not.toMatch(/\$\s?\d/);
+    expect(page).not.toMatch(/\$\s?\d|\d+\s?(USD|dollars)/i);
   });
 });
