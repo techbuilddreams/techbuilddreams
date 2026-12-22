@@ -63,7 +63,7 @@ billing", the /es FAQ "¿Hablan español de verdad?", rescue page's "an invitati
    Open: Nurivion outcome says "serving real small-business customers" — owner to confirm or soften.
    Original note — /portfolio says "shipped for clients across the US" but FlexDash, Tabla Jaladora,
    TiendaCloud are OUR products. Split "Built for clients" / "Apps we built and run". (Denise; = plan section 3)
-2. ~~**"If we disappear" box**~~ ON DEVELOP 2026-12-21 (00619440, not yet released): box inside
+2. ~~**"If we disappear" box**~~ SHIPPED v2.14.0 2026-12-21 (tag v2.14.0, prod smoke OK): box inside
    "How We Work Together" (ProcessSection), data `continuity` in siteData. Says: accounts in client's name
    ("On custom builds"), we join as collaborator, keys in env vars, never ask for passwords, response tiers
    (4 business h / 1 / 2–3 days) "on a care plan". Test forbids deposit/refund/%/cancel until owner gives them.
