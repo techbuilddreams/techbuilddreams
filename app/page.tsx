@@ -10,7 +10,7 @@ import { ProcessSection } from '@/components/sections/ProcessSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { faqs, customers } from '@/data/siteData';
+import { faqs, homePortfolio } from '@/data/siteData';
 import { faqPageSchema, breadcrumbSchema, portfolioItemListSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -21,8 +21,10 @@ const homeFaqSchema = faqPageSchema(faqs);
 const homeBreadcrumb = breadcrumbSchema([
   { name: 'Home', url: '/' },
 ]);
+// Must list exactly what the home section shows (plan-confianza-home §agree).
+const { clients: homeClients, own: homeOwn } = homePortfolio();
 const homePortfolioList = portfolioItemListSchema(
-  customers.map((c) => ({
+  [...homeClients, ...homeOwn].map((c) => ({
     name: c.name,
     url: c.url,
     description: c.description,

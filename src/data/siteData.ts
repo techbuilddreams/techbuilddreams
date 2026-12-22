@@ -1,5 +1,6 @@
 import { Service, Value, Customer, ProcessStep, FAQ } from '../types';
 import { WEBSITE_FROM, CARE_PLAN } from './pricing';
+import { proof, playStoreSummary } from './proof';
 
 export const services: Service[] = [
   {
@@ -104,10 +105,11 @@ export const customers: Customer[] = [
     challenge:
       'Gig drivers stitching together income from Uber, Lyft, DoorDash, Instacart, and Amazon Flex had no single place to see real earnings vs. mileage vs. bank deposits — and Amazon Flex’s 40-hour rolling cap was costing drivers blocks they did not know they were close to losing.',
     solution:
-      'Built a cross-platform mobile app with automatic mileage tracking, OCR/AI-driven earnings scanning from screenshots, bank deposit reconciliation, and a rolling 40-hour cap monitor for Amazon Flex drivers. Designed for daily use in the car.',
+      'Built FlexDash as our own cross-platform mobile app, with automatic mileage tracking, OCR/AI-driven earnings scanning from screenshots, bank deposit reconciliation, and a rolling 40-hour cap monitor for Amazon Flex drivers. Designed for daily use in the car.',
     stack: ['Flutter', 'Firebase', 'AI/OCR APIs', 'iOS & Android'],
     outcome:
       'Live on both App Store and Play Store. Used daily by gig drivers to maximize earnings and stay compliant with platform rules.',
+    relationship: 'own',
     hasDetailPage: true,
   },
   {
@@ -120,10 +122,11 @@ export const customers: Customer[] = [
     challenge:
       'Dominican retailers — tiendas, boutiques, cell phone shops, restaurants, colmados, pharmacies — were stuck between manual record-keeping and POS software built for other markets. None of it issued NCF tax receipts, filed DGII’s Formato 607, or handled the cash-and-fiado (store credit) sales culture common to Dominican small business.',
     solution:
-      'Built TiendaCloud as a mobile-first, offline-capable PWA: point-of-sale, multi-branch inventory with audited transfers, WhatsApp-delivered invoices and quotes, IMEI tracking for phone retailers, a restaurant mode with table and tip management, per-customer credit limits, and automatic NCF receipts with monthly Formato 607 filings for the DGII.',
+      'Built TiendaCloud as our own mobile-first, offline-capable PWA: point-of-sale, multi-branch inventory with audited transfers, WhatsApp-delivered invoices and quotes, IMEI tracking for phone retailers, a restaurant mode with table and tip management, per-customer credit limits, and automatic NCF receipts with monthly Formato 607 filings for the DGII.',
     stack: ['Next.js', 'Supabase', 'PostgreSQL', 'PWA'],
     outcome:
       'Live SaaS product serving Dominican retailers across 14+ business types, with a free trial and monthly subscription plans.',
+    relationship: 'own',
     hasDetailPage: true,
   },
   {
@@ -140,6 +143,7 @@ export const customers: Customer[] = [
     stack: ['React', 'Vite', 'PWA'],
     outcome:
       'Live marketing site for a Santo Domingo retailer, giving walk-in and phone customers a mobile-friendly way to browse products and repair services before visiting the store.',
+    relationship: 'client',
     hasDetailPage: true,
   },
   {
@@ -156,6 +160,7 @@ export const customers: Customer[] = [
     stack: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS'],
     outcome:
       'Live platform that turns international private-label inquiries into structured, ready-to-quote requests, presenting the factory’s craftsmanship to brands and distributors across three languages.',
+    relationship: 'client',
     hasDetailPage: true,
   },
   {
@@ -163,15 +168,15 @@ export const customers: Customer[] = [
     name: 'Tabla Jaladora',
     url: 'https://tablajaladora.com',
     description:
-      'Mobile app landing page for a dynamic iOS/Android application featured in the App Store',
+      'Our own app for lottery players in the Dominican Republic, Nicaragua, and Costa Rica — live on Google Play and the App Store, with its own landing page',
     category: 'Mobile App',
     challenge:
-      'A bilingual consumer app needed a marketing presence that converted Spanish-speaking and English-speaking visitors into installs from a single landing page.',
+      'We wanted to know what it really takes to build, publish, and grow a consumer app on our own: store review, ratings, ads, updates, and support — for an audience we know, lottery players in the Dominican Republic, Nicaragua, and Costa Rica.',
     solution:
-      'Designed and built a bilingual mobile-app landing page with App Store / Play Store deep-links and conversion-focused above-the-fold copy.',
-    stack: ['React', 'iOS', 'Android', 'Bilingual UX'],
-    outcome:
-      'Live on both stores with a landing page tailored to a bilingual audience.',
+      'Built Tabla Jaladora as our own iOS and Android app, plus its landing page at tablajaladora.com with direct App Store and Google Play links. We write the store listings, ship the updates, and answer the reviews ourselves.',
+    stack: ['iOS', 'Android', 'Next.js', 'App Store Connect', 'Play Console'],
+    outcome: `Live on Google Play and the App Store. On its public Google Play listing: ${playStoreSummary(proof.tablaJaladora, 'en').replace(' on Google Play', '')}.`,
+    relationship: 'own',
     hasDetailPage: true,
   },
   {
@@ -184,10 +189,11 @@ export const customers: Customer[] = [
     challenge:
       'Small businesses were losing inbound conversations after hours and on weekends. Existing chat tools required hand-built flows and could not handle natural conversation, so they ended up as expensive contact forms.',
     solution:
-      'Designed and built Nurivion as a multi-tenant SaaS platform: a customer-facing chat widget powered by OpenAI, a configurable agent backend, and a business-owner dashboard for transcripts, leads, and bookings. Deployed on AWS with PostgreSQL.',
+      'Designed and built Nurivion as our own multi-tenant SaaS platform: a customer-facing chat widget powered by OpenAI, a configurable agent backend, and a business-owner dashboard for transcripts, leads, and bookings. Deployed on AWS with PostgreSQL.',
     stack: ['React', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'AWS', 'OpenAI APIs'],
     outcome:
       'Live SaaS product serving real small-business customers.',
+    relationship: 'own',
     hasDetailPage: true,
   },
   {
@@ -200,10 +206,11 @@ export const customers: Customer[] = [
     challenge:
       'Organizations facing an Oracle Java license review had no fast way to inventory every Java install, container image, and CI pipeline across their infrastructure — and Oracle’s per-employee subscription pricing makes an incomplete inventory expensive to get wrong, especially ahead of Oracle’s 2026 licensing changes.',
     solution:
-      'Built RuntimeClear as an open-source, read-only scanner for Linux, macOS, and Windows, paired with an in-browser report that classifies every Java install against Oracle’s published license terms and hands back a migration runbook to free OpenJDK builds.',
+      'Built RuntimeClear as our own open-source, read-only scanner for Linux, macOS, and Windows, paired with an in-browser report that classifies every Java install against Oracle’s published license terms and hands back a migration runbook to free OpenJDK builds.',
     stack: ['Open-source scanner', 'Static site', 'OpenJDK migration tooling'],
     outcome:
       'Free scanner and summary available to any organization, plus paid full reports and an MSP tier for teams that need a documented compliance artifact, backed by a refund guarantee.',
+    relationship: 'own',
     hasDetailPage: true,
   },
   {
@@ -220,6 +227,7 @@ export const customers: Customer[] = [
     stack: ['React', 'Static site generation', 'Vercel', 'SEO schema'],
     outcome:
       'Launched to production with structured-data-rich pages targeting local roadside-assistance queries, mobile-optimized for stranded-driver intent. The client later took the site over and now runs it on their own platform.',
+    relationship: 'client',
     hasDetailPage: true,
     handedOff: true,
   },
@@ -228,28 +236,16 @@ export const customers: Customer[] = [
     name: 'Elysi',
     url: 'https://elysi.app',
     description:
-      'Mobile app landing page showcasing an innovative iOS/Android application available in the App Store',
+      'Our own mental-wellness app for iPhone and Android, with its landing page and store listings',
     category: 'Mobile App',
     challenge:
-      'A consumer mobile product needed a polished landing page and App Store presence to convert paid traffic and press mentions into installs.',
+      'Elysi is our own consumer app. The point was to run the whole cycle ourselves, end to end: the app, the website that sends people to it, and both store listings.',
     solution:
-      'Designed the landing page, built the marketing site, and supported the App Store and Play Store listings for both iOS and Android.',
-    stack: ['React', 'iOS', 'Android', 'App Store Connect', 'Play Console'],
-    outcome:
-      'Live on both stores with a landing page geared for install-conversion.',
+      'Designed and built the landing page and legal pages, and set up and maintain the App Store and Google Play listings for iOS and Android.',
+    stack: ['iOS', 'Android', 'Static site', 'App Store Connect', 'Play Console'],
+    outcome: 'Live on the App Store and Google Play.',
+    relationship: 'own',
     hasDetailPage: true,
-  },
-  {
-    slug: 'shenderramos',
-    name: 'Shender Ramos',
-    url: 'https://shenderramos.com',
-    description: 'Personal blog featuring insights, thoughts, and creative content',
-    category: 'Personal Blog',
-    challenge: '',
-    solution: '',
-    stack: [],
-    outcome: '',
-    hasDetailPage: false,
   },
 ];
 
@@ -327,6 +323,32 @@ export const processSteps: ProcessStep[] = [
       'On custom builds, the code, the domain, and the accounts are in your name. We stay on call if you want us to.',
   },
 ];
+
+/** How each kind of entry is labelled, on the site and in llms.txt / ai.txt. */
+export const PORTFOLIO_GROUPS = {
+  client: { title: 'Built for clients', tag: 'client project', badge: 'Client project' },
+  own: { title: 'Products we built and run', tag: 'our own product', badge: 'Our own product' },
+} as const;
+
+export function clientWork(): Customer[] {
+  return customers.filter((c) => c.relationship === 'client');
+}
+
+export function ownProducts(): Customer[] {
+  return customers.filter((c) => c.relationship === 'own');
+}
+
+/** Home shows a few of each, not all; /portfolio has the rest. */
+const HOME_OWN_SLUGS = ['flexdash', 'tiendacloud', 'tabla-jaladora'];
+
+export function homePortfolio(): { clients: Customer[]; own: Customer[] } {
+  return {
+    clients: clientWork(),
+    own: HOME_OWN_SLUGS.map((slug) => customers.find((c) => c.slug === slug)).filter(
+      (c): c is Customer => c !== undefined,
+    ),
+  };
+}
 
 export function getCaseStudyBySlug(slug: string): Customer | undefined {
   return customers.find((c) => c.slug === slug && c.hasDetailPage);

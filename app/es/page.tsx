@@ -267,13 +267,13 @@ export default function SpanishPage() {
             </li>
             <li>
               <a href={proof.tablaJaladora.href} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">
-                <strong className="text-gray-900">{proof.tablaJaladora.name}</strong>:{' '}
+                <strong className="text-gray-900">{proof.tablaJaladora.name}</strong> (nuestra app):{' '}
                 {playStoreSummary(proof.tablaJaladora, 'es')}
               </a>
             </li>
             <li>
               <Link href="/portfolio/flexdash" className="hover:text-gray-900">
-                <strong className="text-gray-900">FlexDash</strong>: disponible en iOS y Android
+                <strong className="text-gray-900">FlexDash</strong> (nuestra app): disponible en iOS y Android
               </Link>
             </li>
           </ul>

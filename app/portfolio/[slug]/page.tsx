@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ExternalLink } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
-import { getCaseStudyBySlug, getCaseStudySlugs } from '@/data/siteData';
+import { getCaseStudyBySlug, getCaseStudySlugs, PORTFOLIO_GROUPS } from '@/data/siteData';
 import { breadcrumbSchema, caseStudySchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
@@ -64,7 +64,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <section className="pt-20 pb-12 bg-gradient-to-b from-blue-50 to-white">
         <Container maxWidth="4xl">
           <p className="text-blue-600 font-semibold uppercase tracking-wider text-sm mb-4 text-center">
-            {study.category}
+            {PORTFOLIO_GROUPS[study.relationship].badge} · {study.category}
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight text-center">
             {study.name}

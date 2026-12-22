@@ -45,3 +45,11 @@ describe('HeroSection', () => {
     expect(html).not.toContain('data-founder-monogram');
   });
 });
+
+// Persona test 2026-12-21: a proof line about our own app must not read as a client's.
+describe('hero proof says the apps are ours', () => {
+  it('Tabla Jaladora and FlexDash are labelled "our app"', () => {
+    expect(html).toMatch(/Tabla Jaladora<\/strong>\s*\(our app\)/);
+    expect(html).toMatch(/FlexDash<\/strong>\s*\(our app\)/);
+  });
+});

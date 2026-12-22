@@ -32,3 +32,17 @@ describe('/portfolio/[slug] — handed-off sites', () => {
     expect(html).not.toMatch(/now runs this site themselves/);
   });
 });
+
+describe('/portfolio/[slug] — says whose project it is', () => {
+  it.each(['flexdash', 'tabla-jaladora', 'elysi', 'nurivion'])('%s is labelled as our own product', async (slug) => {
+    const html = await render(slug);
+    expect(html).toMatch(/Our own product/);
+    expect(html).not.toMatch(/Client project/);
+  });
+
+  it.each(['jysmartsolution', 'drfactory', 'triple-i-roadside'])('%s is labelled as a client project', async (slug) => {
+    const html = await render(slug);
+    expect(html).toMatch(/Client project/);
+    expect(html).not.toMatch(/Our own product/);
+  });
+});

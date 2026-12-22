@@ -66,13 +66,13 @@ export const HeroSection: React.FC = () => (
                 rel="noopener noreferrer"
                 className="hover:text-gray-900"
               >
-                <strong className="text-gray-900">{proof.tablaJaladora.name}</strong>:{' '}
+                <strong className="text-gray-900">{proof.tablaJaladora.name}</strong> (our app):{' '}
                 {playStoreSummary(proof.tablaJaladora, 'en')}
               </a>
             </li>
             <li>
               <Link href="/portfolio/flexdash" className="inline-flex items-center hover:text-gray-900">
-                <strong className="text-gray-900 mr-1">{proof.flexDash.name}</strong>{' '}
+                <strong className="text-gray-900">{proof.flexDash.name}</strong> (our app),{' '}
                 {proof.flexDash.summary}
                 <ArrowRight className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
               </Link>

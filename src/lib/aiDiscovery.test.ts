@@ -26,3 +26,16 @@ describe('remote-first (owner, 2026-12-21)', () => {
     expect(out).toMatch(/remote/i);
   });
 });
+
+// Persona test 2026-12-21: an assistant reading our files must not say FlexDash is a client.
+describe('portfolio in llms.txt / ai.txt says whose work it is', () => {
+  it.each([
+    ['llms.txt', buildLlmsTxt],
+    ['ai.txt', buildAiTxt],
+  ])('%s marks client work and our own products', (_name, build) => {
+    const out = build();
+    expect(out).toMatch(/FlexDash[^\n]*\(our own product\)/);
+    expect(out).toMatch(/JY Smart Solutions[^\n]*\(client project\)/);
+    expect(out).not.toContain('shenderramos.com');
+  });
+});

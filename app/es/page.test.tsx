@@ -88,3 +88,10 @@ describe('/es precios', () => {
     expect(html).toContain('USD 500');
   });
 });
+
+describe('/es — las apps de prueba son nuestras', () => {
+  it('Tabla Jaladora y FlexDash dicen "nuestra app"', () => {
+    expect(html).toMatch(/Tabla Jaladora<\/strong>\s*\(nuestra app\)/);
+    expect(html).toMatch(/FlexDash<\/strong>\s*\(nuestra app\)/);
+  });
+});

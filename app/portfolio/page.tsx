@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ExternalLink } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
-import { PortfolioShot } from '@/components/ui/PortfolioShot';
-import { customers } from '@/data/siteData';
+import { PortfolioCard } from '@/components/ui/PortfolioCard';
+import { clientWork, ownProducts, PORTFOLIO_GROUPS } from '@/data/siteData';
 import { breadcrumbSchema } from '@/lib/schema';
 import { shareMetadata } from '@/lib/seo';
 
@@ -38,54 +37,28 @@ export default function PortfolioPage() {
             Selected Work
           </h1>
           <p className="text-xl text-gray-600 leading-relaxed">
-            A few of the platforms, apps, and AI products we&rsquo;ve shipped for clients across the
-            US. Each one solves a specific business problem — read the case studies for the full
-            story.
+            Two kinds of work, labelled so you know which is which: projects businesses hired us to
+            build, and products we built and still run ourselves. Every one is live — open it and
+            check.
           </p>
         </Container>
       </section>
 
-      <section className="py-16 bg-white">
-        <Container>
-          <div className="grid md:grid-cols-2 gap-8">
-            {customers.map((customer) => (
-              <article
-                key={customer.slug}
-                className="bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"
-              >
-                <PortfolioShot customer={customer} className="mb-6" />
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
-                    {customer.category}
-                  </span>
-                  <ExternalLink className="w-4 h-4 text-gray-400" />
-                </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-3">{customer.name}</h2>
-                <p className="text-gray-700 mb-6 leading-relaxed">{customer.description}</p>
-                <div className="flex gap-4">
-                  {customer.hasDetailPage && (
-                    <Link
-                      href={`/portfolio/${customer.slug}`}
-                      className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700"
-                    >
-                      Read case study →
-                    </Link>
-                  )}
-                  <a
-                    href={customer.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-gray-500 hover:text-blue-700"
-                  >
-                    Visit site
-                    <ExternalLink className="w-4 h-4 ml-1" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {[
+        { ...PORTFOLIO_GROUPS.client, items: clientWork() },
+        { ...PORTFOLIO_GROUPS.own, items: ownProducts() },
+      ].map((group) => (
+        <section key={group.title} className="py-12 bg-white">
+          <Container>
+            <h2 className="text-3xl font-bold text-gray-900 mb-8">{group.title}</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              {group.items.map((customer) => (
+                <PortfolioCard key={customer.slug} customer={customer} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      ))}
 
       <section className="py-20 bg-blue-600">
         <Container maxWidth="4xl" className="text-center">

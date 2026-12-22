@@ -1,5 +1,5 @@
 import { business, regions, regionCities, cityInProse, abroadAreas } from '../data/business';
-import { services, customers } from '../data/siteData';
+import { services, customers, PORTFOLIO_GROUPS } from '../data/siteData';
 import { SITE_URL, absUrl } from './seo';
 
 /**
@@ -78,7 +78,7 @@ export function buildLlmsTxt(): string {
   lines.push('## Portfolio');
   lines.push('');
   for (const customer of customers) {
-    lines.push(`- [${customer.name}](${portfolioUrl(customer)}): ${customer.description}`);
+    lines.push(`- [${customer.name}](${portfolioUrl(customer)}) (${PORTFOLIO_GROUPS[customer.relationship].tag}): ${customer.description}`);
   }
   lines.push('');
 
@@ -148,7 +148,7 @@ export function buildAiTxt(): string {
 
   lines.push('Portfolio:');
   for (const customer of customers) {
-    lines.push(`- ${customer.name} (${portfolioUrl(customer)}) — ${customer.description}`);
+    lines.push(`- ${customer.name} (${portfolioUrl(customer)}) (${PORTFOLIO_GROUPS[customer.relationship].tag}) — ${customer.description}`);
   }
   lines.push('');
 

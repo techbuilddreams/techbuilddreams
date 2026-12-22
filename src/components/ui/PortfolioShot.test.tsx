@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { customers } from '../../data/siteData';
+import { customers, homePortfolio } from '../../data/siteData';
 import { portfolioShot, PortfolioShot } from './PortfolioShot';
 import { CustomersSection } from '../sections/CustomersSection';
 import PortfolioPage from '../../../app/portfolio/page';
@@ -41,9 +41,10 @@ describe('PortfolioShot', () => {
 });
 
 describe('portfolio cards show the screenshots', () => {
-  it('home section: one screenshot per project', () => {
+  it('home section: one screenshot per project it shows', () => {
     const html = renderToStaticMarkup(<CustomersSection />);
-    for (const c of customers) expect(html).toContain(`/images/portfolio/${c.slug}.webp`);
+    const { clients, own } = homePortfolio();
+    for (const c of [...clients, ...own]) expect(html).toContain(`/images/portfolio/${c.slug}.webp`);
   });
 
   it('/portfolio: one screenshot per project', () => {
